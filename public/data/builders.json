@@ -1,30 +1,6 @@
 {
-  "generated_at": "2026-11-30T18:25:24+00:00",
+  "generated_at": "2026-12-01T00:56:25+00:00",
   "builders": [
-    {
-      "contractor": "Arive Homes",
-      "permits_90d": 3,
-      "single_family": 3,
-      "multifamily": 0,
-      "commercial": 0,
-      "combined_valuation": 2009607.1,
-      "jurisdictions": [
-        "Orem"
-      ],
-      "top_score": 25
-    },
-    {
-      "contractor": "Tri Pointe Homes",
-      "permits_90d": 3,
-      "single_family": 3,
-      "multifamily": 0,
-      "commercial": 0,
-      "combined_valuation": 2000737.0499999998,
-      "jurisdictions": [
-        "Orem"
-      ],
-      "top_score": 25
-    },
     {
       "contractor": "Jacobsen Construction Company, Inc.",
       "permits_90d": 3,
@@ -44,6 +20,30 @@
       "multifamily": 0,
       "commercial": 0,
       "combined_valuation": 1567866.2,
+      "jurisdictions": [
+        "Orem"
+      ],
+      "top_score": 25
+    },
+    {
+      "contractor": "Arive Homes",
+      "permits_90d": 2,
+      "single_family": 2,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 1368597.53,
+      "jurisdictions": [
+        "Orem"
+      ],
+      "top_score": 25
+    },
+    {
+      "contractor": "Tri Pointe Homes",
+      "permits_90d": 2,
+      "single_family": 2,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 1349810.95,
       "jurisdictions": [
         "Orem"
       ],
@@ -130,18 +130,6 @@
       "combined_valuation": 651053.12,
       "jurisdictions": [
         "Provo"
-      ],
-      "top_score": 25
-    },
-    {
-      "contractor": "Tri Pointe Homes Holdings",
-      "permits_90d": 1,
-      "single_family": 1,
-      "multifamily": 0,
-      "commercial": 0,
-      "combined_valuation": 648027.74,
-      "jurisdictions": [
-        "Orem"
       ],
       "top_score": 25
     },
