@@ -48,8 +48,14 @@ class Permit:
     def is_completed(self) -> bool:
         status = (self.status or "").strip().lower()
         return bool(self.raw.get("completion_date") or status in {
-            "complete", "completed", "finaled", "finalized", "closed", "certificate of occupancy issued",
+            "complete", "completed", "finaled", "finalized", "certificate of occupancy issued",
         })
+
+    @property
+    def is_inactive(self) -> bool:
+        return (self.status or "").strip().lower() in {
+            "closed", "void", "cancelled", "canceled", "expired", "returned for correction",
+        }
 
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)

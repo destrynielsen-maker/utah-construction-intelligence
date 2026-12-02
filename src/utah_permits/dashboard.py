@@ -15,7 +15,8 @@ def write_public_data(public_dir: Path, permits: list[Permit], source_status: li
     data_dir.mkdir(parents=True, exist_ok=True)
     (data_dir / "permits.json").write_text(
         json.dumps({"generated_at": generated_at, "permits": [
-            {**p.to_dict(), "record_stage": "completed" if p.is_completed else "issued" if p.has_issue_date else "project",
+            {**p.to_dict(), "record_stage": ("completed" if p.is_completed else "inactive" if p.is_inactive
+                                            else "issued" if p.has_issue_date else "project"),
              "current_collection": p.key in current_issued_keys}
             for p in qualified
         ]}, indent=2),

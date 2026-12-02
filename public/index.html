@@ -88,7 +88,7 @@
       <input id="search" placeholder="Search project, address, builder, permit, type, jurisdiction…">
       <select id="classification"><option value="">All types</option><option>MULTIFAMILY</option><option>SINGLE_FAMILY</option><option>COMMERCIAL</option></select>
       <select id="jurisdiction"><option value="">All jurisdictions</option></select>
-      <select id="recordScope" aria-label="Record stage"><option value="current">Current issued permits</option><option value="issued">All issued permits</option><option value="completed">Closed and completed</option><option value="project">Other construction activity</option></select>
+      <select id="recordScope" aria-label="Record stage"><option value="current">Current issued permits</option><option value="issued">All issued permits</option><option value="closed">Inactive and completed</option><option value="project">Other construction activity</option></select>
       <select id="days"><option value="0">All dates</option><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last year</option></select>
       <select id="minScore"><option value="0">Any score</option><option value="20">Score 20+</option><option value="30">Score 30+</option><option value="40">Score 40+</option><option value="50">Score 50+</option></select>
     </div>
@@ -201,7 +201,8 @@ function render(){
     if(q && !hay.includes(q)) return false;
     if(cls && p.classification!==cls) return false;
     if(jur && p.jurisdiction!==jur) return false;
-    if(scope==='current' ? !p.current_collection : p.record_stage!==scope) return false;
+    const visible=scope==='current'?p.current_collection:scope==='closed'?['inactive','completed'].includes(p.record_stage):p.record_stage===scope;
+    if(!visible) return false;
     if(cutoff && (!issued || issued<cutoff)) return false;
     if(issuedFrom && (!issued || issued<issuedFrom)) return false;
     if(issuedTo && (!issued || issued>issuedTo)) return false;
@@ -218,7 +219,7 @@ function render(){
   document.querySelector('#count').textContent=rows.length?`${rows.length.toLocaleString()} matching records · sorted by ${sortLabel()}`:'No records match these filters.';
   document.querySelector('#rows').innerHTML=rows.slice(0,1000).map(p=>`<tr>
     <td class="score"><strong>${p.score}</strong></td>
-    <td class="date">${esc(p.issued_date)}<br><span class="muted">${p.record_stage==='project'?'Activity date':p.record_stage==='completed'?'Issued · closed':p.current_collection?'Issued':'Issued · historical'}</span></td>
+    <td class="date">${esc(p.issued_date)}<br><span class="muted">${p.record_stage==='project'?'Activity date':p.record_stage==='completed'?'Issued · completed':p.record_stage==='inactive'?'Issued · inactive':p.current_collection?'Issued':'Issued · historical'}</span></td>
     <td><span class="badge">${esc(String(p.classification||'').replace('_',' '))}</span><br><span class="muted">${esc(p.permit_type)}</span></td>
     <td>${esc(p.jurisdiction)}</td>
     <td>${p.project_name?`<strong>${esc(p.project_name)}</strong><br>`:''}${esc(p.address||'—')}</td>

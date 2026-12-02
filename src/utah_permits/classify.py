@@ -70,8 +70,6 @@ def _source_specific_classification(p: Permit) -> tuple[str, bool, str] | None:
         return "OTHER", False, "HIGH"
 
     if source == "provo":
-        if not p.address or _norm(p.status) in {"void", "cancelled", "canceled", "expired", "returned for correction"}:
-            return "OTHER", False, "HIGH"
         negative = (
             "remodel", "alteration", "addition", "tenant", "repair", "roof", "solar",
             "siding", "electrical", "mechanical", "plumbing", "sign", "demolition",

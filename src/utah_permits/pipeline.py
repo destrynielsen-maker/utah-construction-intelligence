@@ -361,7 +361,8 @@ def run(root: Path) -> dict:
             if health["freshness_status"] == "fresh" and health["status"] in {"healthy", "warning"}:
                 earliest = (as_of - timedelta(days=90)).isoformat()
                 current_issued_keys.update(permit.key for permit in result.permits
-                                           if permit.has_issue_date and not permit.is_completed
+                                           if permit.has_issue_date and permit.address.strip()
+                                           and not (permit.is_completed or permit.is_inactive)
                                            and earliest <= permit.issued_date <= as_of.isoformat())
         except Exception as exc:
             source_status.append(

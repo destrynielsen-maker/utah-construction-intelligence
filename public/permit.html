@@ -37,7 +37,7 @@ async function showPermit(){
   const record=(await response.json()).permits.find(permit=>permit.key===id);
   if(!record){ get('stage').textContent='This permit record was not found.'; return; }
   const project=record.record_stage==='project';
-  get('stage').textContent=project?'Construction activity':record.record_stage==='completed'?'Closed or completed record':record.current_collection?'Current issued permit':'Historical issued permit';
+  get('stage').textContent=project?'Construction activity':record.record_stage==='completed'?'Completed record':record.record_stage==='inactive'?'Inactive permit':record.current_collection?'Current issued permit':'Historical issued permit';
   get('heading').textContent=record.project_name||record.address||record.permit_number;
   get('heading').hidden=false;
   document.title=`${record.permit_number} · Utah Construction Intelligence`;
