@@ -53,15 +53,15 @@
 <body>
 <header>
   <h1>Utah Construction Intelligence</h1>
-  <p>New single-family, multifamily and commercial building-permit leads</p>
+  <p>Single-family, multifamily and commercial permits and construction activity</p>
 </header>
 <main>
   <section class="cards">
-    <div class="card"><div class="label">Current issued permits</div><div class="value" id="total">—</div></div>
+    <div class="card"><div class="label">Searchable records</div><div class="value" id="total">—</div><div class="label" id="currentTotal"></div></div>
     <div class="card"><div class="label">Single family</div><div class="value" id="single">—</div></div>
     <div class="card"><div class="label">Multifamily</div><div class="value" id="multi">—</div></div>
     <div class="card"><div class="label">Commercial</div><div class="value" id="commercial">—</div></div>
-    <div class="card"><div class="label">Known valuation</div><div class="value" id="valuation">—</div></div>
+    <div class="card"><div class="label">Reported valuation across records</div><div class="value" id="valuation">—</div></div>
   </section>
 
   <section class="panel" id="sourceHealthTop">
@@ -88,13 +88,13 @@
       <input id="search" placeholder="Search project, address, builder, permit, type, jurisdiction…">
       <select id="classification"><option value="">All types</option><option>MULTIFAMILY</option><option>SINGLE_FAMILY</option><option>COMMERCIAL</option></select>
       <select id="jurisdiction"><option value="">All jurisdictions</option></select>
-      <select id="recordScope" aria-label="Record stage"><option value="current">Current issued permits</option><option value="issued">All issued permits</option><option value="closed">Inactive and completed</option><option value="project">Other construction activity</option></select>
-      <select id="days"><option value="0">All dates</option><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last year</option></select>
+      <select id="recordScope" aria-label="Record stage"><option value="all" selected>All records</option><option value="current">Current issued permits</option><option value="issued">Current and historical issuance</option><option value="closed">Inactive and completed</option><option value="project">Other construction activity</option></select>
+      <select id="days" aria-label="Record date range"><option value="0" selected>All dates</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last year</option></select>
       <select id="minScore"><option value="0">Any score</option><option value="20">Score 20+</option><option value="30">Score 30+</option><option value="40">Score 40+</option><option value="50">Score 50+</option></select>
     </div>
     <div class="advanced-filters">
-      <input id="issuedFrom" type="date" title="Issued on or after" aria-label="Issued on or after">
-      <input id="issuedTo" type="date" title="Issued on or before" aria-label="Issued on or before">
+      <input id="issuedFrom" type="date" title="Record date on or after" aria-label="Record date on or after">
+      <input id="issuedTo" type="date" title="Record date on or before" aria-label="Record date on or before">
       <input id="maxScore" type="number" min="0" max="100" step="1" placeholder="Max score" aria-label="Maximum score">
       <input id="minUnits" type="number" min="0" step="1" placeholder="Min units" aria-label="Minimum units">
       <input id="minValuation" type="number" min="0" step="1000" placeholder="Min valuation $" aria-label="Minimum valuation">
@@ -105,7 +105,7 @@
 
   <section class="panel">
     <div style="display:flex;justify-content:space-between;gap:16px;align-items:end;flex-wrap:wrap;margin-bottom:8px">
-      <div><strong>Construction opportunities</strong><div class="muted" id="updated"></div></div>
+      <div><strong>Construction records</strong><div class="muted" id="updated"></div></div>
       <div><span class="muted" id="count" aria-live="polite"></span> <button class="filter-action" style="width:auto" id="export" type="button" disabled>Export CSV</button></div>
     </div>
     <div class="table-wrap">
@@ -137,7 +137,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 let permits=[];
 let matching=[];
 let generatedAt='';
-let sortState={key:'score',dir:'desc'};
+let sortState={key:'issued',dir:'desc'};
 
 function dateCutoff(days){ if(!days) return null; const d=new Date(); d.setDate(d.getDate()-days); return d.toISOString().slice(0,10); }
 function numberOrNull(value){ if(value===null || value===undefined || value==='') return null; const n=Number(value); return Number.isFinite(n)?n:null; }
@@ -166,7 +166,7 @@ function compareRows(a,b){
   return sortState.dir==='asc'?result:-result;
 }
 function sortLabel(){
-  const labels={score:'Score',issued:'Issued',type:'Type',jurisdiction:'Jurisdiction',project:'Project / Address',contractor:'Builder / GC',units:'Units',valuation:'Valuation',permit:'Permit'};
+  const labels={score:'Score',issued:'Date',type:'Type',jurisdiction:'Jurisdiction',project:'Project / Address',contractor:'Builder / GC',units:'Units',valuation:'Valuation',permit:'Permit'};
   return `${labels[sortState.key]} ${sortState.dir==='asc'?'↑':'↓'}`;
 }
 function updateSortIndicators(){
@@ -201,7 +201,7 @@ function render(){
     if(q && !hay.includes(q)) return false;
     if(cls && p.classification!==cls) return false;
     if(jur && p.jurisdiction!==jur) return false;
-    const visible=scope==='current'?p.current_collection:scope==='closed'?['inactive','completed'].includes(p.record_stage):p.record_stage===scope;
+    const visible=scope==='all'||(scope==='current'?p.current_collection:scope==='closed'?['inactive','completed'].includes(p.record_stage):p.record_stage===scope);
     if(!visible) return false;
     if(cutoff && (!issued || issued<cutoff)) return false;
     if(issuedFrom && (!issued || issued<issuedFrom)) return false;
@@ -216,10 +216,10 @@ function render(){
 
   matching=rows;
   document.querySelector('#export').disabled=!rows.length;
-  document.querySelector('#count').textContent=rows.length?`${rows.length.toLocaleString()} matching records · sorted by ${sortLabel()}`:'No records match these filters.';
-  document.querySelector('#rows').innerHTML=rows.slice(0,1000).map(p=>`<tr>
+  document.querySelector('#count').textContent=rows.length?`${rows.length.toLocaleString()} of ${permits.length.toLocaleString()} records · sorted by ${sortLabel()}`:'No records match these filters.';
+  document.querySelector('#rows').innerHTML=rows.map(p=>`<tr>
     <td class="score"><strong>${p.score}</strong></td>
-    <td class="date">${esc(p.issued_date)}<br><span class="muted">${p.record_stage==='project'?'Activity date':p.record_stage==='completed'?'Issued · completed':p.record_stage==='inactive'?'Issued · inactive':p.current_collection?'Issued':'Issued · historical'}</span></td>
+    <td class="date">${esc(p.issued_date)}<br><span class="muted">${p.record_stage==='project'?'Project activity':p.record_stage==='completed'?'Issued · completed':p.record_stage==='inactive'?'Issued · inactive':p.current_collection?'Issued · current':'Issued · historical'}</span></td>
     <td><span class="badge">${esc(String(p.classification||'').replace('_',' '))}</span><br><span class="muted">${esc(p.permit_type)}</span></td>
     <td>${esc(p.jurisdiction)}</td>
     <td>${p.project_name?`<strong>${esc(p.project_name)}</strong><br>`:''}${esc(p.address||'—')}</td>
@@ -249,23 +249,24 @@ function resetFilters(){
   document.querySelector('#search').value='';
   document.querySelector('#classification').value='';
   document.querySelector('#jurisdiction').value='';
-  document.querySelector('#recordScope').value='current';
+  document.querySelector('#recordScope').value='all';
   document.querySelector('#days').value='0';
   document.querySelector('#minScore').value='0';
   ['issuedFrom','issuedTo','maxScore','minUnits','minValuation','maxValuation'].forEach(id=>document.querySelector('#'+id).value='');
-  sortState={key:'score',dir:'desc'};
+  sortState={key:'issued',dir:'desc'};
   render();
 }
 
 async function boot(){
   const permitPayload=await fetch('data/permits.json?'+Date.now()).then(r=>r.json());
   permits=permitPayload.permits||[]; generatedAt=permitPayload.generated_at||'';
-  const qualified=permits.filter(p=>p.current_collection);
-  document.querySelector('#total').textContent=qualified.length.toLocaleString();
-  document.querySelector('#single').textContent=qualified.filter(p=>p.classification==='SINGLE_FAMILY').length.toLocaleString();
-  document.querySelector('#multi').textContent=qualified.filter(p=>p.classification==='MULTIFAMILY').length.toLocaleString();
-  document.querySelector('#commercial').textContent=qualified.filter(p=>p.classification==='COMMERCIAL').length.toLocaleString();
-  document.querySelector('#valuation').textContent=money(qualified.reduce((s,p)=>s+(p.valuation||0),0));
+  const currentCount=permits.filter(p=>p.current_collection).length;
+  document.querySelector('#total').textContent=permits.length.toLocaleString();
+  document.querySelector('#currentTotal').textContent=`${currentCount.toLocaleString()} current issued permits`;
+  document.querySelector('#single').textContent=permits.filter(p=>p.classification==='SINGLE_FAMILY').length.toLocaleString();
+  document.querySelector('#multi').textContent=permits.filter(p=>p.classification==='MULTIFAMILY').length.toLocaleString();
+  document.querySelector('#commercial').textContent=permits.filter(p=>p.classification==='COMMERCIAL').length.toLocaleString();
+  document.querySelector('#valuation').textContent=money(permits.reduce((s,p)=>s+(p.valuation||0),0));
   document.querySelector('#updated').textContent=generatedAt ? `Data generated ${new Date(generatedAt).toLocaleString()}` : '';
   [...new Set(permits.map(p=>p.jurisdiction))].sort().forEach(j=>document.querySelector('#jurisdiction').insertAdjacentHTML('beforeend',`<option>${esc(j)}</option>`));
   ['search','issuedFrom','issuedTo','maxScore','minUnits','minValuation','maxValuation'].forEach(id=>document.querySelector('#'+id).addEventListener('input',render));
