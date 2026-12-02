@@ -16,7 +16,7 @@ class SourceHealthTests(unittest.TestCase):
     def test_provo_uses_live_mapserver(self):
         self.assertEqual(
             ProvoCollector.layer_url,
-            "https://gispublicweb.provo.org/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1",
+            "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1",
         )
         self.assertTrue(ProvoCollector.query_url.endswith("/MapServer/1/query"))
 
@@ -84,6 +84,16 @@ class SourceHealthTests(unittest.TestCase):
         self.assertTrue(health["cached_data_available"])
         self.assertEqual(health["cached_records"], 1)
         self.assertEqual(health["last_success_at"], "2026-08-23T17:00:00+00:00")
+
+    def test_planning_date_does_not_make_old_issuance_look_fresh(self):
+        issued = Permit("UT", "Orem", "1", "2026-06-01", "New Single Family", "1 Main St", "test", "https://example.test")
+        hearing = Permit("UT", "Orem", "PLAN-1", "2026-08-31", "Planning Review", "1 Main St", "test", "https://example.test",
+                         raw={"date_semantics": "planning_agenda_date", "lead_stage": "PLANNING"})
+        result = SimpleNamespace(source="Orem", permits=[issued, hearing], source_url="https://example.test", note="")
+        health = _successful_source_status(result, 1, None, "2026-08-24T17:00:00+00:00", date(2026, 8, 24))
+        self.assertEqual(health["newest_permit_date"], "2026-06-01")
+        self.assertEqual(health["latest_project_date"], "2026-08-31")
+        self.assertEqual(health["status"], "stale")
 
 
 if __name__ == "__main__":

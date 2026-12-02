@@ -28,6 +28,8 @@ class FeedTests(unittest.TestCase):
             tree = ET.parse(path)
             self.assertEqual(tree.getroot().tag, "rss")
             self.assertEqual(tree.findtext("./channel/item/guid"), p.key)
+            self.assertEqual(tree.findtext("./channel/item/link"), "https://example.com/permit.html?id=UT%3AOREM%3A26-1234")
+            self.assertIn(p.source_url, tree.findtext("./channel/item/description"))
 
 
 if __name__ == "__main__":

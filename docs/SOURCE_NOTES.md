@@ -4,10 +4,10 @@ The MVP intentionally uses public, official government sources and does not auto
 
 ## Provo
 
-**Primary source:** Provo City public ArcGIS `DevServ/CurrentProjects/FeatureServer/1` (Building Permits).
+**Primary source:** Provo City public ArcGIS `DevServ/CurrentProjects/MapServer/1` (Building Permits).
 
 Source directory:
-`https://gispublicweb.provo.gov/ArcGIS/rest/services/DevServ/CurrentProjects/FeatureServer/1`
+`https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1`
 
 The public layer exposes structured fields including:
 
@@ -28,7 +28,7 @@ Building-use codes are useful for first-pass classification:
 - `MFR`, `COT`, `TFR` — Multi Family Residential
 - `COM`, `IND`, `INS`, `MED` — Commercial-style categories
 
-The collector uses the ArcGIS REST query endpoint and paginates rather than scraping the visual map.
+The `.gov` MapServer restored access after the `.org` host stopped responding. The collector uses exact permit-number evidence links, captures available date-entered and finalized values, and preserves previously collected permit identifiers.
 
 ## Orem
 
@@ -76,8 +76,12 @@ The report explicitly identifies useful categories including:
 
 Commercial records are less explicit about whether a permit is ground-up. The MVP therefore promotes only structural commercial signals such as shell buildings and parking garages, and marks those as **MEDIUM** new-construction confidence.
 
+The current county PDF uses wider columns than the earlier report. The collector reads the column headings from the PDF and links to the page that lists the permit. The report checked December 2, 2026, had a November 18 update label and individual issue dates through October 31. Summit's issuance feed is marked stale until its issue dates advance.
+
 ## Polling behavior
 
 The default GitHub Actions schedule runs every six hours. That cadence is intentionally conservative. Orem and Summit County documents may update less frequently; polling does not imply the underlying government data is real-time.
 
 If a source fails, the pipeline records a source error, keeps historical permits, and continues with other sources.
+
+Source health reports project activity separately from actual permit issue dates. RSS and current builder rankings use permits found in the latest successful collection from sources whose issued dates meet their freshness threshold. Historical, closed, and project records remain available through the dashboard's record-stage filter.

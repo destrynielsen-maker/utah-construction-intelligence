@@ -18,7 +18,7 @@
     .card .label { color: #667085; font-size: 13px; }
     .card .value { font-size: 25px; font-weight: 700; margin-top: 6px; }
     .panel { padding: 16px; margin-bottom: 16px; }
-    .filters { display: grid; grid-template-columns: 1.3fr repeat(4, minmax(130px, .7fr)); gap: 10px; }
+    .filters { display: grid; grid-template-columns: 1.3fr repeat(5, minmax(130px, .7fr)); gap: 10px; }
     .advanced-filters { display:grid; grid-template-columns:repeat(7,minmax(120px,1fr)); gap:10px; margin-top:10px; }
     input, select, button.filter-action { width: 100%; padding: 9px 10px; border: 1px solid #cfd6e2; border-radius: 8px; background: white; color:#172033; }
     button.filter-action { cursor:pointer; font-weight:600; }
@@ -57,7 +57,7 @@
 </header>
 <main>
   <section class="cards">
-    <div class="card"><div class="label">Qualifying permits</div><div class="value" id="total">—</div></div>
+    <div class="card"><div class="label">Current issued permits</div><div class="value" id="total">—</div></div>
     <div class="card"><div class="label">Single family</div><div class="value" id="single">—</div></div>
     <div class="card"><div class="label">Multifamily</div><div class="value" id="multi">—</div></div>
     <div class="card"><div class="label">Commercial</div><div class="value" id="commercial">—</div></div>
@@ -88,8 +88,9 @@
       <input id="search" placeholder="Search project, address, builder, permit, type, jurisdiction…">
       <select id="classification"><option value="">All types</option><option>MULTIFAMILY</option><option>SINGLE_FAMILY</option><option>COMMERCIAL</option></select>
       <select id="jurisdiction"><option value="">All jurisdictions</option></select>
+      <select id="recordScope" aria-label="Record stage"><option value="current">Current issued permits</option><option value="issued">All issued permits</option><option value="completed">Closed and completed</option><option value="project">Other construction activity</option></select>
       <select id="days"><option value="0">All dates</option><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last year</option></select>
-      <select id="minScore"><option value="0">Any score</option><option value="20">Score 20+</option><option value="30" selected>Score 30+</option><option value="40">Score 40+</option><option value="50">Score 50+</option></select>
+      <select id="minScore"><option value="0">Any score</option><option value="20">Score 20+</option><option value="30">Score 30+</option><option value="40">Score 40+</option><option value="50">Score 50+</option></select>
     </div>
     <div class="advanced-filters">
       <input id="issuedFrom" type="date" title="Issued on or after" aria-label="Issued on or after">
@@ -105,13 +106,13 @@
   <section class="panel">
     <div style="display:flex;justify-content:space-between;gap:16px;align-items:end;flex-wrap:wrap;margin-bottom:8px">
       <div><strong>Construction opportunities</strong><div class="muted" id="updated"></div></div>
-      <div class="muted" id="count"></div>
+      <div><span class="muted" id="count" aria-live="polite"></span> <button class="filter-action" style="width:auto" id="export" type="button" disabled>Export CSV</button></div>
     </div>
     <div class="table-wrap">
       <table>
         <thead><tr>
           <th><button class="sort-btn" data-sort="score">Score<span class="sort-indicator"></span></button></th>
-          <th><button class="sort-btn" data-sort="issued">Issued<span class="sort-indicator"></span></button></th>
+          <th><button class="sort-btn" data-sort="issued">Date<span class="sort-indicator"></span></button></th>
           <th><button class="sort-btn" data-sort="type">Type<span class="sort-indicator"></span></button></th>
           <th><button class="sort-btn" data-sort="jurisdiction">Jurisdiction<span class="sort-indicator"></span></button></th>
           <th><button class="sort-btn" data-sort="project">Project / Address<span class="sort-indicator"></span></button></th>
@@ -134,6 +135,7 @@
 const money = n => n == null ? '—' : new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let permits=[];
+let matching=[];
 let generatedAt='';
 let sortState={key:'score',dir:'desc'};
 
@@ -179,6 +181,7 @@ function render(){
   const q=document.querySelector('#search').value.trim().toLowerCase();
   const cls=document.querySelector('#classification').value;
   const jur=document.querySelector('#jurisdiction').value;
+  const scope=document.querySelector('#recordScope').value;
   const days=Number(document.querySelector('#days').value);
   const minScore=Number(document.querySelector('#minScore').value);
   const maxScore=filterNumber('maxScore');
@@ -198,6 +201,7 @@ function render(){
     if(q && !hay.includes(q)) return false;
     if(cls && p.classification!==cls) return false;
     if(jur && p.jurisdiction!==jur) return false;
+    if(scope==='current' ? !p.current_collection : p.record_stage!==scope) return false;
     if(cutoff && (!issued || issued<cutoff)) return false;
     if(issuedFrom && (!issued || issued<issuedFrom)) return false;
     if(issuedTo && (!issued || issued>issuedTo)) return false;
@@ -209,24 +213,42 @@ function render(){
     return true;
   }).sort(compareRows);
 
-  document.querySelector('#count').textContent=`${rows.length.toLocaleString()} matching permits · sorted by ${sortLabel()}`;
+  matching=rows;
+  document.querySelector('#export').disabled=!rows.length;
+  document.querySelector('#count').textContent=rows.length?`${rows.length.toLocaleString()} matching records · sorted by ${sortLabel()}`:'No records match these filters.';
   document.querySelector('#rows').innerHTML=rows.slice(0,1000).map(p=>`<tr>
     <td class="score"><strong>${p.score}</strong></td>
-    <td class="date">${esc(p.issued_date)}</td>
+    <td class="date">${esc(p.issued_date)}<br><span class="muted">${p.record_stage==='project'?'Activity date':p.record_stage==='completed'?'Issued · closed':p.current_collection?'Issued':'Issued · historical'}</span></td>
     <td><span class="badge">${esc(String(p.classification||'').replace('_',' '))}</span><br><span class="muted">${esc(p.permit_type)}</span></td>
     <td>${esc(p.jurisdiction)}</td>
     <td>${p.project_name?`<strong>${esc(p.project_name)}</strong><br>`:''}${esc(p.address||'—')}</td>
     <td>${esc(p.contractor||'—')}</td>
     <td class="units">${p.units ?? '—'}</td>
     <td class="money">${money(p.valuation)}</td>
-    <td><a href="${esc(p.source_url)}" target="_blank" rel="noopener">${esc(p.permit_number)}</a><br><span class="muted">${esc(p.new_construction_confidence)}</span></td>
+    <td><a href="permit.html?id=${encodeURIComponent(p.key)}">${esc(p.permit_number)}</a><br><span class="muted">${esc(p.new_construction_confidence)}</span></td>
   </tr>`).join('');
   updateSortIndicators();
+}
+function exportCsv(){
+  const fields=['permit_number','record_stage','current_collection','issued_date','jurisdiction','address','permit_type','classification','contractor','units','valuation','score','source_url'];
+  const quote=value=>{
+    const field=String(value??'');
+    const safe=typeof value!=='number'&&/^[\s]*[=+\-@]|^[\t\r\n]/.test(field)?"'"+field:field;
+    return '"'+safe.replace(/"/g,'""')+'"';
+  };
+  const contents=[fields.join(','),...matching.map(p=>fields.map(key=>quote(p[key])).join(','))].join('\r\n');
+  const objectUrl=URL.createObjectURL(new Blob([contents],{type:'text/csv;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=objectUrl;
+  link.download='utah-construction-permits.csv';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(objectUrl),1000);
 }
 function resetFilters(){
   document.querySelector('#search').value='';
   document.querySelector('#classification').value='';
   document.querySelector('#jurisdiction').value='';
+  document.querySelector('#recordScope').value='current';
   document.querySelector('#days').value='0';
   document.querySelector('#minScore').value='0';
   ['issuedFrom','issuedTo','maxScore','minUnits','minValuation','maxValuation'].forEach(id=>document.querySelector('#'+id).value='');
@@ -237,7 +259,7 @@ function resetFilters(){
 async function boot(){
   const permitPayload=await fetch('data/permits.json?'+Date.now()).then(r=>r.json());
   permits=permitPayload.permits||[]; generatedAt=permitPayload.generated_at||'';
-  const qualified=permits;
+  const qualified=permits.filter(p=>p.current_collection);
   document.querySelector('#total').textContent=qualified.length.toLocaleString();
   document.querySelector('#single').textContent=qualified.filter(p=>p.classification==='SINGLE_FAMILY').length.toLocaleString();
   document.querySelector('#multi').textContent=qualified.filter(p=>p.classification==='MULTIFAMILY').length.toLocaleString();
@@ -246,8 +268,9 @@ async function boot(){
   document.querySelector('#updated').textContent=generatedAt ? `Data generated ${new Date(generatedAt).toLocaleString()}` : '';
   [...new Set(permits.map(p=>p.jurisdiction))].sort().forEach(j=>document.querySelector('#jurisdiction').insertAdjacentHTML('beforeend',`<option>${esc(j)}</option>`));
   ['search','issuedFrom','issuedTo','maxScore','minUnits','minValuation','maxValuation'].forEach(id=>document.querySelector('#'+id).addEventListener('input',render));
-  ['classification','jurisdiction','days','minScore'].forEach(id=>document.querySelector('#'+id).addEventListener('change',render));
+  ['classification','jurisdiction','recordScope','days','minScore'].forEach(id=>document.querySelector('#'+id).addEventListener('change',render));
   document.querySelector('#resetFilters').addEventListener('click',resetFilters);
+  document.querySelector('#export').addEventListener('click',exportCsv);
   document.querySelectorAll('.sort-btn').forEach(btn=>btn.addEventListener('click',()=>{
     const key=btn.dataset.sort;
     if(sortState.key===key) sortState.dir=sortState.dir==='asc'?'desc':'asc';
@@ -265,16 +288,17 @@ async function boot(){
     const issues=sources.length-healthy;
     document.querySelector('#coverageSummary').textContent=`${healthy} healthy / ${sources.length} configured${issues?` — ${issues} need attention`:''}`;
     const newest=sources.map(s=>s.newest_permit_date).filter(Boolean).sort().pop();
-    document.querySelector('#coverageFreshness').textContent=newest?`Newest permit seen: ${newest}`:'';
+    document.querySelector('#coverageFreshness').textContent=newest?`Newest issue date: ${newest}`:'';
     document.querySelector('#sourceCards').innerHTML=sources.map(s=>{
       const live=s.records_seen||0;
       const cached=s.cached_records||0;
       const countText=s.technical_status==='error' && cached ? `${cached.toLocaleString()} cached records` : `${live.toLocaleString()} records`;
-      const freshness=s.days_since_newest_permit==null ? 'freshness unknown' : `${s.days_since_newest_permit}d since newest permit`;
+      const issuance=s.newest_permit_date ? `Latest issuance ${s.newest_permit_date}` : 'No issue date reported';
+      const project=s.latest_project_date ? ` · Project activity ${s.latest_project_date}` : '';
       const success=s.last_success_at ? `Last success: ${new Date(s.last_success_at).toLocaleString()}` : 'No successful collection recorded';
-      return `<div class="health-item"><div class="source-${esc(s.status)}">${esc(s.source)} — ${esc(String(s.status).replace('_',' ').toUpperCase())}</div><div class="meta">${countText} · ${s.qualifying_records||s.cached_qualifying_records||0} qualifying<br>${freshness} · threshold ${s.freshness_threshold_days||'—'}d<br>${esc(success)}</div></div>`;
+      return `<div class="health-item"><div class="source-${esc(s.status)}">${esc(s.source)} — ${esc(String(s.status).replace('_',' ').toUpperCase())}</div><div class="meta">${countText}<br>${esc(issuance+project)}<br>${esc(success)}</div></div>`;
     }).join('');
-    document.querySelector('#sources').innerHTML=sources.map(s=>`<div style="margin:7px 0"><span class="source-${s.status}">${esc(s.source)} — ${esc(String(s.status).replace('_',' ').toUpperCase())}</span> <span class="muted">technical: ${esc(s.technical_status||'unknown')}; freshness: ${esc(s.freshness_status||'unknown')}; ${s.records_seen||0} live records${s.cached_records?` / ${s.cached_records} cached`:''}; newest: ${esc(s.newest_permit_date||'—')}. ${esc(s.note||'')}</span></div>`).join('');
+    document.querySelector('#sources').innerHTML=sources.map(s=>`<details style="margin:7px 0"><summary class="source-${esc(s.status)}">${esc(s.source)} — ${esc(String(s.status).replace('_',' ').toUpperCase())}</summary><p class="muted">${esc(s.note||'')}</p></details>`).join('');
   } catch(e) {
     document.querySelector('#coverageSummary').textContent='Source status unavailable.';
     document.querySelector('#sources').textContent='Source status unavailable.';

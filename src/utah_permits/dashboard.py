@@ -8,12 +8,17 @@ from pathlib import Path
 from .models import Permit
 
 
-def write_public_data(public_dir: Path, permits: list[Permit], source_status: list[dict], generated_at: str) -> None:
+def write_public_data(public_dir: Path, permits: list[Permit], source_status: list[dict], generated_at: str,
+                      current_issued_keys: set[str]) -> None:
     qualified = [p for p in permits if p.qualifies]
     data_dir = public_dir / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
     (data_dir / "permits.json").write_text(
-        json.dumps({"generated_at": generated_at, "permits": [p.to_dict() for p in qualified]}, indent=2),
+        json.dumps({"generated_at": generated_at, "permits": [
+            {**p.to_dict(), "record_stage": "completed" if p.is_completed else "issued" if p.has_issue_date else "project",
+             "current_collection": p.key in current_issued_keys}
+            for p in qualified
+        ]}, indent=2),
         encoding="utf-8",
     )
     (data_dir / "sources.json").write_text(
@@ -21,7 +26,8 @@ def write_public_data(public_dir: Path, permits: list[Permit], source_status: li
         encoding="utf-8",
     )
     (data_dir / "builders.json").write_text(
-        json.dumps({"generated_at": generated_at, "builders": builder_rollups(qualified)}, indent=2),
+        json.dumps({"generated_at": generated_at,
+                    "builders": builder_rollups([p for p in qualified if p.key in current_issued_keys])}, indent=2),
         encoding="utf-8",
     )
 

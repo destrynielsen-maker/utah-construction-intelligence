@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from utah_permits.classify import classify_permit
@@ -27,6 +28,25 @@ class _Pdf:
 
 
 class SummitCurrentSourceTests(unittest.TestCase):
+    def test_wide_issue_report_reads_the_headers_and_keeps_the_source_page(self):
+        def page(*lines):
+            words = [{"top": y * 14, "x0": x, "text": text}
+                     for y, line in enumerate(lines) for x, text in line]
+            return SimpleNamespace(extract_words=lambda: words)
+
+        headings = ((57, "Permit"), (89, "Issued"), (129, "Permit"), (162, "Number"), (211, "Project"),
+                    (245, "Type"), (652, "Area"), (681, "APN"), (840, "Address"))
+        record = ((73, "10/29/2026"), (174, "261224"), (211, "Residential:"), (266, "Single"),
+                  (295, "Family"), (652, "SB"), (681, "ESSCVC-52"), (840, "1282"), (869, "MAHOGANY"), (940, "WAY"))
+        pdf = _Pdf("")
+        pdf.pages = [page(headings), page(record)]
+        with patch("utah_permits.collectors.summit_county.pdfplumber.open", return_value=pdf):
+            permits = SummitCountyCollector.parse_pdf(b"fake", "https://example.test/report")
+        self.assertEqual(len(permits), 1)
+        self.assertEqual(permits[0].permit_number, "261224")
+        self.assertEqual(permits[0].address, "1282 MAHOGANY WAY")
+        self.assertEqual(permits[0].source_url, "https://example.test/report#page=2")
+
     def test_planning_agenda_extracts_project_items_without_promoting_to_permits(self):
         text = """
         AGENDA SNYDERVILLE BASIN PLANNING COMMISSION Tuesday, September 8, 2026

@@ -166,10 +166,10 @@ def _valid_dates(permits: list[Permit]) -> list[str]:
         if not value:
             continue
         try:
-            date.fromisoformat(value)
+            parsed = date.fromisoformat(value)
         except ValueError:
             continue
-        values.append(value)
+        values.append(parsed.isoformat())
     return values
 
 
@@ -201,10 +201,16 @@ def _successful_source_status(
     as_of: date,
 ) -> dict:
     records_seen = len(result.permits)
-    dates = _valid_dates(result.permits)
+    issued = [permit for permit in result.permits if permit.has_issue_date]
+    projects = [permit for permit in result.permits if not permit.has_issue_date]
+    dates = [value for value in _valid_dates(issued) if value <= as_of.isoformat()]
+    project_dates = _valid_dates(projects)
     newest = max(dates) if dates else None
     oldest = min(dates) if dates else None
     freshness_status, age_days, threshold = _freshness(result.source, newest, as_of)
+    latest_project = max(project_dates, default=None)
+    if not issued and latest_project:
+        freshness_status, _, _ = _freshness(result.source, latest_project, as_of)
     scope_id = getattr(result, "scope_id", None)
     previous_scope = (previous or {}).get("scope_id")
     previous_count = (
@@ -226,7 +232,7 @@ def _successful_source_status(
         status = "healthy"
 
     notes = [result.note] if result.note else []
-    if freshness_status == "stale":
+    if freshness_status == "stale" and age_days is not None:
         notes.append(f"Newest permit is {age_days} days old; threshold is {threshold} days.")
     if volume_status in {"warning", "degraded"} and change_pct is not None:
         notes.append(f"Record volume changed {change_pct:.1f}% from the previous run.")
@@ -242,8 +248,11 @@ def _successful_source_status(
         "volume_status": volume_status,
         "records_seen": records_seen,
         "qualifying_records": qualified_count,
+        "issued_records_seen": len(issued),
+        "project_records_seen": len(projects),
         "newest_permit_date": newest,
         "oldest_permit_date": oldest,
+        "latest_project_date": latest_project,
         "days_since_newest_permit": age_days,
         "freshness_threshold_days": threshold,
         "previous_records_seen": previous_count,
@@ -265,9 +274,11 @@ def _failed_source_status(
     as_of: date,
 ) -> dict:
     cached = [p for p in existing.values() if p.jurisdiction == collector.name]
-    cached_dates = _valid_dates(cached)
-    newest = max(cached_dates) if cached_dates else (previous or {}).get("newest_permit_date")
-    oldest = min(cached_dates) if cached_dates else (previous or {}).get("oldest_permit_date")
+    cached_dates = [value for value in _valid_dates([permit for permit in cached if permit.has_issue_date])
+                    if value <= as_of.isoformat()]
+    previous_issuance = previous if previous and previous.get("issued_records_seen") else {}
+    newest = max(cached_dates, default=previous_issuance.get("newest_permit_date"))
+    oldest = min(cached_dates, default=previous_issuance.get("oldest_permit_date"))
     freshness_status, age_days, threshold = _freshness(collector.name, newest, as_of)
     last_success = (previous or {}).get("last_success_at")
     cached_available = bool(cached or last_success)
@@ -319,21 +330,6 @@ def _failed_source_status(
     }
 
 
-def _prune_provo_history(existing: dict[str, Permit], as_of: date) -> tuple[dict[str, Permit], int]:
-    cutoff = (as_of - timedelta(days=ProvoCollector.LOOKBACK_DAYS)).isoformat()
-    kept: dict[str, Permit] = {}
-    removed = 0
-    for key, permit in existing.items():
-        if permit.jurisdiction != "Provo":
-            kept[key] = permit
-            continue
-        if permit.issued_date and permit.issued_date >= cutoff:
-            kept[key] = permit
-        else:
-            removed += 1
-    return kept, removed
-
-
 def run(root: Path) -> dict:
     now = datetime.now(timezone.utc).replace(microsecond=0)
     generated_at = now.isoformat()
@@ -342,9 +338,9 @@ def run(root: Path) -> dict:
     public_dir = root / "public"
     previous_sources = _load_previous_sources(public_dir / "data" / "sources.json")
     existing = load_permits(store_path)
-    existing, pruned_provo_history = _prune_provo_history(existing, as_of)
     source_status: list[dict] = []
     total_collected = 0
+    current_issued_keys = set()
 
     for collector in COLLECTORS:
         previous = previous_sources.get(collector.name)
@@ -360,9 +356,13 @@ def run(root: Path) -> dict:
                 permit.first_seen_at = old.first_seen_at if old and old.first_seen_at else generated_at
                 permit.last_seen_at = generated_at
                 existing[permit.key] = permit
-            source_status.append(
-                _successful_source_status(result, qualified_count, previous, generated_at, as_of)
-            )
+            health = _successful_source_status(result, qualified_count, previous, generated_at, as_of)
+            source_status.append(health)
+            if health["freshness_status"] == "fresh" and health["status"] in {"healthy", "warning"}:
+                earliest = (as_of - timedelta(days=90)).isoformat()
+                current_issued_keys.update(permit.key for permit in result.permits
+                                           if permit.has_issue_date and not permit.is_completed
+                                           and earliest <= permit.issued_date <= as_of.isoformat())
         except Exception as exc:
             source_status.append(
                 _failed_source_status(collector, exc, previous, existing, generated_at, as_of)
@@ -373,14 +373,14 @@ def run(root: Path) -> dict:
         classify_permit(permit)
 
     save_permits(store_path, permits, generated_at)
-    write_public_data(public_dir, permits, source_status, generated_at)
-    write_all_feeds(public_dir / "feeds", permits, _site_base_url())
+    write_public_data(public_dir, permits, source_status, generated_at, current_issued_keys)
+    write_all_feeds(public_dir / "feeds", [permit for permit in permits if permit.key in current_issued_keys],
+                    _site_base_url())
 
     return {
         "generated_at": generated_at,
         "total_collected_this_run": total_collected,
         "total_stored": len(permits),
         "qualifying_stored": sum(p.qualifies for p in permits),
-        "pruned_provo_history": pruned_provo_history,
         "sources": source_status,
     }

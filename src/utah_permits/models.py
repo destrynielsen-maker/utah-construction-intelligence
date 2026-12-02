@@ -37,6 +37,20 @@ class Permit:
     def key(self) -> str:
         return f"{self.state}:{self.jurisdiction}:{self.permit_number}".upper()
 
+    @property
+    def has_issue_date(self) -> bool:
+        meaning = self.raw.get("date_semantics")
+        if meaning:
+            return meaning == "permit_issued_date"
+        return self.raw.get("lead_stage") in (None, "PERMITTED")
+
+    @property
+    def is_completed(self) -> bool:
+        status = (self.status or "").strip().lower()
+        return bool(self.raw.get("completion_date") or status in {
+            "complete", "completed", "finaled", "finalized", "closed", "certificate of occupancy issued",
+        })
+
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)
         data["key"] = self.key

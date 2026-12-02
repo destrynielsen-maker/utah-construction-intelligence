@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import date, datetime, timedelta, timezone
+from urllib.parse import urlencode
 
 import requests
 
@@ -10,7 +11,7 @@ from ..models import Permit
 
 class ProvoCollector:
     name = "Provo"
-    layer_url = "https://gispublicweb.provo.org/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1"
+    layer_url = "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1"
     query_url = layer_url + "/query"
     LOOKBACK_DAYS = 730
     SCOPE_ID = "rolling-730d-v1"
@@ -26,6 +27,8 @@ class ProvoCollector:
         "valuation": "xxClient_BP_Applications_View_TotalValuation",
         "contractor": "xxClient_BP_Applications_View_ContractorName",
         "status": "xxClient_BP_Applications_View_Status",
+        "applied": "xxClient_BP_Applications_View_dateEntered",
+        "finalized": "xxClient_BP_Applications_View_dateFinalized",
     }
 
     def collect(self, session: requests.Session | None = None) -> CollectionResult:
@@ -53,9 +56,12 @@ class ProvoCollector:
             f"rolling {self.LOOKBACK_DAYS}-day window; "
             + ("server-side date filter active" if used_server_filter else "client-side date fallback active")
         )
+        unique = {}
+        for permit in permits or []:
+            unique.setdefault(permit.key, permit)
         return CollectionResult(
             self.name,
-            permits or [],
+            list(unique.values()),
             self.layer_url,
             note,
             scope_id=self.SCOPE_ID,
@@ -79,7 +85,7 @@ class ProvoCollector:
                 "where": where,
                 "outFields": fields,
                 "returnGeometry": "false",
-                "orderByFields": f"{self.FIELD['issued']} DESC",
+                "orderByFields": f"{self.FIELD['issued']} DESC,OBJECTID ASC",
                 "resultOffset": offset,
                 "resultRecordCount": page_size,
                 "f": "json",
@@ -99,8 +105,15 @@ class ProvoCollector:
                 a = feature.get("attributes", {})
                 issued = self._epoch_date(a.get(self.FIELD["issued"]))
                 number = str(a.get(self.FIELD["number"]) or "").strip()
-                if not issued or not number or issued < cutoff_iso:
+                if not issued or not number or not cutoff_iso <= issued <= date.today().isoformat():
                     continue
+                applied = self._epoch_date(a.get(self.FIELD["applied"]))
+                finalized = self._epoch_date(a.get(self.FIELD["finalized"]))
+                sql_number = number.replace("'", "''")
+                exact_query = urlencode({
+                    "where": f"{self.FIELD['number']} = '{sql_number}'",
+                    "outFields": fields, "returnGeometry": "false", "f": "pjson",
+                })
                 permits.append(
                     Permit(
                         state="UT",
@@ -116,12 +129,14 @@ class ProvoCollector:
                         contractor=str(a.get(self.FIELD["contractor"]) or "").strip() or None,
                         status=str(a.get(self.FIELD["status"]) or "").strip() or None,
                         source_name="Provo City Building Permits ArcGIS",
-                        source_url=self.layer_url,
-                        raw=a,
+                        source_url=f"{self.query_url}?{exact_query}",
+                        raw={**a, "date_semantics": "permit_issued_date", "lead_stage": "PERMITTED",
+                             "application_recorded_date": applied if applied and applied <= issued else None,
+                             "completion_date": finalized if finalized and issued <= finalized <= date.today().isoformat() else None},
                     )
                 )
 
-            if len(features) < page_size:
+            if len(features) < page_size and not payload.get("exceededTransferLimit"):
                 break
             offset += len(features)
             if offset > 100_000:

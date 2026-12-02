@@ -32,11 +32,16 @@ class SummitCountyCollector:
         notes: list[str] = []
         successful_sources = 0
         primary_url = self.pdf_url
+        has_issued_report = False
 
         try:
             response = session.get(self.pdf_url, timeout=60)
             response.raise_for_status()
-            issued = self.parse_pdf(response.content, self.pdf_url)
+            issued = self.parse_pdf(response.content, response.url)
+            if not issued:
+                raise RuntimeError("The issued-permit report contained no readable permit rows")
+            primary_url = response.url
+            has_issued_report = True
             permits.extend(issued)
             latest = max((p.issued_date for p in issued), default="unknown")
             notes.append(f"issued-permit report: {len(issued)} rows through {latest}")
@@ -59,7 +64,7 @@ class SummitCountyCollector:
                     )
                 )
             permits.extend(planning)
-            if agendas:
+            if agendas and not has_issued_report:
                 primary_url = agendas[-1][2]
             latest_agenda = max((x[1] for x in agendas), default="unknown")
             notes.append(
@@ -221,24 +226,26 @@ class SummitCountyCollector:
     @classmethod
     def parse_pdf(cls, content: bytes, source_url: str) -> list[Permit]:
         permits: list[Permit] = []
+        columns = None
         with pdfplumber.open(io.BytesIO(content)) as pdf:
-            for page in pdf.pages:
+            for page_number, page in enumerate(pdf.pages, start=1):
                 for line in cls._group_lines(page.extract_words()):
-                    if not line:
+                    headings = [word["text"].lower() for word in line]
+                    if headings == ["permit", "issued", "permit", "number", "project", "type", "area", "apn", "address"]:
+                        columns = [line[i]["x0"] - 1 for i in (2, 4, 6, 7, 8)]
                         continue
-                    date_text = cls._segment(line, 0, 73)
+                    if columns is None:
+                        continue
+                    permit_x, type_x, area_x, apn_x, address_x = columns
+                    date_text = cls._segment(line, 0, permit_x)
                     if not DATE_RE.match(date_text):
                         continue
-                    left = cls._segment(line, 73, 295)
-                    match = re.match(r"^(\d+)(.*)$", left)
-                    if not match:
-                        continue
-                    number = match.group(1)
-                    project_type = match.group(2).strip()
-                    area = cls._segment(line, 290, 308)
-                    apn = cls._segment(line, 308, 382)
-                    address = cls._segment(line, 382, None)
-                    if not project_type:
+                    number = cls._segment(line, permit_x, type_x)
+                    project_type = cls._segment(line, type_x, area_x)
+                    area = cls._segment(line, area_x, apn_x)
+                    apn = cls._segment(line, apn_x, address_x)
+                    address = cls._segment(line, address_x, None)
+                    if not number.isdigit() or not project_type:
                         continue
                     permits.append(
                         Permit(
@@ -251,7 +258,7 @@ class SummitCountyCollector:
                             area=area or None,
                             apn=apn or None,
                             source_name="Summit County Issued Building Permits",
-                            source_url=source_url,
+                            source_url=f"{source_url}#page={page_number}",
                             raw={
                                 "date": date_text,
                                 "permit_number": number,
