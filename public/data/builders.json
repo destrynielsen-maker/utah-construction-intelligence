@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T23:40:12+00:00",
+  "generated_at": "2026-12-03T00:54:40+00:00",
   "builders": [
     {
       "contractor": "Jacobsen Construction Company, Inc.",
@@ -272,18 +272,6 @@
       "multifamily": 0,
       "commercial": 0,
       "combined_valuation": 320036.0,
-      "jurisdictions": [
-        "Provo"
-      ],
-      "top_score": 20
-    },
-    {
-      "contractor": "Home Sweet Home by Mitch",
-      "permits_90d": 1,
-      "single_family": 1,
-      "multifamily": 0,
-      "commercial": 0,
-      "combined_valuation": 308575.0,
       "jurisdictions": [
         "Provo"
       ],
