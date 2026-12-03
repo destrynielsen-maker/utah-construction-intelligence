@@ -30,6 +30,10 @@ Building-use codes are useful for first-pass classification:
 
 The `.gov` MapServer restored access after the `.org` host stopped responding. The collector uses exact permit-number evidence links, captures available date-entered and finalized values, and preserves previously collected permit identifiers.
 
+## Permit portal links
+
+The [Provo CityView portal](https://www.provo.gov/CityViewPortal), [Orem CityInspect](https://orem.cityinspect.com/login), and [Summit County eProcess360](https://summit.co.ut.eprocess360.com/login/link/dashboard) are the agency permit sites. Application detail access depends on the agency and the signed-in account. The issued-permit detail page links to the agency portal first and labels the public GIS response or permit report as evidence. Orem and Summit County report links open to the page that lists the record when available.
+
 ## Orem
 
 **Landing page:** `https://orem.gov/buildingsafety/`

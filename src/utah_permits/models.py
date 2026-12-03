@@ -4,6 +4,13 @@ from dataclasses import asdict, dataclass, field
 from typing import Any
 
 
+_AGENCY_PERMIT_PORTALS = {
+    "Provo": "https://www.provo.gov/CityViewPortal",
+    "Orem": "https://orem.cityinspect.com/login",
+    "Summit County": "https://summit.co.ut.eprocess360.com/login/link/dashboard",
+}
+
+
 @dataclass
 class Permit:
     state: str
@@ -45,6 +52,10 @@ class Permit:
         if meaning:
             return meaning == "permit_issued_date"
         return self.raw.get("lead_stage") in (None, "PERMITTED")
+
+    @property
+    def agency_permit_url(self) -> str | None:
+        return _AGENCY_PERMIT_PORTALS.get(self.jurisdiction) if self.has_issue_date else None
 
     @property
     def is_completed(self) -> bool:

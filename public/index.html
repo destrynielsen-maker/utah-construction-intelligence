@@ -215,12 +215,12 @@ function render(){
     <td>${esc(p.contractor||'—')}</td>
     <td class="units">${p.units ?? '—'}</td>
     <td class="money">${money(p.valuation)}</td>
-    <td><a href="permit.html?id=${encodeURIComponent(p.key)}">${esc(p.permit_number)}</a><br><span class="muted">${esc(p.new_construction_confidence)}</span></td>
+    <td><a href="permit.html?id=${encodeURIComponent(p.key)}">${esc(p.permit_number)}</a><br><span class="muted">${esc(p.new_construction_confidence)}</span>${p.agency_permit_url?.startsWith('https://')?`<br><a href="${esc(p.agency_permit_url)}" target="_blank" rel="noopener noreferrer">Agency portal</a>`:''}</td>
   </tr>`).join('');
   updateSortIndicators();
 }
 function exportCsv(){
-  const fields=['permit_number','record_stage','current_collection','issued_date','jurisdiction','address','permit_type','classification','contractor','units','valuation','score','source_url','construction_type','construction_type_source_url'];
+  const fields=['permit_number','record_stage','current_collection','issued_date','jurisdiction','address','permit_type','classification','contractor','units','valuation','score','source_url','construction_type','construction_type_source_url','agency_permit_url'];
   const quote=value=>{
     const field=String(value??'');
     const safe=typeof value!=='number'&&/^[\s]*[=+\-@]|^[\t\r\n]/.test(field)?"'"+field:field;

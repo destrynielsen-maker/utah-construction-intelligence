@@ -29,7 +29,15 @@ class FeedTests(unittest.TestCase):
             self.assertEqual(tree.getroot().tag, "rss")
             self.assertEqual(tree.findtext("./channel/item/guid"), p.key)
             self.assertEqual(tree.findtext("./channel/item/link"), "https://example.com/permit.html?id=UT%3AOREM%3A26-1234")
-            self.assertIn(p.source_url, tree.findtext("./channel/item/description"))
+            description = tree.findtext("./channel/item/description")
+            self.assertIn('href="https://orem.cityinspect.com/login">Agency permit portal', description)
+            self.assertIn(p.source_url, description)
+
+    def test_planning_records_have_no_issued_permit_portal(self):
+        p = Permit("UT", "Orem", "PLAN-1234", "2026-08-01", "Site plan", "100 Main St",
+                   "Official planning notice", "https://example.com/notice",
+                   raw={"lead_stage": "PLANNING", "date_semantics": "planning_agenda_date"})
+        self.assertIsNone(p.agency_permit_url)
 
 
 if __name__ == "__main__":

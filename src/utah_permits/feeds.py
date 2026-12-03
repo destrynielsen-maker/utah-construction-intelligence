@@ -39,13 +39,16 @@ def _description(p: Permit) -> str:
         f"<strong>Contractor:</strong> {escape(p.contractor or 'Not reported')}",
         f"<strong>Lead score:</strong> {p.score}",
         f"<strong>New-build confidence:</strong> {escape(p.new_construction_confidence)}",
-        f"<a href=\"{escape(p.source_url, quote=True)}\">Official permit evidence</a>",
     ]
     if p.construction_type:
         lines.insert(3, f"<strong>IBC construction type:</strong> {escape(p.construction_type)}")
-        if p.construction_type_source_url and p.construction_type_source_url != p.source_url:
-            evidence_url = escape(p.construction_type_source_url, quote=True)
-            lines.append(f'<a href="{evidence_url}">Construction type evidence</a>')
+    if p.agency_permit_url:
+        agency_url = escape(p.agency_permit_url, quote=True)
+        lines.append(f'<a href="{agency_url}">Agency permit portal</a>')
+    lines.append(f'<a href="{escape(p.source_url, quote=True)}">Official source evidence</a>')
+    if p.construction_type and p.construction_type_source_url and p.construction_type_source_url != p.source_url:
+        evidence_url = escape(p.construction_type_source_url, quote=True)
+        lines.append(f'<a href="{evidence_url}">Construction type evidence</a>')
     return "<br>".join(lines)
 
 

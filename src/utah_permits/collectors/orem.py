@@ -5,7 +5,7 @@ import hashlib
 import io
 import re
 from datetime import date, datetime
-from urllib.parse import urljoin
+from urllib.parse import urldefrag, urljoin
 
 import pdfplumber
 import requests
@@ -265,8 +265,9 @@ class OremCollector:
     @classmethod
     def parse_pdf(cls, content: bytes, source_url: str) -> list[Permit]:
         permits: list[Permit] = []
+        report_url = urldefrag(source_url).url
         with pdfplumber.open(io.BytesIO(content)) as pdf:
-            for page in pdf.pages:
+            for page_number, page in enumerate(pdf.pages, start=1):
                 for line in cls._group_lines(page.extract_words()):
                     if not line:
                         continue
@@ -291,7 +292,7 @@ class OremCollector:
                             address=address,
                             valuation=cls._money(valuation_text),
                             source_name="City of Orem Building Permit Statistics",
-                            source_url=source_url,
+                            source_url=f"{report_url}#page={page_number}",
                             raw={
                                 "date": date_text,
                                 "permit_number": number,

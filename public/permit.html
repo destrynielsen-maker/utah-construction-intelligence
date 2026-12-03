@@ -12,6 +12,9 @@
     article { margin-top:20px; padding:clamp(18px,4vw,35px); background:#fff; border:1px solid #e1e6ef; border-radius:14px; }
     h1 { font-size:clamp(24px,4vw,37px); line-height:1.15; margin:9px 0 14px; }
     #stage, dt { color:#536176; }
+    #agency:not([hidden]) { display:inline-block; padding:9px 13px; background:#175cd3; color:#fff; border-radius:6px; font-weight:600; }
+    #agency-help { color:#536176; font-size:.91rem; margin:8px 0 0; }
+    #source:not([hidden]) { display:inline-block; margin-top:5px; }
     dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:18px; margin:22px 0; }
     [hidden] { display:none; }
     dt { margin:0 0 4px; font-size:.89rem; }
@@ -24,11 +27,22 @@
   <article>
     <div id="stage" aria-live="polite">Loading record…</div>
     <h1 id="heading" hidden></h1>
+    <a id="agency" target="_blank" rel="noopener noreferrer" hidden>Open agency permit portal</a>
+    <p id="agency-help" hidden>Permit details may require sign-in or access from the issuing agency.</p>
     <dl id="fields" hidden></dl>
-    <a id="source" target="_blank" rel="noopener noreferrer" hidden>Open official record</a>
+    <a id="source" target="_blank" rel="noopener noreferrer" hidden>View source evidence</a>
   </article>
 </main>
 <script>
+function httpsUrl(value){
+  try{
+    const url=new URL(value);
+    return url.protocol==='https:'?url:null;
+  }catch{
+    return null;
+  }
+}
+
 async function showPermit(){
   const get=id=>document.getElementById(id);
   const id=new URLSearchParams(location.search).get('id');
@@ -41,6 +55,12 @@ async function showPermit(){
   get('heading').textContent=record.project_name||record.address||record.permit_number;
   get('heading').hidden=false;
   document.title=`${record.permit_number} · Utah Construction Intelligence`;
+  const agency=httpsUrl(record.agency_permit_url);
+  if(agency){
+    get('agency').href=agency.href;
+    get('agency').hidden=false;
+    get('agency-help').hidden=false;
+  }
   const raw=record.raw||{};
   const valuation=record.valuation==null?null:new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(record.valuation);
   const verification=project?'Screened official project source':'Screened official permit source';
@@ -54,21 +74,24 @@ async function showPermit(){
     const group=document.createElement('div');
     const term=document.createElement('dt');term.textContent=label;
     const detail=document.createElement('dd');detail.textContent=value||value===0?value:'Not reported';
-    if(value&&evidence){
-      const url=new URL(evidence,location.href);
-      if(url.protocol==='https:'){
-        const link=document.createElement('a');
-        link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';
-        link.textContent='View construction type source';
-        detail.append(document.createElement('br'),link);
-      }
+    const evidenceUrl=value&&httpsUrl(evidence);
+    if(evidenceUrl){
+      const link=document.createElement('a');
+      link.href=evidenceUrl.href;link.target='_blank';link.rel='noopener noreferrer';
+      link.textContent='View construction type source';
+      detail.append(document.createElement('br'),link);
     }
     group.append(term,detail);get('fields').append(group);
   }
   get('fields').hidden=false;
-  if(record.source_url){
-    const source=new URL(record.source_url);
-    if(source.protocol==='https:'){get('source').href=source.href;get('source').hidden=false;}
+  const source=httpsUrl(record.source_url);
+  if(source){
+    get('source').href=source.href;
+    const path=source.pathname.toLowerCase();
+    if(project) get('source').textContent='Open official project source';
+    else if(path.includes('/mapserver/')) get('source').textContent='View GIS evidence (raw data)';
+    else if(path.endsWith('.pdf')||source.hash.startsWith('#page=')) get('source').textContent='View official issued-permit report';
+    get('source').hidden=false;
   }
 }
 showPermit().catch(()=>{document.getElementById('stage').textContent='The permit data could not be loaded.';});
