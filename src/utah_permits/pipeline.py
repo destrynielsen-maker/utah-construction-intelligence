@@ -43,6 +43,7 @@ from .collectors.vineyard import VineyardCollector
 from .collectors.west_bountiful import WestBountifulCollector
 from .collectors.west_jordan import WestJordanCollector
 from .collectors.woods_cross import WoodsCrossCollector
+from .construction_type import collect_construction_type
 from .dashboard import write_public_data
 from .feeds import write_all_feeds
 from .models import Permit
@@ -387,6 +388,7 @@ def run(root: Path) -> dict:
     permits = list(existing.values())
     for permit in permits:
         classify_permit(permit)
+        collect_construction_type(permit)
 
     save_permits(store_path, permits, generated_at)
     write_public_data(public_dir, permits, source_status, generated_at, current_issued_keys)

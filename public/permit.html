@@ -45,14 +45,24 @@ async function showPermit(){
   const valuation=record.valuation==null?null:new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(record.valuation);
   const verification=project?'Screened official project source':'Screened official permit source';
   const fields=[['Permit number',record.permit_number],['Jurisdiction',record.jurisdiction],['Site address',record.address],
-    ['Type',record.permit_type],[project?'Activity date':'Issue date',record.issued_date],['Application entered',raw.application_recorded_date],
+    ['Work type',record.permit_type],['IBC construction type',record.construction_type,record.construction_type_source_url],
+    [project?'Activity date':'Issue date',record.issued_date],['Application entered',raw.application_recorded_date],
     ['Finalized date',raw.completion_date],['Agency status',record.status],['Reported contractor',record.contractor],
     ['Units',record.units],['Valuation',valuation],['Parcel',record.apn],['Record check',verification],
     ['Last seen in source',record.last_seen_at?.slice(0,10)],['Opportunity score',record.current_collection?record.score:null]];
-  for(const [label,value] of fields){
+  for(const [label,value,evidence] of fields){
     const group=document.createElement('div');
     const term=document.createElement('dt');term.textContent=label;
     const detail=document.createElement('dd');detail.textContent=value||value===0?value:'Not reported';
+    if(value&&evidence){
+      const url=new URL(evidence,location.href);
+      if(url.protocol==='https:'){
+        const link=document.createElement('a');
+        link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';
+        link.textContent='View construction type source';
+        detail.append(document.createElement('br'),link);
+      }
+    }
     group.append(term,detail);get('fields').append(group);
   }
   get('fields').hidden=false;

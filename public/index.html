@@ -73,7 +73,7 @@
   <section class="panel">
     <div class="filters">
       <input id="search" placeholder="Search project, address, builder, permit, type, jurisdiction…">
-      <select id="classification"><option value="">All types</option><option>MULTIFAMILY</option><option>SINGLE_FAMILY</option><option>COMMERCIAL</option></select>
+      <select id="classification" aria-label="Project category"><option value="">All project categories</option><option>MULTIFAMILY</option><option>SINGLE_FAMILY</option><option>COMMERCIAL</option></select>
       <select id="jurisdiction"><option value="">All jurisdictions</option></select>
       <select id="recordScope" aria-label="Record stage"><option value="all" selected>All records</option><option value="current">Current issued permits</option><option value="issued">Current and historical issuance</option><option value="closed">Inactive and completed</option><option value="project">Other construction activity</option></select>
       <select id="days" aria-label="Record date range"><option value="0" selected>All dates</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last year</option></select>
@@ -182,7 +182,7 @@ function render(){
   const cutoff=dateCutoff(days);
 
   const rows=permits.filter(p=>{
-    const hay=[p.address,p.contractor,p.project_name,p.permit_number,p.permit_type,p.classification,p.jurisdiction,p.building_use].join(' ').toLowerCase();
+    const hay=[p.address,p.contractor,p.project_name,p.permit_number,p.permit_type,p.classification,p.jurisdiction,p.building_use,p.construction_type].join(' ').toLowerCase();
     const issued=p.issued_date||'';
     const pScore=numberOrNull(p.score)??0;
     const pUnits=numberOrNull(p.units);
@@ -209,7 +209,7 @@ function render(){
   document.querySelector('#rows').innerHTML=rows.map(p=>`<tr>
     <td class="score"><strong>${p.score}</strong></td>
     <td class="date">${esc(p.issued_date)}<br><span class="muted">${p.record_stage==='project'?'Project activity':p.record_stage==='completed'?'Issued · completed':p.record_stage==='inactive'?'Issued · inactive':p.current_collection?'Issued · current':'Issued · historical'}</span></td>
-    <td><span class="badge">${esc(String(p.classification||'').replace('_',' '))}</span><br><span class="muted">${esc(p.permit_type)}</span></td>
+    <td><span class="badge">${esc(String(p.classification||'').replace('_',' '))}</span><br><span class="muted">${esc(p.permit_type)}</span>${p.construction_type?`<br><span class="muted">IBC ${esc(p.construction_type)}</span>`:''}</td>
     <td>${esc(p.jurisdiction)}</td>
     <td>${p.project_name?`<strong>${esc(p.project_name)}</strong><br>`:''}${esc(p.address||'—')}</td>
     <td>${esc(p.contractor||'—')}</td>
@@ -220,7 +220,7 @@ function render(){
   updateSortIndicators();
 }
 function exportCsv(){
-  const fields=['permit_number','record_stage','current_collection','issued_date','jurisdiction','address','permit_type','classification','contractor','units','valuation','score','source_url'];
+  const fields=['permit_number','record_stage','current_collection','issued_date','jurisdiction','address','permit_type','classification','contractor','units','valuation','score','source_url','construction_type','construction_type_source_url'];
   const quote=value=>{
     const field=String(value??'');
     const safe=typeof value!=='number'&&/^[\s]*[=+\-@]|^[\t\r\n]/.test(field)?"'"+field:field;

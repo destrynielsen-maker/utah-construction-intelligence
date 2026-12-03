@@ -86,6 +86,16 @@ If a source fails, the pipeline records a source error, keeps historical permits
 
 Source health reports project activity separately from actual permit issue dates. RSS and current builder rankings use permits found in the latest successful collection from sources whose issued dates meet their freshness threshold. Historical, closed, and project records remain available through the dashboard's record-stage filter.
 
+## IBC construction type
+
+Check the official permit record for the International Building Code construction type during source onboarding and permit verification. For priority commercial and multifamily leads, also look for a publicly available building-department plan or code summary when the permit feed omits it. Match the permit number or the exact project, address, and building or phase shown on the document.
+
+Record the explicit type and subtype with its government evidence URL. Use the approved building plans or the issued permit as evidence for an issued lead. A planning packet may describe a proposed design. Keep that designation with the planning record until the building department's approval or permit confirms it. Leave the field unreported when the source omits it, leaves multiple types unresolved, or provides only a work category, occupancy, framing material, or risk category.
+
+The scheduled job checks dedicated construction-type fields and clearly labeled values already present in collected records. Dashboard results, permit details, CSV exports, and RSS can display the value. Permit details show **Not reported** when no value is available.
+
+The Provo GIS layer and the Orem and Summit County permit reports omit this field. Provo's August 26, 2026 [Wymount planning approval](https://www.utah.gov/pmn/files/1482677.pdf) confirms the site plan without an IBC designation. An [older Salt Lake City twin-home permit](https://maps.slc.gov/server/rest/services/Accela/Accela_Permits_v2/MapServer/1/query?where=PermitNumber%3D%27BLD2022-00828%27&outFields=PermitNumber%2CProjectName%2CConstructionType%2CPermitIssuance&returnGeometry=false&f=pjson) explicitly lists V-B. That GIS layer's issue dates end in February 2025.
+
 ## Source repairs checked December 3, 2026
 
 - Spanish Fork uses the city's [official Planning Commission notices](https://www.utah.gov/pmn/sitemap/publicbody/6.html). The old City CMS project-list endpoint timed out. The December 2 agenda identifies site-specific development cases at 750 South 2000 East and 1700 West 1900 South.

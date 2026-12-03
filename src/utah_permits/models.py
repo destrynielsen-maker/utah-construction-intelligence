@@ -32,6 +32,8 @@ class Permit:
     first_seen_at: str | None = None
     last_seen_at: str | None = None
     raw: dict[str, Any] = field(default_factory=dict)
+    construction_type: str | None = None
+    construction_type_source_url: str | None = None
 
     @property
     def key(self) -> str:
