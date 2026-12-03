@@ -2,13 +2,13 @@ from __future__ import annotations
 
 import hashlib
 import re
-from datetime import datetime, timezone
 from urllib.parse import urljoin
 
 import requests
 from bs4 import BeautifulSoup
 
 from .base import CollectionResult, new_session
+from .public_notices import notice_details, notice_links
 from ..models import Permit
 
 
@@ -31,61 +31,48 @@ APPLICATION_CODES = {
 
 class SpanishForkCollector:
     name = "Spanish Fork"
-    SCOPE_ID = "current-projects+growth-context-v1"
-    projects_url = (
-        "https://cms.spanishfork.org/revize/spanishforkut/departments/"
-        "community_development/current_projects.php"
-    )
-    growth_url = (
-        "https://cms.spanishfork.org/revize/spanishforkut/departments/"
-        "community_development/planning/growth.php"
-    )
-    # Used by generic failed-source reporting.
-    landing_url = projects_url
+    SCOPE_ID = "pmn-site-specific-agendas-v2"
+    landing_url = "https://www.utah.gov/pmn/sitemap/publicbody/6.html"
 
     def collect(self, session: requests.Session | None = None) -> CollectionResult:
         session = session or new_session()
-        snapshot_date = datetime.now(timezone.utc).date().isoformat()
-
-        response = session.get(self.projects_url, timeout=45)
+        response = session.get(self.landing_url, timeout=25)
         response.raise_for_status()
-        permits = self.parse_projects_html(response.text, response.url, snapshot_date)
-        if not permits:
-            raise RuntimeError("No Spanish Fork current projects were parsed")
+        items = {}
+        for url in notice_links(response.text, response.url, r'^Spanish Fork City\s*-\s*Planning Commission$|^Planning Commission Meeting$')[:4]:
+            notice = session.get(url, timeout=20)
+            notice.raise_for_status()
+            for permit in self.parse_pmn_agenda(notice.text, notice.url):
+                prior = items.get(permit.key)
+                if not prior or prior.issued_date < permit.issued_date:
+                    items[permit.key] = permit
+        return CollectionResult(self.name, list(items.values()), self.landing_url,
+                                'Spanish Fork site-specific development items from official Planning Commission agendas.',
+                                scope_id=self.SCOPE_ID)
 
-        growth_note = ""
-        try:
-            growth = session.get(self.growth_url, timeout=45)
-            growth.raise_for_status()
-            stats = self.parse_growth_html(growth.text)
-            if stats:
-                parts: list[str] = []
-                as_of = stats.get("as_of")
-                if as_of:
-                    parts.append(f"growth statistics as of {as_of}")
-                if stats.get("total_building_permits") is not None:
-                    parts.append(f"{stats['total_building_permits']} total 2026 building permits")
-                if stats.get("single_family_permits") is not None:
-                    parts.append(f"{stats['single_family_permits']} single-family")
-                if stats.get("multi_unit_permits") is not None:
-                    parts.append(f"{stats['multi_unit_permits']} multi-unit")
-                if parts:
-                    growth_note = "; " + ", ".join(parts)
-        except Exception as exc:
-            growth_note = f"; growth context unavailable ({type(exc).__name__}: {exc})"
-
-        return CollectionResult(
-            self.name,
-            permits,
-            self.projects_url,
-            (
-                "Official Spanish Fork Current Projects list; "
-                f"{len(permits)} active development application(s) observed {snapshot_date}; "
-                "planning/development-stage intelligence only"
-                f"{growth_note}"
-            ),
-            scope_id=self.SCOPE_ID,
-        )
+    @classmethod
+    def parse_pmn_agenda(cls, html, url):
+        meeting_date, agenda = notice_details(html)
+        if not meeting_date or not re.search(r'Planning Commission of Spanish Fork', agenda, re.I):
+            return []
+        items = []
+        pattern = r'^[ \t]*\d{1,2}\.\d{1,2}[ \t]+([^\r\n]+)\s*\n(.*?)(?=^[ \t]*\d{1,2}\.(?:\d{1,2})?[ \t]+|\Z)'
+        for match in re.finditer(pattern, agenda, re.M | re.S):
+            title, details = (cls._clean(value) for value in match.groups())
+            kind = re.search(r'\b(?:preliminary plat|final plat|minor subdivision|site plan|zone change|annexation|conditional use permit)\b', title, re.I)
+            address = re.search(r'\b(?:located|property is located) at (?:approximately |about )?(\d[^.;]+)', details, re.I)
+            if not kind or not address or re.search(r'\btext amendment\b', title, re.I):
+                continue
+            address_text = address[1].rstrip(' ,')
+            digest = hashlib.sha1(f'{title}|{address_text}'.lower().encode()).hexdigest()[:12].upper()
+            items.append(Permit(
+                state='UT', jurisdiction=cls.name, permit_number=f'SF-AGENDA-{digest}',
+                issued_date=meeting_date, permit_type=f'Planning {kind[0].title()}', address=address_text,
+                project_name=title, status='Planning Commission Agenda Item',
+                source_name='Utah Public Notice - Spanish Fork Planning Commission', source_url=url,
+                raw={'lead_stage': 'PLANNING', 'date_semantics': 'planning_commission_meeting_date'},
+            ))
+        return items
 
     @classmethod
     def parse_projects_html(

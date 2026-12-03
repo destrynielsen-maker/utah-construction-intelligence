@@ -32,6 +32,7 @@ class HighlandCollector:
     SCOPE_ID = "current-projects+planning-hearings-v1"
     current_projects_url = "https://www.highlandut.gov/229/Current-Projects"
     public_body_url = "https://www.utah.gov/pmn/sitemap/publicbody/4.html"
+    council_body_url = "https://www.utah.gov/pmn/sitemap/publicbody/1.html"
     notices_url = public_body_url
     MAX_NOTICE_PAGES = 8
 
@@ -56,6 +57,16 @@ class HighlandCollector:
                     errors.append(f"{type(exc).__name__}: {exc}")
         except Exception as exc:
             errors.append(f"{type(exc).__name__}: {exc}")
+
+        try:
+            council = session.get(self.council_body_url, timeout=20)
+            council.raise_for_status()
+            for url in self.discover_public_hearing_urls(council.text, council.url)[:3]:
+                notice = session.get(url, timeout=20)
+                notice.raise_for_status()
+                permits.extend(self.parse_notice_page(notice.text, notice.url, board="City Council"))
+        except (requests.RequestException, ValueError) as exc:
+            errors.append(type(exc).__name__)
 
         by_key: dict[str, Permit] = {}
         for permit in permits:
@@ -161,7 +172,7 @@ class HighlandCollector:
         return found
 
     @classmethod
-    def parse_notice_page(cls, html: str, source_url: str) -> list[Permit]:
+    def parse_notice_page(cls, html: str, source_url: str, board: str = "Planning Commission") -> list[Permit]:
         soup = BeautifulSoup(html, "html.parser")
         text = cls._clean(soup.get_text(" ", strip=True))
         event_date = cls._event_date(text)
@@ -182,10 +193,15 @@ class HighlandCollector:
         permits: list[Permit] = []
         for item in parts:
             normalized = item.lower()
+            if normalized.startswith("a proposed amendment to city regulations"):
+                continue
             if not any(signal in normalized for signal in DEVELOPMENT_SIGNALS):
                 continue
             units = cls._units(item)
             address = cls._address(item)
+            if board == "City Council" and (not address or not re.search(
+                    r"\b(?:development agreement|site plan|subdivision|rezone)\b", item, re.I)):
+                continue
             stable = cls._hearing_title(item, address)
             digest = hashlib.sha1(stable.lower().encode("utf-8")).hexdigest()[:12].upper()
             permits.append(
@@ -198,8 +214,8 @@ class HighlandCollector:
                     address=address,
                     project_name=stable,
                     units=units,
-                    status="Planning Commission Public Hearing",
-                    source_name="Utah Public Notice - Highland Planning Commission",
+                    status=f"{board} Public Hearing",
+                    source_name=f"Utah Public Notice - Highland {board}",
                     source_url=source_url,
                     raw={
                         "lead_stage": "PLANNING",

@@ -9,6 +9,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from .base import CollectionResult, new_session
+from .public_notices import notice_details, notice_links
 from ..models import Permit
 
 
@@ -37,26 +38,54 @@ DEVELOPMENT_SIGNALS = (
 
 class EagleMountainCollector:
     name = "Eagle Mountain"
-    SCOPE_ID = "planning-public-notices-v1"
+    SCOPE_ID = "pmn-public-hearings-v2"
     notices_url = "https://eaglemountain.gov/government/city-recorder/"
+    public_body_url = "https://www.utah.gov/pmn/sitemap/publicbody/536.html"
 
     def collect(self, session: requests.Session | None = None) -> CollectionResult:
         session = session or new_session()
-        response = session.get(self.notices_url, timeout=45)
+        response = session.get(self.public_body_url, timeout=25)
         response.raise_for_status()
-        permits = self.parse_page(response.text, response.url)
+        permits = []
+        for url in notice_links(response.text, response.url, r'\bPCPH\b')[:4]:
+            notice = session.get(url, timeout=20)
+            notice.raise_for_status()
+            permits.extend(self.parse_pmn_notice(notice.text, notice.url))
         newest = max((p.raw.get("hearing_date", "") for p in permits), default="unknown")
         return CollectionResult(
             self.name,
             permits,
-            self.notices_url,
+            self.public_body_url,
             (
-                "Official Eagle Mountain Recorder current public notices; "
+                "Official Eagle Mountain hearing descriptions on Utah Public Notice; "
                 f"{len(permits)} development hearing item(s), latest hearing {newest}; "
                 "planning-stage intelligence only; OpenGov is treated as a submission portal, not a bulk feed"
             ),
             scope_id=self.SCOPE_ID,
         )
+
+    @classmethod
+    def parse_pmn_notice(cls, html, url):
+        hearing_date, text = notice_details(html)
+        if not hearing_date or 'Eagle Mountain Planning Commission' not in text:
+            return []
+        permits = []
+        for line in text.splitlines():
+            title, sep, body = line.strip().partition(': ')
+            if (not sep or not re.search(r'\b(?:development agreement|site plan|preliminary plat|final plat|rezone|rezoning|lot split)\b', title, re.I)
+                    or re.search(r'\b(?:city code|amends? the city(?:\'s)? code|proposing amendments to an overlay zone)\b', body, re.I)):
+                continue
+            parcel = re.search(r'\b\d{2}:\d{3}:\d{4}\b', body)
+            digest = hashlib.sha1(f'{title}|{hearing_date}|{url}'.lower().encode()).hexdigest()[:12].upper()
+            permits.append(Permit(
+                state='UT', jurisdiction=cls.name, permit_number=f'EAGLE-PLAN-{digest}',
+                issued_date=hearing_date, permit_type='Planning Public Hearing', address='',
+                project_name=title, apn=parcel[0] if parcel else None,
+                status='Planning Commission Public Hearing', source_name='Utah Public Notice - Eagle Mountain',
+                source_url=url, raw={'lead_stage': 'PLANNING', 'hearing_date': hearing_date,
+                                     'date_semantics': 'scheduled_public_hearing_date', 'notice_title': title},
+            ))
+        return permits
 
     @classmethod
     def parse_page(cls, html: str, source_url: str) -> list[Permit]:

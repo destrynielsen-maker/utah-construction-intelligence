@@ -85,3 +85,10 @@ The default GitHub Actions schedule runs every six hours. That cadence is intent
 If a source fails, the pipeline records a source error, keeps historical permits, and continues with other sources.
 
 Source health reports project activity separately from actual permit issue dates. RSS and current builder rankings use permits found in the latest successful collection from sources whose issued dates meet their freshness threshold. Historical, closed, and project records remain available through the dashboard's record-stage filter.
+
+## Source repairs checked December 3, 2026
+
+- Spanish Fork uses the city's [official Planning Commission notices](https://www.utah.gov/pmn/sitemap/publicbody/6.html). The old City CMS project-list endpoint timed out. The December 2 agenda identifies site-specific development cases at 750 South 2000 East and 1700 West 1900 South.
+- [Eagle Mountain](https://www.utah.gov/pmn/sitemap/notice/1126411.html) and [Payson](https://www.utah.gov/pmn/sitemap/notice/1125109.html) use the individual notice descriptions when index titles omit project specifics. Their December 8 and 9 dates are scheduled hearings.
+- [American Fork](https://www.utah.gov/pmn/sitemap/notice/1124635.html), [Highland](https://www.utah.gov/pmn/sitemap/notice/1123737.html), and [Fruit Heights](https://www.utah.gov/pmn/sitemap/notice/1118095.html) now capture additional site-specific hearings or plat reviews. American Fork's separate construction inventory still dates to June 30.
+- [Summit County planning notices](https://www.utah.gov/pmn/sitemap/publicbody/1503.html) provide dated hearings. Its separate permit report still ends October 31 and its live permit portal requires sign-in. [Cedar Hills](https://www.utah.gov/pmn/sitemap/publicbody/434.html) canceled its August through November Planning Commission meetings. The latest project-specific items found remain July 14.

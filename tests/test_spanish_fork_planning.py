@@ -82,6 +82,20 @@ class SpanishForkPlanningTests(unittest.TestCase):
         self.assertEqual(94, stats["single_family_permits"])
         self.assertEqual(132, stats["multi_unit_permits"])
 
+    def test_official_agenda_keeps_site_specific_hearing_as_planning(self) -> None:
+        html = '''<dl><dt>Event Start Date &amp; Time</dt><dd>December 2, 2026 06:00 PM</dd>
+        <dd class="agenda">PUBLIC NOTICE for the Planning Commission of Spanish Fork, Utah.
+4.1 Larson Park Zone Change &amp; Preliminary Plat
+The project is located at approximately 1700 West 1900 South.
+4.2 Hollow Acres Text Amendment
+This proposal involves amending the city code.
+5. ADJOURN</dd></dl>'''
+        permits = SpanishForkCollector.parse_pmn_agenda(html, "https://www.utah.gov/pmn/sitemap/notice/1127723.html")
+        self.assertEqual(len(permits), 1)
+        self.assertEqual(permits[0].issued_date, "2026-12-02")
+        self.assertEqual(permits[0].address, "1700 West 1900 South")
+        self.assertFalse(permits[0].has_issue_date)
+
 
 if __name__ == "__main__":
     unittest.main()

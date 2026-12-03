@@ -15,6 +15,7 @@ from ..models import Permit
 DEVELOPMENT_SIGNALS = (
     "preliminary plat",
     "final plat",
+    "plat amendment",
     "rezone",
     "zone change",
     "zoning map amendment",
@@ -205,6 +206,8 @@ class FruitHeightsCollector:
             return "Planning Preliminary Plat"
         if "final plat" in lowered:
             return "Planning Final Plat"
+        if "plat amendment" in lowered:
+            return "Planning Plat Amendment"
         if "site plan" in lowered:
             return "Planning Site Plan"
         if "conditional use permit" in lowered:
@@ -219,6 +222,8 @@ class FruitHeightsCollector:
 
     @classmethod
     def _project_name(cls, item: str, address: str, permit_type: str) -> str:
+        if permit_type == "Planning Plat Amendment":
+            return cls._clean(item)[:180]
         patterns = (
             r"Preliminary Plat approval for\s+(?:the\s+)?(.+?)\s*\(",
             r"Final Plat approval for\s+(?:the\s+)?(.+?)\s*\(",

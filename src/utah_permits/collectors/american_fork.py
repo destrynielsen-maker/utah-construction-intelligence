@@ -10,6 +10,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from .base import CollectionResult, new_session
+from .public_notices import notice_details, notice_links
 from ..models import Permit
 
 
@@ -50,6 +51,7 @@ class AmericanForkCollector:
         "American-Fork-City-Community-Development-Active-and-Pending-Projects"
     )
     notices_url = "https://www.americanfork.gov/1128/Public-Meetings-Notices"
+    public_body_url = "https://www.utah.gov/pmn/sitemap/publicbody/183.html"
 
     def collect(self, session: requests.Session | None = None) -> CollectionResult:
         session = session or new_session()
@@ -76,6 +78,18 @@ class AmericanForkCollector:
         except Exception as exc:
             notes.append(f"public notices unavailable ({type(exc).__name__}: {exc})")
 
+        try:
+            response = session.get(self.public_body_url, timeout=25)
+            response.raise_for_status()
+            for url in notice_links(response.text, response.url, r'planning commission.*public notice')[:3]:
+                notice = session.get(url, timeout=20)
+                notice.raise_for_status()
+                hearings = self.parse_pmn_notice(notice.text, notice.url)
+                permits.extend(hearings)
+                notice_count += len(hearings)
+        except (requests.RequestException, ValueError) as exc:
+            notes.append(f"state planning notices unavailable ({type(exc).__name__})")
+
         by_key = {permit.key: permit for permit in permits}
         permits = sorted(
             by_key.values(),
@@ -99,10 +113,28 @@ class AmericanForkCollector:
         return CollectionResult(
             self.name,
             permits,
-            self.notices_url,
+            self.public_body_url,
             note,
             scope_id=self.SCOPE_ID,
         )
+
+    @classmethod
+    def parse_pmn_notice(cls, html, url):
+        date, text = notice_details(html)
+        if not date or 'American Fork City Planning Commission' not in text:
+            return []
+        permits = []
+        pattern = (r'\b(?:proposed|requested) (Zone Change|Rezone|Site Plan|Preliminary Plat|Final Plat|Development Agreement)'
+                   r',?\s+known as ([^,\n]+),\s+located at (?:approximately )?([^,\n]+)')
+        for kind, project, address in re.findall(pattern, text, re.I):
+            key = hashlib.sha1(f'{kind}|{project}|{address}'.lower().encode()).hexdigest()[:12].upper()
+            permits.append(Permit(
+                state='UT', jurisdiction=cls.name, permit_number=f'AF-HEAR-{key}', issued_date=date,
+                permit_type='Planning ' + kind, address=address.strip(), project_name=project.strip(),
+                status='Planning Commission Public Hearing', source_name='Utah Public Notice - American Fork',
+                source_url=url, raw={'lead_stage': 'PLANNING', 'date_semantics': 'scheduled_public_hearing_date'},
+            ))
+        return permits
 
     @classmethod
     def parse_report_pdf(cls, content: bytes, source_url: str) -> list[Permit]:

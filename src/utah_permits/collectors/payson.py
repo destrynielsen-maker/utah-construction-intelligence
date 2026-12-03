@@ -9,6 +9,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from .base import CollectionResult, new_session
+from .public_notices import notice_details, notice_links
 from ..models import Permit
 
 
@@ -52,6 +53,18 @@ class PaysonCollector:
         response = session.get(self.public_body_url, timeout=45)
         response.raise_for_status()
         permits = self.parse_public_body(response.text, response.url)
+        indexed_urls = {permit.source_url for permit in permits}
+        unavailable = 0
+        for url in notice_links(response.text, response.url, r'public hearing')[:4]:
+            if url in indexed_urls:
+                continue
+            try:
+                notice = session.get(url, timeout=20)
+                notice.raise_for_status()
+            except requests.RequestException:
+                unavailable += 1
+                continue
+            permits.extend(self.parse_project_notice(notice.text, notice.url))
         if not permits:
             raise RuntimeError("Payson Planning Commission source returned no project-specific hearing items")
 
@@ -62,13 +75,27 @@ class PaysonCollector:
             "cancelled meetings and generic agenda notices excluded; planning-stage intelligence only; "
             "the City-linked Applications Currently Under Review StoryMap is retained only as historical context because its ArcGIS item was last modified in 2024"
         )
-        return CollectionResult(
-            self.name,
-            permits,
-            self.public_body_url,
-            note,
-            scope_id=self.SCOPE_ID,
-        )
+        if unavailable:
+            note += f". {unavailable} individual hearing notices unavailable"
+        return CollectionResult(self.name, permits, self.public_body_url, note, scope_id=self.SCOPE_ID)
+
+    @classmethod
+    def parse_project_notice(cls, html, url):
+        event_date, agenda = notice_details(html)
+        if not event_date or 'Payson City Planning Commission' not in agenda:
+            return []
+        permits = []
+        for match in re.finditer(r'^\s*-\s*Planned Residential Development:\s*(.*?)\s+-\s*(.+)$', agenda, re.I | re.M):
+            name, body = match.groups()
+            if not re.search(r'\b(?:parcel|located)\b', body, re.I):
+                continue
+            permit = cls._permit_from_candidate(name, event_date, 'Payson Planning Commission Public Hearing', url, 'notice_description')
+            permit.permit_type = 'Planning Subdivision/Plat'
+            location = re.search(r'\b\d{1,5} (?:North|South|East|West) and \d{1,5} (?:North|South|East|West)\b', body, re.I)
+            if location:
+                permit.address = location[0]
+            permits.append(permit)
+        return permits
 
     @classmethod
     def parse_public_body(cls, html: str, source_url: str) -> list[Permit]:

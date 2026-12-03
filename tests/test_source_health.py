@@ -95,6 +95,18 @@ class SourceHealthTests(unittest.TestCase):
         self.assertEqual(health["latest_project_date"], "2026-08-31")
         self.assertEqual(health["status"], "stale")
 
+    def test_reading_a_project_snapshot_does_not_refresh_actual_project_dates(self):
+        history = Permit("UT", "American Fork", "C-1", "2026-06-30", "New Residential", "1 Main St", "test", "https://example.test",
+                         raw={"lead_stage": "CONSTRUCTION", "date_semantics": "construction_status_date"})
+        snapshot = Permit("UT", "American Fork", "P-1", "2026-12-03", "Planning Review", "2 Main St", "test", "https://example.test",
+                          raw={"lead_stage": "PLANNING", "date_semantics": "source_snapshot_date"})
+        report = SimpleNamespace(source="American Fork", permits=[history, snapshot], source_url="https://example.test", note="")
+        health = _successful_source_status(report, 1, None, "2026-12-03T18:00:00+00:00", date(2026, 12, 3))
+        self.assertEqual(health["status"], "stale")
+        self.assertEqual(health["latest_project_date"], "2026-06-30")
+        self.assertEqual(health["latest_construction_date"], "2026-06-30")
+        self.assertEqual(health["project_snapshot_date"], "2026-12-03")
+
 
 if __name__ == "__main__":
     unittest.main()

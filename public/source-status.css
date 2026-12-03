@@ -1,0 +1,24 @@
+.source-status { scroll-margin-top: 16px; }
+.source-status h2 { font-size: 1.25rem; margin: 0; }
+.source-status summary { cursor: pointer; }
+.source-status summary:focus-visible { outline: 2px solid #175cd3; outline-offset: 2px; }
+.source-group[data-level="good"], .source-card[data-level="good"] { --line: #24704b; --ink: #125339; --fill: #e4f4eb; }
+.source-group[data-level="limited"], .source-card[data-level="limited"] { --line: #967000; --ink: #684900; --fill: #fff2cd; }
+.source-group[data-level="blocked"], .source-card[data-level="blocked"] { --line: #b14240; --ink: #872825; --fill: #fce9e7; }
+.source-group { margin: 10px 0; border: 1px solid #e1e6ef; border-radius: 8px; }
+.source-group > summary { padding: 12px 14px; border-left: 4px solid var(--line); border-radius: 7px; background: var(--fill); color: var(--ink); font-weight: 700; }
+.source-group[open] > summary { border-radius: 7px 7px 0 0; }
+.source-group .group-count { display: inline-block; margin: 0 8px; padding: 2px 7px; border-radius: 6px; background: white; font-size: .82rem; }
+.source-group .group-description { font-size: .82rem; font-weight: 500; }
+.source-list { padding: 0 15px; }
+.source-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(290px, 1fr); gap: 8px 20px; padding: 14px 0; border-bottom: 1px solid #e1e6ef; }
+.source-card:last-child { border-bottom: 0; }
+.source-card h3 { font-size: .97rem; margin: 0; }
+.source-card p { margin: 5px 0 0; font-size: .86rem; line-height: 1.4; }
+.source-badge { display: inline-block; padding: 3px 7px; margin: 0 0 3px 7px; border-radius: 5px; background: var(--fill); color: var(--ink); font-size: .75rem; }
+.source-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; margin: 0; font-size: .82rem; }
+.source-facts dt { color: #536176; }
+.source-facts dd { margin: 3px 0 0; overflow-wrap: anywhere; font-weight: 650; }
+.source-actions { display: flex; flex-wrap: wrap; gap: 8px 16px; grid-column: 1 / -1; font-size: .83rem; }
+.source-notes { flex: 1; min-width: 135px; overflow-wrap: anywhere; }
+@media (max-width: 650px) { .source-card { grid-template-columns: minmax(0, 1fr); } .group-description { display: block; margin-top: 3px; } }

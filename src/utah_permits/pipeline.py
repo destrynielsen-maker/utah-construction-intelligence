@@ -193,6 +193,17 @@ def _volume_health(records_seen: int, previous_records_seen: int | None) -> tupl
     return "normal", change_pct
 
 
+def _project_activity_dates(projects: list[Permit]) -> dict:
+    snapshots = [permit for permit in projects if permit.raw.get("date_semantics") == "source_snapshot_date"]
+    dated_activity = [permit for permit in projects if permit.raw.get("date_semantics") != "source_snapshot_date"]
+    construction = [permit for permit in dated_activity if permit.raw.get("lead_stage") == "CONSTRUCTION"]
+    return {
+        "latest_project_date": max(_valid_dates(dated_activity), default=None),
+        "latest_construction_date": max(_valid_dates(construction), default=None),
+        "project_snapshot_date": max(_valid_dates(snapshots), default=None),
+    }
+
+
 def _successful_source_status(
     result,
     qualified_count: int,
@@ -204,11 +215,11 @@ def _successful_source_status(
     issued = [permit for permit in result.permits if permit.has_issue_date]
     projects = [permit for permit in result.permits if not permit.has_issue_date]
     dates = [value for value in _valid_dates(issued) if value <= as_of.isoformat()]
-    project_dates = _valid_dates(projects)
+    project_activity = _project_activity_dates(projects)
     newest = max(dates) if dates else None
     oldest = min(dates) if dates else None
     freshness_status, age_days, threshold = _freshness(result.source, newest, as_of)
-    latest_project = max(project_dates, default=None)
+    latest_project = project_activity["latest_project_date"]
     if not issued and latest_project:
         freshness_status, _, _ = _freshness(result.source, latest_project, as_of)
     scope_id = getattr(result, "scope_id", None)
@@ -252,7 +263,7 @@ def _successful_source_status(
         "project_records_seen": len(projects),
         "newest_permit_date": newest,
         "oldest_permit_date": oldest,
-        "latest_project_date": latest_project,
+        **project_activity,
         "days_since_newest_permit": age_days,
         "freshness_threshold_days": threshold,
         "previous_records_seen": previous_count,
@@ -274,6 +285,7 @@ def _failed_source_status(
     as_of: date,
 ) -> dict:
     cached = [p for p in existing.values() if p.jurisdiction == collector.name]
+    project_activity = _project_activity_dates([permit for permit in cached if not permit.has_issue_date])
     cached_dates = [value for value in _valid_dates([permit for permit in cached if permit.has_issue_date])
                     if value <= as_of.isoformat()]
     previous_issuance = previous if previous and previous.get("issued_records_seen") else {}
@@ -306,6 +318,7 @@ def _failed_source_status(
         "cached_qualifying_records": cached_qualifying,
         "newest_permit_date": newest,
         "oldest_permit_date": oldest,
+        **project_activity,
         "days_since_newest_permit": age_days,
         "freshness_threshold_days": threshold,
         "previous_records_seen": (previous or {}).get("records_seen"),
@@ -360,10 +373,12 @@ def run(root: Path) -> dict:
             source_status.append(health)
             if health["freshness_status"] == "fresh" and health["status"] in {"healthy", "warning"}:
                 earliest = (as_of - timedelta(days=90)).isoformat()
-                current_issued_keys.update(permit.key for permit in result.permits
-                                           if permit.has_issue_date and permit.address.strip()
-                                           and not (permit.is_completed or permit.is_inactive)
-                                           and earliest <= permit.issued_date <= as_of.isoformat())
+                source_leads = {permit.key for permit in result.permits if permit.qualifies
+                                and permit.has_issue_date and permit.address.strip()
+                                and not (permit.is_completed or permit.is_inactive)
+                                and earliest <= permit.issued_date <= as_of.isoformat()}
+                current_issued_keys.update(source_leads)
+                health["current_issued_leads"] = len(source_leads)
         except Exception as exc:
             source_status.append(
                 _failed_source_status(collector, exc, previous, existing, generated_at, as_of)

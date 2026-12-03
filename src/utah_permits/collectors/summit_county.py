@@ -11,6 +11,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from .base import CollectionResult, new_session
+from .public_notices import notice_details, notice_links
 from ..models import Permit
 
 
@@ -25,6 +26,7 @@ class SummitCountyCollector:
     SCOPE_ID = "issued-permits+planning-agendas-v1"
     pdf_url = "https://www.summitcountyutah.gov/558/Issued-Building-Permits"
     calendar_url = "https://www.summitcountyutah.gov/calendar.aspx"
+    public_body_url = "https://www.utah.gov/pmn/sitemap/publicbody/1503.html"
 
     def collect(self, session: requests.Session | None = None) -> CollectionResult:
         session = session or new_session()
@@ -50,26 +52,31 @@ class SummitCountyCollector:
             notes.append(f"issued-permit report unavailable ({type(exc).__name__}: {exc})")
 
         try:
-            agendas = self.discover_current_planning_agendas(session)
-            planning: list[Permit] = []
-            for district, agenda_date, agenda_url in agendas[:4]:
-                response = session.get(agenda_url, timeout=45)
-                response.raise_for_status()
-                planning.extend(
-                    self.parse_planning_agenda_pdf(
-                        response.content,
-                        agenda_date,
-                        agenda_url,
-                        district,
-                    )
-                )
+            index = session.get(self.public_body_url, timeout=25)
+            index.raise_for_status()
+            links = notice_links(index.text, index.url, r'planning commission')[:7]
+            planned = {}
+            failures = 0
+            for url in links:
+                try:
+                    notice = session.get(url, timeout=20)
+                    notice.raise_for_status()
+                except requests.RequestException:
+                    failures += 1
+                    continue
+                for permit in self.parse_pmn_notice(notice.text, notice.url):
+                    previous = planned.get(permit.key)
+                    if not previous or previous.issued_date < permit.issued_date:
+                        planned[permit.key] = permit
+            if links and failures == len(links):
+                raise RuntimeError('The county planning notices could not be read')
+            planning = list(planned.values())
             permits.extend(planning)
-            if agendas and not has_issued_report:
-                primary_url = agendas[-1][2]
-            latest_agenda = max((x[1] for x in agendas), default="unknown")
+            if not has_issued_report:
+                primary_url = self.public_body_url
+            latest_agenda = max((permit.issued_date for permit in planning), default="unknown")
             notes.append(
-                f"current planning agendas: {len(agendas)} agenda(s), "
-                f"{len(planning)} project item(s), latest {latest_agenda}"
+                f"Utah Public Notice planning documents: {len(planning)} project item(s), latest {latest_agenda}"
             )
             successful_sources += 1
         except Exception as exc:
@@ -85,6 +92,33 @@ class SummitCountyCollector:
             "; ".join(notes),
             scope_id=self.SCOPE_ID,
         )
+
+    @classmethod
+    def parse_pmn_notice(cls, html, url):
+        meeting_date, agenda = notice_details(html)
+        board = re.search(r'\b(Eastern Summit County|Snyderville Basin) Planning Commission\b', agenda, re.I)
+        if not meeting_date or not board or re.search(r'\b(?:CANCELLED|CANCELED)\b', agenda[:380], re.I):
+            return []
+        permits = []
+        text = re.sub(r'\s+', ' ', agenda)
+        for part in re.split(r'(?=Public Hearing, Possible (?:Action|Recommendation))', text, flags=re.I):
+            item = re.match(r'Public Hearing, Possible (?:Action|Recommendation) regarding (.+?)\.\s+Project\s*#(\d{2,4}-\d+)\b', part, re.I)
+            if not item:
+                continue
+            description, number = item.groups()
+            site = re.search(r'\blocated at (\d[^;,]+)', description, re.I)
+            kind = re.match(r'(?:a |an |the proposed )?(Plat Amendment|Conditional Use Permit|Preliminary Plat|Final Plat|Development Agreement|Site Plan|Rezone)', description, re.I)
+            if not kind or not site:
+                continue
+            parcel = re.search(r'\bParcel\s+([A-Z0-9-]+)', description, re.I)
+            permits.append(Permit(
+                state='UT', jurisdiction=cls.name, permit_number=f'SUMMIT-PLAN-{number}',
+                issued_date=meeting_date, permit_type='Planning ' + kind[1], address=site[1].strip(),
+                project_name=f'{kind[1]} at {site[1].strip()}', apn=parcel[1] if parcel else None,
+                status='Planning Commission Public Hearing', source_name=f'Utah Public Notice - {board[1]}',
+                source_url=url, raw={'lead_stage': 'PLANNING', 'date_semantics': 'scheduled_public_hearing_date'},
+            ))
+        return permits
 
     def discover_current_planning_agendas(
         self,

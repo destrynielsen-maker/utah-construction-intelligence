@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Utah Construction Intelligence</title>
+  <link rel="stylesheet" href="source-status.css">
   <style>
     :root { font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #172033; background: #f5f7fb; }
     * { box-sizing: border-box; }
@@ -35,15 +36,8 @@
     td.money, td.score, td.units, td.date { white-space: nowrap; }
     .badge { display:inline-block; padding:3px 7px; border-radius:999px; background:#eef2f7; font-size:11px; font-weight:600; white-space:nowrap; }
     .muted { color:#667085; }
-    .source-healthy { font-weight: 700; color: #067647; }
-    .source-warning { font-weight: 700; color: #b54708; }
-    .source-stale { font-weight: 700; color: #b54708; }
-    .source-degraded { font-weight: 700; color: #b54708; }
-    .source-error, .source-no_data { font-weight: 700; color: #b42318; }
-    .health-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px; margin-top:10px; }
-    .health-item { border:1px solid #e1e6ef; border-radius:10px; padding:11px 12px; background:#fbfcfe; }
-    .health-item .meta { color:#667085; font-size:12px; margin-top:4px; line-height:1.45; }
-    .health-summary { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center; }
+    header nav { margin-top:12px; }
+    header nav a { color:#d3e5ff; }
     a { color: #175cd3; }
     @media(max-width: 1100px) { .advanced-filters { grid-template-columns:repeat(4,1fr); } }
     @media(max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } .filters { grid-template-columns: 1fr 1fr; } .advanced-filters { grid-template-columns:1fr 1fr; } }
@@ -54,6 +48,7 @@
 <header>
   <h1>Utah Construction Intelligence</h1>
   <p>Single-family, multifamily and commercial permits and construction activity</p>
+  <nav aria-label="Dashboard sections"><a href="#sources">Source status</a></nav>
 </header>
 <main>
   <section class="cards">
@@ -62,14 +57,6 @@
     <div class="card"><div class="label">Multifamily</div><div class="value" id="multi">—</div></div>
     <div class="card"><div class="label">Commercial</div><div class="value" id="commercial">—</div></div>
     <div class="card"><div class="label">Reported valuation across records</div><div class="value" id="valuation">—</div></div>
-  </section>
-
-  <section class="panel" id="sourceHealthTop">
-    <div class="health-summary">
-      <div><strong>Source coverage</strong><div class="muted" id="coverageSummary">Loading source health…</div></div>
-      <div class="muted" id="coverageFreshness"></div>
-    </div>
-    <div class="health-grid" id="sourceCards"></div>
   </section>
 
   <section class="panel">
@@ -126,11 +113,13 @@
     </div>
   </section>
 
-  <section class="panel">
-    <strong>Source health details</strong>
-    <div id="sources" style="margin-top:8px"></div>
+  <section class="panel source-status" id="sources" aria-labelledby="sourceHeading">
+    <h2 id="sourceHeading">Source status</h2>
+    <p class="muted" id="sourceChecked" aria-live="polite">Loading source status…</p>
+    <div id="sourceGroups"></div>
   </section>
 </main>
+<script src="source-status.js" defer></script>
 <script>
 const money = n => n == null ? '—' : new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -283,28 +272,6 @@ async function boot(){
     render();
   }));
   render();
-  try {
-    const status=await fetch('data/sources.json?'+Date.now()).then(r=>r.json());
-    const sources=status.sources||[];
-    const healthy=sources.filter(s=>s.status==='healthy').length;
-    const issues=sources.length-healthy;
-    document.querySelector('#coverageSummary').textContent=`${healthy} healthy / ${sources.length} configured${issues?` — ${issues} need attention`:''}`;
-    const newest=sources.map(s=>s.newest_permit_date).filter(Boolean).sort().pop();
-    document.querySelector('#coverageFreshness').textContent=newest?`Newest issue date: ${newest}`:'';
-    document.querySelector('#sourceCards').innerHTML=sources.map(s=>{
-      const live=s.records_seen||0;
-      const cached=s.cached_records||0;
-      const countText=s.technical_status==='error' && cached ? `${cached.toLocaleString()} cached records` : `${live.toLocaleString()} records`;
-      const issuance=s.newest_permit_date ? `Latest issuance ${s.newest_permit_date}` : 'No issue date reported';
-      const project=s.latest_project_date ? ` · Project activity ${s.latest_project_date}` : '';
-      const success=s.last_success_at ? `Last success: ${new Date(s.last_success_at).toLocaleString()}` : 'No successful collection recorded';
-      return `<div class="health-item"><div class="source-${esc(s.status)}">${esc(s.source)} — ${esc(String(s.status).replace('_',' ').toUpperCase())}</div><div class="meta">${countText}<br>${esc(issuance+project)}<br>${esc(success)}</div></div>`;
-    }).join('');
-    document.querySelector('#sources').innerHTML=sources.map(s=>`<details style="margin:7px 0"><summary class="source-${esc(s.status)}">${esc(s.source)} — ${esc(String(s.status).replace('_',' ').toUpperCase())}</summary><p class="muted">${esc(s.note||'')}</p></details>`).join('');
-  } catch(e) {
-    document.querySelector('#coverageSummary').textContent='Source status unavailable.';
-    document.querySelector('#sources').textContent='Source status unavailable.';
-  }
 }
 boot();
 </script>
