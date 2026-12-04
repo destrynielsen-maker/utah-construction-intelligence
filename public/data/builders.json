@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T19:14:29+00:00",
+  "generated_at": "2026-12-04T01:09:18+00:00",
   "builders": [
     {
       "contractor": "Jacobsen Construction Company, Inc.",
@@ -168,6 +168,18 @@
         "Orem"
       ],
       "top_score": 45
+    },
+    {
+      "contractor": "PNE Construction",
+      "permits_90d": 1,
+      "single_family": 0,
+      "multifamily": 0,
+      "commercial": 1,
+      "combined_valuation": 2900000.0,
+      "jurisdictions": [
+        "Orem"
+      ],
+      "top_score": 42
     },
     {
       "contractor": "Gordon Milar Construction LLC",
