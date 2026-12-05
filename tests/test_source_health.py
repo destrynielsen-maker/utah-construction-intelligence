@@ -7,12 +7,35 @@ from utah_permits.pipeline import (
     _freshness,
     _successful_source_status,
     _failed_source_status,
+    _needs_scheduled_issuance_check,
+    _record_scheduled_issuance_health,
     _volume_health,
 )
 from utah_permits.collectors.provo import ProvoCollector
 
 
 class SourceHealthTests(unittest.TestCase):
+    def test_one_scheduled_check_can_verify_a_permit_source_before_its_normal_poll(self):
+        previously_checked = {
+            "scope_id": "monthly",
+            "issued_records_seen": 84,
+            "last_issuance_success_at": "2026-12-05T19:00:00+00:00",
+        }
+        self.assertTrue(_needs_scheduled_issuance_check(previously_checked, True))
+        self.assertFalse(_needs_scheduled_issuance_check(previously_checked, False))
+        self.assertFalse(_needs_scheduled_issuance_check({"project_records_seen": 8}, True))
+
+        scheduled_time = "2026-12-05T21:37:00+00:00"
+        checked = dict(previously_checked)
+        _record_scheduled_issuance_health(checked, previously_checked, True, scheduled_time)
+        self.assertEqual(checked["last_scheduled_issuance_success_at"], scheduled_time)
+        self.assertFalse(_needs_scheduled_issuance_check(checked, True))
+
+        failed = {"scope_id": "monthly", "last_issuance_success_at": scheduled_time}
+        _record_scheduled_issuance_health(failed, checked, True, "2026-12-07T21:37:00+00:00")
+        self.assertEqual(failed["last_scheduled_issuance_success_at"], scheduled_time)
+        self.assertEqual(failed["last_scheduled_issuance_attempt_at"], "2026-12-07T21:37:00+00:00")
+
     def test_provo_uses_live_mapserver(self):
         self.assertEqual(
             ProvoCollector.layer_url,
