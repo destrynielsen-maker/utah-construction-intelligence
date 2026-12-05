@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 
 from .agency_exports import EXPORT_KIND
+from .collectors.saratoga_springs_building import SOURCE_KIND as SARATOGA_BUILDING_KIND
 from .models import Permit
 
 
@@ -32,6 +33,11 @@ def _source_specific_classification(p: Permit) -> tuple[str, bool, str] | None:
     permit_type = _norm(p.permit_type)
     building_use = (p.building_use or "").strip().upper()
     if p.raw.get("source_kind") == "official_planning_agenda":
+        return "OTHER", False, "HIGH"
+    if p.raw.get("source_kind") == SARATOGA_BUILDING_KIND:
+        case_class = p.raw.get("new_build_classification")
+        if p.has_issue_date and case_class in {"SINGLE_FAMILY", "MULTIFAMILY"}:
+            return case_class, True, "HIGH"
         return "OTHER", False, "HIGH"
     if p.raw.get("source_kind") == EXPORT_KIND:
         if not p.has_issue_date:

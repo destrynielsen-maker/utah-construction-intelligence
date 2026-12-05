@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Protocol
 
 import requests
@@ -25,6 +25,7 @@ class CollectionResult:
     # Source-health volume comparisons are only meaningful inside the same scope.
     scope_id: str | None = None
     issuance_error: str | None = None
+    coverage_metadata: dict = field(default_factory=dict)
 
 
 class Collector(Protocol):

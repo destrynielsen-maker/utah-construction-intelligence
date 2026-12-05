@@ -37,6 +37,7 @@ from .collectors.salt_lake_city import SaltLakeCityCollector
 from .collectors.sandy import SandyCollector
 from .collectors.santaquin import SantaquinCollector
 from .collectors.saratoga_springs import SaratogaSpringsCollector
+from .collectors.saratoga_springs_building import SaratogaSpringsBuildingCollector
 from .collectors.south_jordan import SouthJordanCollector
 from .collectors.south_salt_lake import SouthSaltLakeCollector
 from .collectors.spanish_fork import SpanishForkCollector
@@ -53,7 +54,7 @@ from .dashboard import write_public_data
 from .feeds import write_all_feeds
 from .models import Permit
 from .permit_events import PermitEventLedger
-from .public_contract import mountain_date
+from .public_contract import COVERAGE_METADATA_FIELDS, mountain_date
 from .reconcile import alternate_permit_ids, reconcile_permit
 from .storage import load_permits, save_permits
 
@@ -66,6 +67,7 @@ COLLECTORS = [
     OgdenCollector(),
     LehiCollector(),
     SaratogaSpringsCollector(),
+    SaratogaSpringsBuildingCollector(),
     EagleMountainCollector(),
     AmericanForkCollector(),
     SpanishForkCollector(),
@@ -109,6 +111,7 @@ SOURCE_FRESHNESS_DAYS = {
     "South Salt Lake": 50,
     "Lehi": 21,
     "Saratoga Springs": 45,
+    "Saratoga Springs building permits": 14,
     "Eagle Mountain": 30,
     "American Fork": 30,
     "Spanish Fork": 14,
@@ -193,6 +196,10 @@ def _freshness(source: str, newest_date: str | None, as_of: date) -> tuple[str, 
         return "unknown", None, threshold
     age = (as_of - date.fromisoformat(newest_date)).days
     return ("fresh" if age <= threshold else "stale"), age, threshold
+
+
+def _freshness_scope(source: str, issuer: str) -> str:
+    return source if source in SOURCE_FRESHNESS_DAYS else issuer
 
 
 def _eligible_issued_keys(permits, as_of: date) -> set[str]:
@@ -299,10 +306,11 @@ def _successful_source_status(
     newest = max(dates) if dates else None
     oldest = min(dates) if dates else None
     issuer = getattr(result, "issuing_authority", result.source)
-    freshness_status, age_days, threshold = _freshness(issuer, newest, as_of)
+    freshness_scope = _freshness_scope(result.source, issuer)
+    freshness_status, age_days, threshold = _freshness(freshness_scope, newest, as_of)
     latest_project = project_activity["latest_project_date"]
     if not issued and latest_project:
-        freshness_status, _, _ = _freshness(issuer, latest_project, as_of)
+        freshness_status, _, _ = _freshness(freshness_scope, latest_project, as_of)
     scope_id = getattr(result, "scope_id", None)
     previous = previous or {}
     baseline = _last_good_volume(previous)
@@ -322,7 +330,7 @@ def _successful_source_status(
         newest = previous.get("newest_permit_date") or newest
         oldest = previous.get("oldest_permit_date") or oldest
         if incomplete and last_complete_issuance:
-            freshness_status, age_days, threshold = _freshness(issuer, newest, as_of)
+            freshness_status, age_days, threshold = _freshness(freshness_scope, newest, as_of)
             freshness_status = "stale"
     complete_read = bool(result.permits) and not incomplete
     if complete_read:
@@ -413,7 +421,7 @@ def _failed_source_status(
                     if value <= as_of.isoformat()]
     newest = max(filter(None, [*cached_dates, previous_issuance.get("newest_permit_date")]), default=None)
     oldest = min(filter(None, [*cached_dates, previous_issuance.get("oldest_permit_date")]), default=None)
-    freshness_status, age_days, threshold = _freshness(issuer, newest, as_of)
+    freshness_status, age_days, threshold = _freshness(_freshness_scope(collector.name, issuer), newest, as_of)
     last_success = (previous or {}).get("last_success_at")
     cached_available = bool(cached or last_success)
     status = "degraded" if cached_available else "error"
@@ -453,6 +461,7 @@ def _failed_source_status(
         ),
         "cached_data_available": cached_available,
         **_last_good_volume(previous_issuance),
+        **{field: previous_issuance[field] for field in COVERAGE_METADATA_FIELDS if field in previous_issuance},
         "source_url": getattr(
             collector,
             "layer_url",
@@ -620,7 +629,8 @@ def run(root: Path) -> dict:
                 health = dict(previous)
                 newest = health.get("newest_permit_date")
                 if newest:
-                    freshness, age, _ = _freshness(getattr(collector, "issuing_authority", collector.name), newest, as_of)
+                    scope = _freshness_scope(collector.name, getattr(collector, "issuing_authority", collector.name))
+                    freshness, age, _ = _freshness(scope, newest, as_of)
                     if health.get("issuance_status") not in {"error", "incomplete"}:
                         health["freshness_status"] = freshness
                     health["days_since_newest_permit"] = age
@@ -642,6 +652,8 @@ def run(root: Path) -> dict:
             )
             health = _successful_source_status(accepted, qualified_count, previous, generated_at, as_of,
                                                records_seen=len(result.permits))
+            metadata = getattr(result, "coverage_metadata", {})
+            health.update({field: metadata[field] for field in COVERAGE_METADATA_FIELDS if field in metadata})
             health["review_count"] = len(issues)
             if issues:
                 health["note"] += f" {len(issues)} conflicting permit identities were held for review."

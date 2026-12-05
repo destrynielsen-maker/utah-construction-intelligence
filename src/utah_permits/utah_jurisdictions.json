@@ -1152,6 +1152,7 @@
     "Woods Cross"
   ],
   "notes": {
+    "Eagle Mountain": "The official OpenGov application catalog returned HTTP 403 from the collection environment. Its published GIS service contains geographic inputs without individual issued building permit records.",
     "Cedar City": "Official planning notices are available. A public issued-permit feed remains unverified.",
     "Davis County": "Individual municipal sources are tracked separately. County issued-permit feed still needs verification.",
     "Greater Salt Lake Municipal Services District": "The checked official permit layer ends in June 2022.",
