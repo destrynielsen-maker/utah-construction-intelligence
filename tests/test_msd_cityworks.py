@@ -15,10 +15,10 @@ def _milliseconds(day, hour=16):
 
 def _feature(number, oid, **fields):
     return {"attributes": {
-        "objectid": oid, "case_number": number, "date_issued": _milliseconds(24, 1),
-        "case_group": "Building", "date_accepted": _milliseconds(12), "date_closed": None,
-        "case_type_desc": "Residential Single Family", "case_status": "ISSUEDWCOM", "status_code": "ISSUE",
-        "city": "KEARNS", "location": "123 Sample Road, Kearns, 84118", **fields,
+        "CaObjectId": oid, "CaseNumber": number, "DateIssued": _milliseconds(24, 1),
+        "CaseGroup": "Building", "DateAccepted": _milliseconds(12), "IsIssued": 1,
+        "CaseTypeDesc": "Residential Single Family", "CaseStatus": "ISSUEDWCOM", "StatusCode": "ISSUE",
+        "Location": "123 Sample Road, Kearns, 84118", **fields,
     }}
 
 
@@ -34,27 +34,38 @@ class MSDCityworksTests(unittest.TestCase):
     def test_bounded_pages_and_official_identity_preserve_city_date_and_original_codes(self):
         result, session = self.collect(
             {"count": 3}, {"features": [_feature("SFD26-001", 1), _feature("NCC26-003", 2,
-             case_type_desc="Commercial New Construction", case_status="CLOSED", status_code="DONE",
-             date_closed=_milliseconds(26))], "exceededTransferLimit": True},
-            {"features": [_feature("TWN26-003", 3, case_status="2NDISS", status_code="OPEN")]},
+             CaseTypeDesc="Commercial New Construction", CaseStatus="CLOSED", StatusCode="DONE")],
+             "exceededTransferLimit": True},
+            {"features": [_feature("TWN26-003", 3, CaseStatus="2NDISS", StatusCode="OPEN")]},
+            {"count": 1}, {"features": [{"attributes": {
+                "case_number": "NCC26-003", "objectid": 1, "ca_object_id": 2, "date_issued": _milliseconds(24, 1),
+                "location": "123 Sample Road, Kearns, 84118", "case_type_desc": "Commercial New Construction",
+                "city": "KEARNS", "date_closed": _milliseconds(26), "case_status": "CLOSED", "status_code": "DONE",
+            }}]},
         )
         self.assertEqual(2, len(result.permits))
-        self.assertEqual([None, 0, 2], [call.kwargs["params"].get("resultOffset") for call in session.get.call_args_list])
-        for call in session.get.call_args_list:
-            self.assertIn("case_group = 'Building'", call.kwargs["params"]["where"])
+        self.assertEqual([None, 0, 2, None, 0], [call.kwargs["params"].get("resultOffset") for call in session.get.call_args_list])
+        for call in session.get.call_args_list[:3]:
+            self.assertIn("CaseGroup = 'Building'", call.kwargs["params"]["where"])
             self.assertIn("2026-09-06", call.kwargs["params"]["where"])
             self.assertEqual("false", call.kwargs["params"]["returnGeometry"])
         p, closed = result.permits
         self.assertEqual("UT:GREATER SALT LAKE MUNICIPAL SERVICES DISTRICT:SFD26-001", p.key)
-        self.assertEqual(("Kearns", "2026-11-23", "Issued"), (p.area, p.issued_date, p.status))
+        self.assertEqual(("Kearns", "2026-11-23", "Issued"), (p.raw["district_service_area"], p.issued_date, p.status))
         self.assertEqual("ISSUEDWCOM", p.raw["cityworks_case_status"])
         self.assertEqual("2026-11-12", p.raw["application_recorded_date"])
         self.assertEqual("SINGLE_FAMILY", p.raw["new_building_category"])
         self.assertIsNone(p.contractor)
-        self.assertEqual(["case_number = 'SFD26-001'"], parse_qs(urlsplit(p.source_url).query)["where"])
+        self.assertIsNone(p.area)
+        self.assertEqual(p.source_url, p.agency_permit_url)
+        self.assertEqual(["CaseNumber = 'SFD26-001'"], parse_qs(urlsplit(p.source_url).query)["where"])
+        self.assertEqual(["case_number = 'NCC26-003'"],
+                         parse_qs(urlsplit(closed.raw["corroborating_source_url"]).query)["where"])
         self.assertEqual("2026-11-26", closed.raw["closure_date"])
         self.assertTrue(closed.is_inactive)
         self.assertFalse(closed.is_completed)
+        self.assertTrue(result.coverage_metadata["coverage_is_partial"])
+        self.assertEqual(1, result.coverage_metadata["source_review_count"])
 
     def test_changed_count_and_duplicate_id_fail_instead_of_returning_a_partial_snapshot(self):
         with self.assertRaisesRegex(ValueError, "page size disagrees"):
@@ -64,9 +75,22 @@ class MSDCityworksTests(unittest.TestCase):
 
     def test_building_scope_holds_unrecognized_city_and_keeps_trades_unqualified(self):
         result, _ = self.collect({"count": 2}, {"features": [
-            _feature("SFD26-001", 1, city="SALT LAKE CITY"),
-            _feature("EMP26-002", 2, case_type_desc="Residential Elec/Mech/Plumb Permit"),
-        ]})
+            _feature("SFD26-001", 1, Location="246 Sample Way, Salt Lake, 84116"),
+            _feature("EMP26-002", 2, CaseTypeDesc="Residential Elec/Mech/Plumb Permit"),
+        ]}, {"error": {"code": 503}}, {"spatialReference": {"wkid": 3857}, "features": []})
         permit, = result.permits
         self.assertEqual("EMP26-002", permit.permit_number)
         self.assertIsNone(permit.raw["new_building_category"])
+
+    def test_official_district_polygon_identifies_ambiguous_mailing_area(self):
+        result, session = self.collect(
+            {"count": 1}, {"features": [_feature("NCC26-1197", 1, Location="246 Sample Way, Salt Lake, 84116",
+                                                  CaseTypeDesc="Commercial New Construction")]},
+            {"error": {"code": 503}}, {"spatialReference": {"wkid": 3857}, "features": [
+                {"attributes": {"CaseNumber": "NCC26-1197"}, "geometry": {"x": -12001000, "y": 4900200}},
+            ]}, {"features": [{"attributes": {"name": "UNINCORPORATED"}}]},
+        )
+        permit, = result.permits
+        self.assertEqual("Unincorporated Salt Lake County", permit.raw["district_service_area"])
+        self.assertEqual(MSDCityworksCollector.boundary_url, permit.raw["service_area_evidence_url"])
+        self.assertEqual("true", session.get.call_args_list[-2].kwargs["params"]["returnGeometry"])
