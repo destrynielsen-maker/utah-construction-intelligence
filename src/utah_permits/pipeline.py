@@ -25,6 +25,7 @@ from .collectors.layton import LaytonCollector
 from .collectors.lehi import LehiCollector
 from .collectors.lindon import LindonCollector
 from .collectors.mapleton import MapletonCollector
+from .collectors.msd_cityworks import MSDCityworksCollector
 from .collectors.north_salt_lake import NorthSaltLakeCollector
 from .collectors.ogden import OgdenCollector
 from .collectors.orem import OremCollector
@@ -64,6 +65,7 @@ COLLECTORS = [
     ProvoCollector(),
     OremCollector(),
     SummitCountyCollector(),
+    MSDCityworksCollector(),
     SouthSaltLakeCollector(),
     OgdenCollector(),
     LehiCollector(),
@@ -109,6 +111,7 @@ SOURCE_FRESHNESS_DAYS = {
     "Provo": 10,
     "Orem": 40,
     "Summit County": 21,
+    "Greater Salt Lake MSD Cityworks": 21,
     "Ogden": 50,
     "South Salt Lake": 50,
     "Lehi": 21,

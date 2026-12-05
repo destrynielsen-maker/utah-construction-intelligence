@@ -1,22 +1,25 @@
 # Utah permit feed coverage review
 
-Reviewed December 5, 2026. The [coverage page](https://destrynielsen-maker.github.io/utah-construction-intelligence/coverage.html) identifies issuing authorities and shows the new-build categories already tracked. County, city and district data can overlap geographically, so these views retain the legal issuer. Partial coverage includes planning activity and older permit histories. Source unavailable means that a usable individual issuance source has yet to be verified.
+Reviewed December 5, 2026. The [coverage page](https://destrynielsen-maker.github.io/utah-construction-intelligence/coverage.html) identifies issuing authorities and shows the new-build categories already tracked. County, city and district data can overlap geographically, so these views retain the legal issuer. The page reports current issuance, retained issue history, and planning availability independently. Limited issuance indicates an incomplete reporting period or source scope. Source unavailable indicates a usable individual issuance source has yet to be verified.
 
 | Issuing authority | Issued-permit coverage | Last verified agency issue date at review |
 |---|---|---|
 | Provo | Live public building permit map. City's linked monthly archive ends April 2023. | December 3, 2026 |
 | Orem | Live official monthly and cumulative permit PDFs. Backfilled qualifying 2025 records. | November 30, 2026 |
-| Ogden | Live individual permit forms from monthly city reports. | October 30, 2026 |
+| Ogden | Limited to readable forms in linked September and October city reports. | October 30, 2026 |
+| Logan | Historical individual July–September reports. | September 30, 2026 |
+| Saratoga Springs | Limited rolling sample from the city’s Cityworks issuance table. | December 4, 2026 |
+| Riverton | Limited individual records from September–November city reports. | November 16, 2026 |
 | South Salt Lake | Live individual rows from the city's monthly issued permit reports. | October 30, 2026 |
 | Summit County | Public report with historical permits. Export needed for missing periods and richer fields. | October 31, 2026 |
 | Salt Lake City | Export needed for current issuance. Accela remains the individual research portal. | GIS archive shows February 21, 2025 |
-| Greater Salt Lake Municipal Services District | Export needed. Public layer is a legacy register. | GIS layer shows June 2, 2022 |
+| Greater Salt Lake Municipal Services District | Limited current Cityworks coverage across the district’s seven service areas. | See the [district Cityworks report](MSD_CITYWORKS_ISSUANCE.md) |
 
 [Provo and Orem verification](OREM_2025_BACKFILL.md) · [Ogden and South Salt Lake examples](SOURCE_NOTES.md) · [Agency export requests](OFFICIAL_EXPORT_REQUESTS.md)
 
 ## Greater Salt Lake Municipal Services District
 
-The public BuildingPermits layer returned 15,557 rows with an issue date, supports pagination with a 2,000-row maximum, and returned distinct IDs across two ordered offset queries. The latest reported issuance is June 2, 2022. A narrowed count from January 1, 2025 returned zero. Sample rows verified the public fields and legacy coverage.
+The current [district Cityworks source](MSD_CITYWORKS_ISSUANCE.md) publishes individual Building cases by official issue date. The earlier public BuildingPermits layer returned 15,557 rows with an issue date, supports pagination with a 2,000-row maximum, and returned distinct IDs across two ordered offset queries. The latest reported issuance is June 2, 2022. A narrowed count from January 1, 2025 returned zero. Sample rows verified the public fields and legacy coverage.
 
 | Permit | Reported issue date | Site | Reported stage |
 |---|---|---|---|

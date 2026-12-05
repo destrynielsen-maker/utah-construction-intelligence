@@ -85,7 +85,10 @@ async function showCoverage() {
       detail(issuance, row.next_step, 'secondary');
       const current = tr.insertCell();
       const params = new URLSearchParams({jurisdiction: row.name});
-      if (row.current_issued) {
+      if (row.issuance_coverage === 'district_service') {
+        const districtParams = new URLSearchParams({jurisdiction: row.service_provider, service_area: row.service_area, scope: 'current'});
+        link(current, 'View district-issued permits in this area', './?' + districtParams);
+      } else if (row.current_issued) {
         link(current, `${row.current_issued} current issued records`, './?' + params + '&scope=current');
         if (row.retained_current_issued) detail(current, `${row.retained_current_issued} retained from earlier checks`);
         if (['failed_refresh', 'incomplete_refresh', 'stale'].includes(row.current_count_status)) {

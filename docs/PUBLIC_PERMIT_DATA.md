@@ -14,7 +14,7 @@ The public JSON datasets advertise `contract_version` and, where they use a repo
 
 ## Identity, dates, and evidence
 
-`key` and RSS GUIDs use the published issuer and official permit number. `canonical_issuer_id` connects coverage identity with record identity while preserving legacy names and keys. The district service list and city directory refer to Magna and Magna City as the same place. Its building services come from Greater Salt Lake MSD. A mailing city or service provider alone does not establish the legal issuer on an individual record.
+`key` and RSS GUIDs use the published issuer and official permit number. `canonical_issuer_id` connects coverage identity with record identity while preserving legacy names and keys. The district service list and city directory refer to Magna and Magna City as the same place. Its building services come from Greater Salt Lake MSD. The district is the legal issuer for its Cityworks records. JSON and CSV record `district_service_area` separately, and coverage includes links to the corresponding district service-area filter. A mailing city or service provider alone does not establish the legal issuer on an individual record.
 
 `official_status` is retained as reported. `normalized_stage` is the source-supported interpretation of that status and official dates. Use `issue_date` for issuance and `activity_date` with `activity_date_type` for events such as an application filing, hearing, or observation of a project list. The legacy JSON `issued_date` property still holds the stored activity value on nonissued rows for older consumers. All record CSVs leave their `issued_date` cells blank for those rows. Both the static files and the dashboard's filtered export use the documented field order.
 

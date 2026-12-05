@@ -42,6 +42,9 @@ async function loadSourceStatus() {
     if (permits && !source.issued_records_seen) {
       return ['limited', 'Issuance unverified', 'The check yielded no individual issued permit rows.'];
     }
+    if (permits && source.coverage_is_partial) {
+      return ['limited', 'Limited permit coverage', 'The check verified individual permits within the published scope. See the available dates and any missing records below.'];
+    }
     return permits
       ? ['good', 'Permit check succeeded', 'The check found dated individual permit records for this collection scope.']
       : ['good', 'Project check succeeded', 'This collection covers planning, development, or construction activity.'];
@@ -69,10 +72,14 @@ async function loadSourceStatus() {
     ];
     if (source.report_scope) entries.push(['Collection scope', source.report_scope]);
     if (source.coverage_scope_note) entries.push(['Coverage limitation', source.coverage_scope_note]);
+    if (source.requested_coverage_start && source.requested_coverage_end) {
+      entries.push(['Issue dates queried', `${displayDate(source.requested_coverage_start)} through ${displayDate(source.requested_coverage_end)}`]);
+    }
+    if (source.source_review_count) entries.push(['Official rows held for review', source.source_review_count.toLocaleString()]);
     if (source.raw_source_rows != null) entries.push(['Official source rows', source.raw_source_rows.toLocaleString()]);
     if (source.duplicate_or_child_rows) entries.push(['Repeated or linked rows', source.duplicate_or_child_rows.toLocaleString()]);
     if (source.retained_issued_leads) entries.push(['Current records retained from earlier checks', source.retained_issued_leads.toLocaleString()]);
-    if (source.last_good_records_seen != null) entries.push(['Rows at last complete check of this scope', source.last_good_records_seen.toLocaleString()]);
+    if (source.last_good_records_seen != null) entries.push(['Rows at last accepted check of this scope', source.last_good_records_seen.toLocaleString()]);
     if (source.verified_coverage_start && source.verified_coverage_end) {
       entries.push(['Verified issue period', `${displayDate(source.verified_coverage_start)} through ${displayDate(source.verified_coverage_end)}`]);
     }

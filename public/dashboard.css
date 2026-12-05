@@ -51,6 +51,8 @@
 .issuer-coverage { border: 1px solid var(--line); border-radius: .5rem; padding: .75rem; margin: .5rem 0 1rem; }
 .issuer-coverage p { margin: .3rem 0; }
 .issuer-coverage p:empty { display: none; }
+.service-area-filter { max-inline-size: 100%; margin-block-start: .75rem; }
+#districtRecords:not([hidden]) { margin-inline-end: .75rem; }
 .badge-retained { color: var(--warning-text); background: var(--warning-bg); }
 .mobile-sort { display: none; }
 #permit-results th { padding: .2rem; }

@@ -48,6 +48,30 @@ class PublicCoverageTests(unittest.TestCase):
         self.assertEqual(rows["Altamont"]["issuance_coverage"], "not_researched")
         self.assertTrue(all(row["gap"] and row["next_step"] for row in rows.values()))
 
+    def test_msd_service_area_points_to_district_without_recounting_permits(self):
+        district = "Greater Salt Lake Municipal Services District"
+        health = {
+            "source": "Greater Salt Lake MSD Cityworks", "issuing_authority": district,
+            "technical_status": "ok", "status": "healthy", "issuance_status": "ok",
+            "issued_records_seen": 1, "freshness_status": "fresh", "coverage_is_partial": True,
+            "coverage_scope_note": "Current Cityworks register coverage remains limited.",
+        }
+        permit = Permit(
+            "UT", district, "TWN26-2156", "2026-11-24", "Residential Townhome",
+            "3910 S Fan Mountain Ct", health["source"], "https://example.test/case", qualifies=True,
+            raw={"district_service_area": "Magna"},
+        )
+        rows = self.coverage([health], [permit], current=[permit.key])
+        self.assertEqual(rows[district]["issuance_coverage"], "partial")
+        self.assertEqual(rows[district]["current_issued"], 1)
+        for alias in ("Magna", "Magna City"):
+            self.assertEqual(rows[alias]["canonical_issuer_id"], "UT:MAGNA")
+            self.assertEqual(rows[alias]["issuance_coverage"], "district_service")
+            self.assertEqual(rows[alias]["service_provider"], district)
+            self.assertEqual(rows[alias]["service_area"], "Magna")
+            self.assertEqual(rows[alias]["current_issued"], 0)
+        self.assertIsNone(rows["Salt Lake City"]["service_provider"])
+
     def test_cached_and_refreshed_health_share_fields_without_claiming_a_new_check(self):
         base = {"source": "Murray", "status": "no_data", "technical_status": "ok"}
         cached = normalize_source_health({**base, "last_attempt_at": "2026-12-04T21:00:00+00:00"}, GENERATED_AT)
