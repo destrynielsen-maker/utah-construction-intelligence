@@ -1,3 +1,30 @@
+/* A playful title with a readable rest between full 3D rotations. */
+.universe-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; }
+.site-header .universe-title {
+  max-width: min(46rem, 100%);
+  margin: 0;
+  padding-block: .2rem;
+  overflow: hidden;
+  perspective: 1000px;
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+}
+.universe-title-text {
+  display: block;
+  color: var(--link);
+  transform: none;
+  backface-visibility: hidden;
+}
+.universe-title-text.is-spinning { animation: universe-title-spin 8s ease-in-out infinite; }
+.title-motion-toggle { flex: 0 0 auto; font-size: .8125rem; }
+@keyframes universe-title-spin {
+  0%, 12% { transform: rotateY(0deg); }
+  42%, 100% { transform: rotateY(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .universe-title-text.is-spinning { animation: none; transform: none; }
+  .title-motion-toggle { display: none; }
+}
+
 .cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
 .card { padding: 16px; }
 .card .label { color: var(--muted); font-size: .9375rem; }
