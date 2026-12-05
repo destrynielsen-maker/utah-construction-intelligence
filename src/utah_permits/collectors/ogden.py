@@ -76,6 +76,8 @@ class OgdenCollector:
                 "coverage_scope_note": (
                     "Individual readable forms are verified. Unlinked months and image-only pages leave the full window incomplete."
                 ),
+                "coverage_is_partial": bool(unlinked or any(period.get("image_only") for period in periods)),
+                "coverage_next_step": "Check the next linked editions and verify issue dates and official IDs on scanned forms.",
                 "raw_source_rows": sum(period.get("forms", 0) for period in periods),
                 "duplicate_or_child_rows": sum(period.get("duplicates", 0) for period in periods),
                 "source_review_count": sum(period.get("review", 0) for period in periods),

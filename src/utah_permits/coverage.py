@@ -121,6 +121,8 @@ def _issuance_coverage(name: str, issuance: dict, retained: int, candidate: bool
             return "partial", "The latest issued-permit check needs reconciliation. Previously verified records remain available where collected."
         if issuance["freshness_status"] == "stale":
             return "stale", "The latest observed issue date is outside this source's freshness window."
+        if issuance.get("coverage_is_partial"):
+            return "partial", issuance.get("coverage_scope_note") or "Individual issued permits are verified for part of the reporting scope."
         if issuance["verified_zero_issuance"] or (
             issuance["status"] == "healthy" and issuance["issued_records_seen"] and issuance["freshness_status"] == "fresh"
         ):
@@ -180,7 +182,9 @@ def _coverage_details(name: str, statuses: list[dict], retained: int, current: i
         gap = issuance.get("coverage_scope_note") or _INVENTORY["notes"].get(name) or gap
         next_step = None
     elif next_step is None:
-        if scope == "failed":
+        if issuance.get("coverage_next_step") and scope == "partial":
+            next_step = issuance["coverage_next_step"]
+        elif scope == "failed":
             next_step = "Restore access and validate the next official issued-permit refresh."
         elif scope == "stale":
             next_step = "Verify the next dated official report for the missing period."

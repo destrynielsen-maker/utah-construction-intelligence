@@ -13,7 +13,8 @@ _DENVER = ZoneInfo("America/Denver")
 _FORMULA = re.compile(r"^\s*[=+\-@]|^[\t\r\n]")
 
 COVERAGE_METADATA_FIELDS = (
-    "report_scope", "coverage_scope_note", "requested_coverage_start", "requested_coverage_end",
+    "report_scope", "coverage_scope_note", "coverage_is_partial", "coverage_next_step",
+    "requested_coverage_start", "requested_coverage_end",
     "verified_coverage_start", "verified_coverage_end", "raw_source_rows", "duplicate_or_child_rows",
     "source_review_count", "report_periods",
 )
@@ -41,7 +42,7 @@ SOURCE_FIELDS = (
     "records_accepted", "issued_records_seen", "project_records_seen", "qualifying_records",
     "current_issued_leads", "retained_issued_leads", "review_count", "polling_interval_hours",
     "raw_source_rows", "duplicate_or_child_rows", "source_review_count", "report_periods",
-    "coverage_scope_note", "excluded_types", "note",
+    "coverage_scope_note", "coverage_is_partial", "coverage_next_step", "excluded_types", "note",
 )
 COVERAGE_FIELDS = (
     "name", "canonical_issuer_id", "type", "counties", "service_provider", "technical_status",
