@@ -9,6 +9,7 @@ on:
       - main
     paths-ignore:
       - "data/**"
+      - "docs/**"
       - "public/data/**"
       - "public/feeds/**"
 
@@ -43,6 +44,7 @@ jobs:
               ':(exclude,glob)public/**/*.html' \
               ':(exclude,glob)public/**/*.css' \
               ':(exclude,glob)public/**/*.js' \
+              ':(exclude,glob)docs/**' \
               ':(exclude).github/workflows/collect-and-publish.yml'; then
             refresh=false
             echo "Publishing the existing data for a presentation-only update."
