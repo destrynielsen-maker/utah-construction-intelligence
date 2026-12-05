@@ -52,6 +52,8 @@ from .coverage import planning_collectors
 from .dashboard import write_public_data
 from .feeds import write_all_feeds
 from .models import Permit
+from .permit_events import PermitEventLedger
+from .public_contract import mountain_date
 from .reconcile import alternate_permit_ids, reconcile_permit
 from .storage import load_permits, save_permits
 
@@ -196,6 +198,7 @@ def _freshness(source: str, newest_date: str | None, as_of: date) -> tuple[str, 
 def _eligible_issued_keys(permits, as_of: date) -> set[str]:
     earliest = (as_of - timedelta(days=90)).isoformat()
     return {permit.key for permit in permits if permit.qualifies and permit.has_issue_date
+            and permit.raw.get("publication_scope") != "historical"
             and permit.address.strip() and not (permit.is_completed or permit.is_inactive)
             and earliest <= permit.issued_date <= as_of.isoformat()}
 
@@ -592,11 +595,14 @@ def _record_scheduled_issuance_health(health: dict, previous: dict, scheduled: b
 def run(root: Path) -> dict:
     now = datetime.now(timezone.utc).replace(microsecond=0)
     generated_at = now.isoformat()
-    as_of = now.date()
+    as_of = mountain_date(now)
     store_path = root / "data" / "permits.json"
     public_dir = root / "public"
     previous_sources = _load_previous_sources(public_dir / "data" / "sources.json")
     existing = load_permits(store_path)
+    before = existing.copy()
+    ledger = PermitEventLedger.load(root / "data" / "permit_events.json")
+    previous_event_count = len(ledger.events)
     legacy_by_source = _legacy_current_keys(public_dir / "data" / "permits.json", existing)
     source_observations: list[tuple[dict, set[str]]] = []
     total_collected = 0
@@ -621,6 +627,7 @@ def run(root: Path) -> dict:
                     if freshness == "stale" and health["status"] == "healthy":
                         health["status"] = "stale"
                 keys = _source_observations(health, previous, legacy_current=legacy_current)
+                health["polling_interval_hours"] = interval
                 source_observations.append((health, keys))
                 continue
         try:
@@ -651,6 +658,7 @@ def run(root: Path) -> dict:
             health = _failed_source_status(collector, exc, previous, existing, generated_at, as_of)
             keys = _source_observations(health, previous, legacy_current=legacy_current)
         _record_scheduled_issuance_health(health, previous, scheduled, generated_at)
+        health["polling_interval_hours"] = interval
         source_observations.append((health, keys))
 
     for health, keys in _collect_exports(root, existing, previous_sources, generated_at, as_of, legacy_by_source):
@@ -661,6 +669,9 @@ def run(root: Path) -> dict:
     for permit in permits:
         classify_permit(permit)
         collect_construction_type(permit)
+        old = before.get(permit.key)
+        if old is not permit:
+            ledger.observe(old, permit, generated_at, historical=permit.raw.get("publication_scope") == "historical")
 
     eligible = _eligible_issued_keys(permits, as_of)
     observed_issued_keys = set()
@@ -681,8 +692,10 @@ def run(root: Path) -> dict:
     retained_issued_keys -= observed_issued_keys
 
     save_permits(store_path, permits, generated_at)
-    write_public_data(public_dir, permits, source_status, generated_at, current_issued_keys,
-                      retained_issued_keys=retained_issued_keys)
+    visible_keys = write_public_data(public_dir, permits, source_status, generated_at, current_issued_keys,
+                                     retained_issued_keys=retained_issued_keys)
+    ledger.publish(public_dir / "data", generated_at, visible_keys=visible_keys)
+    ledger.save()
     write_all_feeds(public_dir / "feeds", [permit for permit in permits if permit.key in current_issued_keys],
                     _site_base_url(), retained_issued_keys=retained_issued_keys)
 
@@ -691,5 +704,6 @@ def run(root: Path) -> dict:
         "total_collected_this_run": total_collected,
         "total_stored": len(permits),
         "qualifying_stored": sum(p.qualifies for p in permits),
+        "new_permit_events": len(ledger.events) - previous_event_count,
         "sources": source_status,
     }

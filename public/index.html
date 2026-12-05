@@ -20,6 +20,7 @@
     <p>Single-family, multifamily and commercial permits and construction activity</p>
     <nav aria-label="Dashboard sections">
       <a href="planning.html">Planning and project activity</a>
+      <a href="applications.html">Building applications</a>
       <a href="coverage.html">Utah coverage</a>
       <a href="#sources">Source status</a>
     </nav>
@@ -74,6 +75,7 @@
       <div class="results-toolbar">
         <span class="muted" id="count" aria-live="polite"></span>
         <button id="export" type="button" disabled>Export CSV</button>
+        <a href="data/permits.csv">All construction records CSV</a>
       </div>
     </div>
     <p class="muted" id="filteredValuation" hidden></p>
@@ -87,17 +89,16 @@
     <div class="mobile-sort">
       <label for="mobileSort">Sort by</label>
       <select id="mobileSort">
-        <option value="score">Score</option><option value="issued" selected>Date</option>
+        <option value="issued" selected>Date</option>
         <option value="type">Type</option><option value="jurisdiction">Jurisdiction</option>
         <option value="project">Project / Address</option><option value="contractor">Builder / GC</option>
-        <option value="units">Units</option><option value="valuation">Valuation</option><option value="permit">Permit</option>
+        <option value="units">Units</option><option value="valuation">Valuation</option><option value="permit">Permit</option><option value="score">Score</option>
       </select>
       <button id="mobileDirection" type="button">Descending</button>
     </div>
     <div class="table-wrap stacked-table" role="region" aria-label="Construction records" tabindex="0">
       <table id="permit-results" role="table">
         <thead role="rowgroup"><tr>
-          <th scope="col" aria-label="Score"><button type="button" class="sort-btn" data-sort="score">Score<span class="sort-indicator" aria-hidden="true"></span></button></th>
           <th scope="col" aria-label="Date"><button type="button" class="sort-btn" data-sort="issued">Date<span class="sort-indicator" aria-hidden="true"></span></button></th>
           <th scope="col" aria-label="Type"><button type="button" class="sort-btn" data-sort="type">Type<span class="sort-indicator" aria-hidden="true"></span></button></th>
           <th scope="col" aria-label="Jurisdiction"><button type="button" class="sort-btn" data-sort="jurisdiction">Jurisdiction<span class="sort-indicator" aria-hidden="true"></span></button></th>
@@ -106,10 +107,14 @@
           <th scope="col" aria-label="Units"><button type="button" class="sort-btn" data-sort="units">Units<span class="sort-indicator" aria-hidden="true"></span></button></th>
           <th scope="col" aria-label="Valuation"><button type="button" class="sort-btn" data-sort="valuation">Valuation<span class="sort-indicator" aria-hidden="true"></span></button></th>
           <th scope="col" aria-label="Permit"><button type="button" class="sort-btn" data-sort="permit">Permit<span class="sort-indicator" aria-hidden="true"></span></button></th>
+          <th scope="col" aria-label="Score"><button type="button" class="sort-btn" data-sort="score">Score<span class="sort-indicator" aria-hidden="true"></span></button></th>
         </tr></thead>
         <tbody id="rows" role="rowgroup"></tbody>
       </table>
     </div>
+    <details class="score-explanation"><summary>How scores are calculated</summary>
+      <p class="muted">Scores rank reported new-building scope, project size, valuation and available role evidence. They describe recorded project facts, with no estimate of purchase likelihood.</p>
+    </details>
   </details>
 
   <section class="panel source-status" id="sources" aria-labelledby="sourceHeading">
@@ -141,6 +146,7 @@ titleMotionButton.addEventListener('click', () => {
 });
 </script>
 <script src="source-status.js" defer></script>
+<script src="record-csv.js"></script>
 <script>
 const money = n => n == null ? '—' : new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -148,9 +154,16 @@ let permits=[];
 let matching=[];
 let issuerCoverage=new Map();
 let generatedAt='';
+let asOf='';
+let csvFields=[];
 let sortState={key:'issued',dir:'desc'};
 
-function dateCutoff(days){ if(!days) return null; const d=new Date(); d.setDate(d.getDate()-days); return d.toISOString().slice(0,10); }
+function dateCutoff(days){
+  if(!days || !asOf) return null;
+  const d=new Date(`${asOf}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate()-days);
+  return d.toISOString().slice(0,10);
+}
 function numberOrNull(value){ if(value===null || value===undefined || value==='') return null; const n=Number(value); return Number.isFinite(n)?n:null; }
 function filterNumber(id){ const value=document.querySelector('#'+id).value; return value===''?null:Number(value); }
 function sortValue(p,key){
@@ -215,8 +228,9 @@ function showIssuerCoverage(jurisdiction){
   const gap=document.querySelector('#issuerCoverageGap');
   title.textContent=report?.issuance_label ? `${jurisdiction} · ${report.issuance_label}` : jurisdiction;
   const retained=report?.retained_current_issued ? ` (${report.retained_current_issued} retained from earlier checks)` : '';
+  const buildingApplications=report?.application_records || 0;
   counts.textContent=report
-    ? `${report.current_issued} current issued leads within 90 days${retained} · ${report.issued_records} tracked permits with issuance evidence · ${report.planning_records} planning or project records`
+    ? `${report.current_issued} current issued leads within 90 days${retained} · ${report.issued_records} tracked permits with issuance evidence · ${report.planning_records} planning or project records · ${buildingApplications} building applications`
     : '';
   const checked=report?.last_issuance_success_at?.slice(0,10);
   const details=[report?.report_scope,report?.latest_issuance&&`Latest official issue date observed ${report.latest_issuance}`,checked&&`Last successful permit check ${checked}`];
@@ -263,9 +277,9 @@ function render(){
     if(q && !hay.includes(q)) return false;
     if(cls && p.classification!==cls) return false;
     if(jur && p.jurisdiction!==jur) return false;
-    const visible=scope==='all'||(scope==='current'?p.current_collection:scope==='fresh'?p.current_collection&&!p.retained_issuance:scope==='closed'?['inactive','completed'].includes(p.record_stage):p.record_stage===scope);
+    const visible=scope==='all'||(scope==='current'?p.current_collection:scope==='fresh'?p.current_collection&&!p.retained_issuance:scope==='closed'?['inactive','completed'].includes(p.record_stage):scope==='issued'?p.record_stage!=='project':p.record_stage===scope);
     if(!visible) return false;
-    if(cutoff && (!issued || issued<cutoff)) return false;
+    if(cutoff && (!issued || issued<cutoff || issued>asOf)) return false;
     if(issuedFrom && (!issued || issued<issuedFrom)) return false;
     if(issuedTo && (!issued || issued>issuedTo)) return false;
     if(pScore<minScore) return false;
@@ -287,7 +301,6 @@ function render(){
     : 'Filtered records · valuation unreported';
   showIssuerCoverage(jur);
   document.querySelector('#rows').innerHTML=rows.map(p=>`<tr role="row">
-    <td role="cell" class="score" data-label="Score"><strong>${p.score}</strong></td>
     <td role="cell" class="date" data-label="Date"><div>${esc(p.issued_date)}<br>${stageBadge(p)}</div></td>
     <td role="cell" data-label="Type"><div><span class="badge">${esc(String(p.classification||'').replace('_',' '))}</span><small class="muted">${esc(p.permit_type)}</small>${p.construction_type?`<small class="muted">IBC ${esc(p.construction_type)}</small>`:''}</div></td>
     <td role="cell" data-label="Jurisdiction"><span>${esc(p.jurisdiction)}</span></td>
@@ -295,25 +308,13 @@ function render(){
     <td role="cell" data-label="Builder / GC"><span>${esc(p.contractor||'—')}</span></td>
     <td role="cell" class="units" data-label="Units"><span>${p.units ?? '—'}</span></td>
     <td role="cell" class="money" data-label="Valuation"><span>${money(p.valuation)}</span></td>
-    <td role="cell" data-label="Permit"><div><a href="permit.html?id=${encodeURIComponent(p.key)}">${esc(p.permit_number)}</a><small class="muted">${esc(p.new_construction_confidence)}</small>${p.agency_permit_url?.startsWith('https://')?`<a href="${esc(p.agency_permit_url)}" target="_blank" rel="noopener noreferrer">Agency portal</a>`:''}</div></td>
+    <td role="cell" data-label="Permit"><div><a href="permit.html?id=${encodeURIComponent(p.key)}">${esc(p.permit_number)}</a><small class="muted">${esc(p.new_construction_confidence)}</small>${p.agency_permit_url?.startsWith('https://')?`<a href="${esc(p.agency_permit_url)}" target="_blank" rel="noopener noreferrer">${p.government_record_url?'Official permit record':'Agency portal'}</a>`:''}</div></td>
+    <td role="cell" class="score" data-label="Score"><strong>${p.score}</strong></td>
   </tr>`).join('');
   updateSortIndicators();
 }
 function exportCsv(){
-  const fields=['permit_number','record_stage','current_collection','issued_date','jurisdiction','address','permit_type','classification','contractor','units','valuation','score','source_url','construction_type','construction_type_source_url','agency_permit_url','key','work_description','status','application_date','inspection_date','completion_date','square_footage','source_observed_at',
-    'project_name','contractor_role','record_kind','activity_date','activity_date_type','square_footage_scope','square_footage_source_url','retained_issuance'];
-  const quote=value=>{
-    const field=String(value??'');
-    const safe=typeof value!=='number'&&/^[\s]*[=+\-@]|^[\t\r\n]/.test(field)?"'"+field:field;
-    return '"'+safe.replace(/"/g,'""')+'"';
-  };
-  const contents=[fields.join(','),...matching.map(p=>fields.map(key=>quote(key==='issued_date'&&p.record_stage==='project'?'':p[key])).join(','))].join('\r\n');
-  const objectUrl=URL.createObjectURL(new Blob([contents],{type:'text/csv;charset=utf-8'}));
-  const link=document.createElement('a');
-  link.href=objectUrl;
-  link.download='utah-construction-permits.csv';
-  link.click();
-  setTimeout(()=>URL.revokeObjectURL(objectUrl),1000);
+  downloadRecordCsv(matching,csvFields,'utah-construction-permits.csv');
 }
 function resetFilters(){
   document.querySelector('#search').value='';
@@ -334,6 +335,8 @@ async function boot(){
   ]);
   issuerCoverage=new Map((coveragePayload?.jurisdictions||[]).map(row=>[row.name,row]));
   permits=permitPayload.permits||[]; generatedAt=permitPayload.generated_at||'';
+  asOf=permitPayload.as_of_date||generatedAt.slice(0,10);
+  csvFields=permitPayload.csv_fields||['permit_number','record_stage','issued_date','jurisdiction','address','source_url'];
   const currentCount=permits.filter(p=>p.current_collection).length;
   document.querySelector('#total').textContent=permits.length.toLocaleString();
   document.querySelector('#currentTotal').textContent=`${currentCount.toLocaleString()} current issued permits`;
@@ -341,7 +344,7 @@ async function boot(){
   document.querySelector('#multi').textContent=permits.filter(p=>p.classification==='MULTIFAMILY').length.toLocaleString();
   document.querySelector('#commercial').textContent=permits.filter(p=>p.classification==='COMMERCIAL').length.toLocaleString();
   document.querySelector('#valuation').textContent=money(permits.reduce((s,p)=>s+(p.valuation||0),0));
-  document.querySelector('#updated').textContent=generatedAt ? `Data generated ${new Date(generatedAt).toLocaleString()}` : '';
+  document.querySelector('#updated').textContent=generatedAt ? `Data generated ${new Date(generatedAt).toLocaleString('en-US',{timeZone:'America/Denver'})} Mountain Time` : '';
   [...new Set([...issuerCoverage.keys(),...permits.map(p=>p.jurisdiction)])].sort().forEach(j=>document.querySelector('#jurisdiction').add(new Option(j,j)));
   const query=new URLSearchParams(location.search);
   const agency=document.querySelector('#jurisdiction');

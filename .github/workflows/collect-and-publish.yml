@@ -1,7 +1,20 @@
 name: Collect Utah permits and publish
 
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      event_fixture:
+        description: Isolated permit event ledger fixture
+        type: choice
+        default: none
+        options:
+          - none
+          - seed
+          - replay
+      fixture_run_id:
+        description: Seed workflow run ID for fixture replay
+        type: string
+        required: false
   schedule:
     - cron: "37 3,9,15,21 * * *"
   push:
@@ -23,7 +36,68 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  permit-event-fixture:
+    if: github.event_name == 'workflow_dispatch' && inputs.event_fixture != '' && inputs.event_fixture != 'none'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Require an isolated branch
+        if: github.ref == 'refs/heads/main'
+        run: |
+          echo "Use a separate branch to test fabricated permit observations." >&2
+          exit 1
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate the seed workflow run ID
+        if: inputs.event_fixture == 'replay'
+        env:
+          SEED_RUN_ID: ${{ inputs.fixture_run_id }}
+        run: |
+          if [[ ! "$SEED_RUN_ID" =~ ^[0-9]+$ ]]; then
+            echo "Replay requires the numeric ID of a successful seed run." >&2
+            exit 1
+          fi
+
+      - name: Download the prior fixture
+        if: inputs.event_fixture == 'replay'
+        uses: actions/download-artifact@v4
+        with:
+          name: utah-permit-event-fixture
+          run-id: ${{ inputs.fixture_run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/permit-event-fixture
+
+      - name: Verify nonempty fixture state
+        env:
+          PYTHONPATH: src
+          FIXTURE_PHASE: ${{ inputs.event_fixture }}
+        run: |
+          python tests/fixtures/permit_event_replay.py "$FIXTURE_PHASE" "$RUNNER_TEMP/permit-event-fixture" > "$RUNNER_TEMP/permit-event-fixture-summary.json"
+          cat "$RUNNER_TEMP/permit-event-fixture-summary.json"
+          cat "$RUNNER_TEMP/permit-event-fixture-summary.json" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save the seeded fixture for a distinct run
+        if: inputs.event_fixture == 'seed'
+        uses: actions/upload-artifact@v4
+        with:
+          name: utah-permit-event-fixture
+          path: ${{ runner.temp }}/permit-event-fixture
+          retention-days: 7
+
   collect:
+    if: github.event_name != 'workflow_dispatch' || inputs.event_fixture == '' || inputs.event_fixture == 'none'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
@@ -79,6 +153,9 @@ jobs:
           PYTHONPATH: src
         run: |
           cp data/permits.json "$RUNNER_TEMP/utah-permits-before.json"
+          if [[ -f data/permit_events.json ]]; then
+            cp data/permit_events.json "$RUNNER_TEMP/utah-permit-events-before.json"
+          fi
           python -m utah_permits.main
 
       - name: Verify permit history and published feed identities
@@ -89,13 +166,16 @@ jobs:
           python -m utah_permits.verify_publication "$RUNNER_TEMP/utah-permits-before.json" > "$RUNNER_TEMP/utah-publication-summary.json"
           cat "$RUNNER_TEMP/utah-publication-summary.json"
           cat "$RUNNER_TEMP/utah-publication-summary.json" >> "$GITHUB_STEP_SUMMARY"
+          python -m utah_permits.permit_events "$RUNNER_TEMP/utah-permit-events-before.json" > "$RUNNER_TEMP/utah-events-summary.json"
+          cat "$RUNNER_TEMP/utah-events-summary.json"
+          cat "$RUNNER_TEMP/utah-events-summary.json" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Save updated permit history
         if: steps.refresh.outputs.required == 'true' && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- data/permits.json public/data public/feeds
+          git add -- data/permits.json data/permit_events.json public/data public/feeds
           if ! git diff --cached --quiet; then
             git commit -m "Update Utah permit intelligence"
             git fetch origin main
@@ -128,6 +208,7 @@ jobs:
           path: |
             public
             data/permits.json
+            data/permit_events.json
 
   deploy:
     if: github.ref == 'refs/heads/main'

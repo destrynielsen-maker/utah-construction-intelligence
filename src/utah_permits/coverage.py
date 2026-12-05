@@ -7,6 +7,7 @@ from pathlib import Path
 from .agency_exports import DISTRICT
 from .collectors.planning_notices import PlanningNoticeCollector
 from .models import Permit
+from .public_contract import CONTRACT_VERSION, mountain_date
 
 
 _INVENTORY = json.loads(Path(__file__).with_name("utah_jurisdictions.json").read_text(encoding="utf-8"))
@@ -225,13 +226,20 @@ def known_authorities() -> set[str]:
     return set(_INVENTORY["county"]) | set(_INVENTORY["municipality"]) | _MSD_SERVICE_AREAS | {DISTRICT}
 
 
+def canonical_issuer_id(name: str) -> str:
+    # MSD Building Services and the municipal directory refer to the same place.
+    # Keep the published jurisdiction names and permit keys intact.
+    return "UT:" + ("Magna" if name == "Magna City" else name).upper()
+
+
 def planning_collectors() -> list[PlanningNoticeCollector]:
     return [PlanningNoticeCollector(name, body, _INVENTORY.get("planning_attachments", {}).get(name))
             for name, body in _INVENTORY["planning_bodies"].items()]
 
 
 def write_coverage(data_dir: Path, source_status: list[dict], permits: list[Permit], projects: list[Permit],
-                   current_keys: set[str], generated_at: str, *, retained_keys: set[str] | None = None) -> None:
+                   current_keys: set[str], generated_at: str, *, retained_keys: set[str] | None = None,
+                   applications: list[Permit] | None = None) -> list[dict]:
     health = defaultdict(list)
     for entry in source_status:
         normalized = normalize_source_health(entry, generated_at)
@@ -254,6 +262,7 @@ def write_coverage(data_dir: Path, source_status: list[dict], permits: list[Perm
     current = Counter(p.jurisdiction for p in permits if p.key in current_keys)
     retained = Counter(p.jurisdiction for p in permits if retained_keys and p.key in retained_keys)
     activity = Counter(p.jurisdiction for p in projects)
+    application_counts = Counter(p.jurisdiction for p in (applications or ()))
     rows = []
     authorities = {
         "county": set(_INVENTORY["county"]) | {p for p in health if p.endswith(" County")},
@@ -265,17 +274,22 @@ def write_coverage(data_dir: Path, source_status: list[dict], permits: list[Perm
         for name in sorted(names):
             statuses = health[name]
             counties = [name] if authority_type == "county" else (
-                ["Salt Lake County"] if name == DISTRICT or name in _MSD_SERVICE_AREAS else _INVENTORY["municipal_counties"].get(name, [])
+                ["Salt Lake County"] if name == DISTRICT or name in _MSD_SERVICE_AREAS | {"Magna City"}
+                else _INVENTORY["municipal_counties"].get(name, [])
             )
             rows.append({
-                "name": name, "type": authority_type, "counties": counties,
+                "name": name, "canonical_issuer_id": canonical_issuer_id(name), "type": authority_type, "counties": counties,
+                "service_provider": DISTRICT if name in _MSD_SERVICE_AREAS | {"Magna City"} else None,
                 "issued_records": issued[name], "current_issued": current[name],
                 "retained_current_issued": retained[name], "planning_records": activity[name],
+                "application_records": application_counts[name],
                 "issued_by_type": dict(issued_by_type[name]), "current_by_type": dict(current_by_type[name]),
                 "observed_permit_types": dict(agency_permit_types[name]),
                 "latest_issuance": max(filter(None, [latest.get(name), *(s.get("newest_permit_date") for s in statuses)]), default=None),
                 **_coverage_details(name, statuses, issued[name], current[name], activity[name]),
             })
     (data_dir / "coverage.json").write_text(
-        json.dumps({"schema_version": 2, "generated_at": generated_at, "jurisdictions": rows}, indent=2), encoding="utf-8",
+        json.dumps({"schema_version": 2, "contract_version": CONTRACT_VERSION, "generated_at": generated_at,
+                    "as_of_date": mountain_date(generated_at).isoformat(), "jurisdictions": rows}, indent=2), encoding="utf-8",
     )
+    return rows
