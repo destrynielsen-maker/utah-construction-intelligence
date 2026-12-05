@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T12:24:38+00:00",
+  "generated_at": "2026-12-05T18:21:45+00:00",
   "builders": [
     {
       "contractor": "Jacobsen Construction Company, Inc.",
@@ -27,11 +27,11 @@
     },
     {
       "contractor": "Alpine Homes LLC",
-      "permits_90d": 4,
-      "single_family": 4,
+      "permits_90d": 5,
+      "single_family": 5,
       "multifamily": 0,
       "commercial": 0,
-      "combined_valuation": 2549378.01,
+      "combined_valuation": 3364362.66,
       "jurisdictions": [
         "Provo"
       ],
@@ -134,7 +134,7 @@
       "top_score": 25
     },
     {
-      "contractor": "Miller General Contractors  LLC",
+      "contractor": "Brett Heywood",
       "permits_90d": 1,
       "single_family": 0,
       "multifamily": 1,
@@ -200,18 +200,6 @@
       "multifamily": 0,
       "commercial": 0,
       "combined_valuation": 966839.36,
-      "jurisdictions": [
-        "Provo"
-      ],
-      "top_score": 25
-    },
-    {
-      "contractor": "ALPINE HOMES LLC",
-      "permits_90d": 1,
-      "single_family": 1,
-      "multifamily": 0,
-      "commercial": 0,
-      "combined_valuation": 814984.65,
       "jurisdictions": [
         "Provo"
       ],
