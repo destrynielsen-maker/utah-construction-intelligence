@@ -14,7 +14,8 @@ class ProvoCollector:
     layer_url = "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1"
     query_url = layer_url + "/query"
     LOOKBACK_DAYS = 730
-    SCOPE_ID = "rolling-730d-v1"
+    SCOPE_ID = "rolling-730d-issued-v2"
+    PRE_ISSUANCE = {"approved", "application", "pending", "ready for issuance", "returned for correction", "under review"}
 
     FIELD = {
         "issued": "xxClient_BP_Applications_View_dateIssued",
@@ -57,8 +58,15 @@ class ProvoCollector:
             + ("server-side date filter active" if used_server_filter else "client-side date fallback active")
         )
         unique = {}
+        conflicts = set()
         for permit in permits or []:
-            unique.setdefault(permit.key, permit)
+            previous = unique.setdefault(permit.key, permit)
+            if (previous.issued_date, previous.address, previous.status) != (permit.issued_date, permit.address, permit.status):
+                conflicts.add(permit.key)
+        for key in conflicts:
+            unique.pop(key)
+        if conflicts:
+            note += f". Held {len(conflicts)} conflicting permit numbers for review"
         return CollectionResult(
             self.name,
             list(unique.values()),
@@ -79,6 +87,7 @@ class ProvoCollector:
         permits: list[Permit] = []
         offset = 0
         page_size = 5000
+        last_page = None
 
         while True:
             params = {
@@ -97,7 +106,12 @@ class ProvoCollector:
                 if allow_arcgis_error and offset == 0:
                     return None, False
                 raise RuntimeError(f"Provo ArcGIS error: {payload['error']}")
-            features = payload.get("features", [])
+            features = payload.get("features")
+            if not isinstance(features, list):
+                raise RuntimeError("Provo ArcGIS response has no feature list")
+            if features and features == last_page:
+                raise RuntimeError("Provo ArcGIS returned the same page at a new offset")
+            last_page = features
             if not features:
                 break
 
@@ -107,8 +121,13 @@ class ProvoCollector:
                 number = str(a.get(self.FIELD["number"]) or "").strip()
                 if not issued or not number or not cutoff_iso <= issued <= date.today().isoformat():
                     continue
+                status = str(a.get(self.FIELD["status"]) or "").strip()
                 applied = self._epoch_date(a.get(self.FIELD["applied"]))
                 finalized = self._epoch_date(a.get(self.FIELD["finalized"]))
+                pre_issuance = status.casefold() in self.PRE_ISSUANCE
+                stage = "PERMITTED"
+                if pre_issuance:
+                    stage = {"approved": "APPROVED", "ready for issuance": "READY_TO_ISSUE"}.get(status.casefold(), "APPLICATION")
                 sql_number = number.replace("'", "''")
                 exact_query = urlencode({
                     "where": f"{self.FIELD['number']} = '{sql_number}'",
@@ -119,7 +138,7 @@ class ProvoCollector:
                         state="UT",
                         jurisdiction="Provo",
                         permit_number=number,
-                        issued_date=issued,
+                        issued_date=(applied or "") if pre_issuance else issued,
                         permit_type=str(a.get(self.FIELD["type"]) or "").strip(),
                         building_use=str(a.get(self.FIELD["use"]) or "").strip() or None,
                         project_name=str(a.get(self.FIELD["name"]) or "").strip() or None,
@@ -127,12 +146,13 @@ class ProvoCollector:
                         units=self._int_or_none(a.get(self.FIELD["units"])),
                         valuation=self._float_or_none(a.get(self.FIELD["valuation"])),
                         contractor=str(a.get(self.FIELD["contractor"]) or "").strip() or None,
-                        status=str(a.get(self.FIELD["status"]) or "").strip() or None,
+                        status=status or None,
                         source_name="Provo City Building Permits ArcGIS",
                         source_url=f"{self.query_url}?{exact_query}",
-                        raw={**a, "date_semantics": "permit_issued_date", "lead_stage": "PERMITTED",
+                        raw={**a, "date_semantics": "application_recorded_date" if pre_issuance else "permit_issued_date",
+                             "lead_stage": stage,
                              "application_recorded_date": applied if applied and applied <= issued else None,
-                             "completion_date": finalized if finalized and issued <= finalized <= date.today().isoformat() else None},
+                             "completion_date": finalized if not pre_issuance and finalized and issued <= finalized <= date.today().isoformat() else None},
                     )
                 )
 

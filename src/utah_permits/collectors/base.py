@@ -24,6 +24,7 @@ class CollectionResult:
     # Identifies a material change in what a collector intentionally returns.
     # Source-health volume comparisons are only meaningful inside the same scope.
     scope_id: str | None = None
+    issuance_error: str | None = None
 
 
 class Collector(Protocol):

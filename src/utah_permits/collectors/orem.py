@@ -17,11 +17,12 @@ from ..models import Permit
 
 DATE_RE = re.compile(r"^\d{1,2}/\d{1,2}/\d{4}$")
 AGENDA_DATE_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.(20\d{2})\b")
+VALUATION_RE = re.compile(r"(?:^|\s)(\$[\d,]+\.\d{2})$")
 
 
 class OremCollector:
     name = "Orem"
-    SCOPE_ID = "ytd-permits+active-projects+drc-v1"
+    SCOPE_ID = "ytd+monthly-permits+active-projects+drc-v2"
     landing_url = "https://orem.gov/buildingsafety/"
     active_projects_page = "https://orem.gov/apb/"
     active_projects_csv = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSZGOL7drAPewGqBm9rRrxUs-CtmzaCR27pmPJoakGPhdJxZ1gVrUGVsbyyrpO-aFNprorxWaz953y9/pub?output=csv"
@@ -33,22 +34,37 @@ class OremCollector:
         notes: list[str] = []
         successful_sources = 0
         primary_url = self.landing_url
+        issuance_error = None
 
         # 1) Orem's current-year cumulative permit report. It is modest in size,
         # has a stable layout, and gives us authoritative permit history while the
         # weekly/project feeds below provide the fresher prospecting signals.
         try:
-            pdf_url = self.discover_pdf_url(session)
+            pdf_url, monthly_url = self.discover_report_urls(session)
             response = session.get(pdf_url, timeout=60)
             response.raise_for_status()
             issued = self.parse_pdf(response.content, pdf_url)
-            permits.extend(issued)
+            if not issued:
+                raise RuntimeError("Orem's cumulative permit report contains no readable permit rows")
             primary_url = pdf_url
             latest_issued = max((p.issued_date for p in issued), default="unknown")
             notes.append(f"current-year permit report: {len(issued)} rows through {latest_issued}")
+            if monthly_url:
+                try:
+                    response = session.get(monthly_url, timeout=45)
+                    response.raise_for_status()
+                    monthly = self.parse_pdf(response.content, monthly_url)
+                    if not monthly:
+                        raise RuntimeError("Orem's monthly permit report contains no readable permit rows")
+                    issued, summary = self.merge_reports(issued, monthly)
+                    notes.append(summary)
+                except Exception as exc:
+                    notes.append(f"monthly cross-check unavailable ({type(exc).__name__}: {exc})")
+            permits.extend(issued)
             successful_sources += 1
         except Exception as exc:
-            notes.append(f"current-year permit report unavailable ({type(exc).__name__}: {exc})")
+            issuance_error = f"Permit report unavailable ({type(exc).__name__}: {exc})."
+            notes.append(issuance_error)
 
         # 2) Orem's published Active Projects Being Built sheet. Orem says this
         # list is updated weekly. Only explicit ground-up/new-construction rows
@@ -58,7 +74,6 @@ class OremCollector:
             response.raise_for_status()
             active = self.parse_active_projects_csv(response.text, self.active_projects_page)
             permits.extend(active)
-            primary_url = self.active_projects_page
             snapshot = max((p.issued_date for p in active), default="unknown")
             notes.append(f"active-projects sheet: {len(active)} explicit new-build leads; snapshot {snapshot}")
             successful_sources += 1
@@ -74,7 +89,6 @@ class OremCollector:
             response.raise_for_status()
             planning = self.parse_drc_agenda_html(response.text, agenda_date, agenda_url)
             permits.extend(planning)
-            primary_url = agenda_url
             notes.append(f"latest DRC agenda: {agenda_date}; {len(planning)} planning items")
             successful_sources += 1
         except Exception as exc:
@@ -89,35 +103,52 @@ class OremCollector:
             primary_url,
             "; ".join(notes),
             scope_id=self.SCOPE_ID,
+            issuance_error=issuance_error,
         )
 
-    def discover_pdf_url(self, session: requests.Session) -> str:
+    def discover_report_urls(self, session: requests.Session) -> tuple[str, str | None]:
         response = session.get(self.landing_url, timeout=45)
         response.raise_for_status()
         soup = BeautifulSoup(response.text, "html.parser")
         year = str(date.today().year)
-        ranked: list[tuple[int, str]] = []
+        cumulative = []
+        monthly = None
         for anchor in soup.find_all("a", href=True):
             text = " ".join(anchor.stripped_strings)
             href = urljoin(self.landing_url, anchor["href"])
             lower = f"{text} {href}".lower()
-            score = 0
-            # Prefer the cumulative current-year report. Orem's separate monthly
-            # report can lag and has not always used the same PDF column geometry.
+            if not href.lower().endswith(".pdf"):
+                continue
             if f"building permits {year}" in lower:
-                score += 250
-            if "building-permits" in lower or "building permits" in lower:
-                score += 20
-            if ".pdf" in lower:
-                score += 10
-            if year in lower:
-                score += 5
-            if score:
-                ranked.append((score, href))
-        if not ranked:
-            raise RuntimeError("Could not discover Orem building-permit PDF")
-        ranked.sort(reverse=True)
-        return ranked[0][1]
+                cumulative.append(href)
+            if "monthly building permit reports" in text.lower() and year in href:
+                monthly = href
+        if len(set(cumulative)) != 1:
+            raise RuntimeError("Could not identify one Orem current-year building-permit PDF")
+        return cumulative[0], monthly
+
+    @staticmethod
+    def merge_reports(cumulative: list[Permit], monthly: list[Permit]) -> tuple[list[Permit], str]:
+        by_key = {p.key: p for p in cumulative}
+        conflicts = set()
+        matched = 0
+        added = 0
+        for permit in monthly:
+            prior = by_key.get(permit.key)
+            if prior is None:
+                by_key[permit.key] = permit
+                added += 1
+            elif (prior.issued_date, prior.permit_type.casefold()) != (permit.issued_date, permit.permit_type.casefold()):
+                conflicts.add(permit.key)
+            elif permit.key not in conflicts:
+                prior.raw["corroborating_source_url"] = permit.source_url
+                matched += 1
+        for key in conflicts:
+            by_key.pop(key)
+        return list(by_key.values()), (
+            f"monthly report: {matched} dates and permit types confirmed, {added} additional rows, "
+            f"{len(conflicts)} conflicts held for review"
+        )
 
     @classmethod
     def parse_active_projects_csv(cls, text: str, source_url: str) -> list[Permit]:
@@ -277,8 +308,11 @@ class OremCollector:
                     number = cls._segment(line, 95, 145)
                     permit_type = cls._segment(line, 145, 244)
                     builder = cls._segment(line, 244, 382)
-                    address = cls._segment(line, 382, 500)
-                    valuation_text = cls._segment(line, 500, None)
+                    address = cls._segment(line, 382, None)
+                    valuation = VALUATION_RE.search(address)
+                    valuation_text = valuation[1] if valuation else ""
+                    if valuation:
+                        address = address[:valuation.start()].strip()
                     if not number or not permit_type:
                         continue
                     permits.append(
@@ -288,7 +322,9 @@ class OremCollector:
                             permit_number=number,
                             issued_date=cls._iso_date(date_text),
                             permit_type=permit_type,
-                            contractor=builder or None,
+                            contractor=builder if builder.casefold() not in {
+                                "", "-", "tbd", "unknown", "owner/builder", "home owner", "homeowner",
+                            } else None,
                             address=address,
                             valuation=cls._money(valuation_text),
                             source_name="City of Orem Building Permit Statistics",
@@ -298,6 +334,7 @@ class OremCollector:
                                 "permit_number": number,
                                 "permit_type": permit_type,
                                 "builder": builder,
+                                "contractor_role": "Builder (city permit report)" if builder else None,
                                 "site_address": address,
                                 "valuation": valuation_text,
                                 "date_semantics": "permit_issued_date",

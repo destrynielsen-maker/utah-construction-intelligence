@@ -18,7 +18,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: utah-permits-pages
+  group: utah-permits-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -73,10 +73,20 @@ jobs:
         if: steps.refresh.outputs.required == 'true'
         env:
           PYTHONPATH: src
-        run: python -m utah_permits.main
+        run: |
+          cp data/permits.json "$RUNNER_TEMP/utah-permits-before.json"
+          python -m utah_permits.main
+
+      - name: Verify permit history and published feed identities
+        if: steps.refresh.outputs.required == 'true'
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m utah_permits.verify_publication "$RUNNER_TEMP/utah-permits-before.json" | tee "$RUNNER_TEMP/utah-publication-summary.json"
+          cat "$RUNNER_TEMP/utah-publication-summary.json" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Save updated permit history
-        if: steps.refresh.outputs.required == 'true'
+        if: steps.refresh.outputs.required == 'true' && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -89,14 +99,26 @@ jobs:
           fi
 
       - name: Configure GitHub Pages
+        if: github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
           path: public
 
+      - name: Save isolated acceptance artifacts
+        if: github.ref != 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: utah-acceptance
+          path: |
+            public
+            data/permits.json
+
   deploy:
+    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
