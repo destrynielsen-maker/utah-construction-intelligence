@@ -18,6 +18,8 @@ The city's [Building Division](https://www.provo.gov/200/Building) describes the
 
 The city's [2026 year-to-date report](https://orem.gov/wp-content/uploads/2026/12/Building-Permits-2026-Web-Jan-Nov.pdf) and [November report](https://orem.gov/wp-content/uploads/2026/12/Building-Permits-Nov-2026.pdf) overlap on all 97 November numbers. The collector cross-checks date and type by Orem's official permit number. A monthly row can fill a missing number. Conflicting dates and work types are held for review. These reports confirm an issue date. Later inspection and completion status are unavailable in the PDFs.
 
+At the start of a new calendar year, the collector uses the latest annual report still listed by the city. Volume checks compare reports from the same reporting year. Freshness follows the latest official issue date in the report.
+
 The [January–December 2025 city report](https://orem.gov/wp-content/uploads/2026/01/Building-Permits-Jan-Dec-2025.pdf) supplied 28 qualifying historical building permits, 26 single-family and two commercial, with $22,856,640.33 in reported valuation. Three ambiguous permit numbers (25-0146, 25-0239, 25-0273) appeared at different addresses and were left out. Exact repetitions were counted once. The records retain their 2025 issue dates and are outside the current RSS feeds and rankings.
 
 | Permit | Official issue date | Type | Builder | Address | Reported valuation |

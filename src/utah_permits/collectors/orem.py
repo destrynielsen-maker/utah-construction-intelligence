@@ -18,6 +18,7 @@ from ..models import Permit
 DATE_RE = re.compile(r"^\d{1,2}/\d{1,2}/\d{4}$")
 AGENDA_DATE_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.(20\d{2})\b")
 VALUATION_RE = re.compile(r"(?:^|\s)(\$[\d,]+\.\d{2})$")
+ANNUAL_REPORT = re.compile(r"^Building Permits (20\d{2})$", re.I)
 
 
 class OremCollector:
@@ -35,8 +36,9 @@ class OremCollector:
         successful_sources = 0
         primary_url = self.landing_url
         issuance_error = None
+        scope_id = self.SCOPE_ID
 
-        # 1) Orem's current-year cumulative permit report. It is modest in size,
+        # 1) Orem's latest annual permit report. It is modest in size,
         # has a stable layout, and gives us authoritative permit history while the
         # weekly/project feeds below provide the fresher prospecting signals.
         try:
@@ -47,8 +49,10 @@ class OremCollector:
             if not issued:
                 raise RuntimeError("Orem's cumulative permit report contains no readable permit rows")
             primary_url = pdf_url
-            latest_issued = max((p.issued_date for p in issued), default="unknown")
-            notes.append(f"current-year permit report: {len(issued)} rows through {latest_issued}")
+            latest_issued = max(p.issued_date for p in issued)
+            report_year = latest_issued[:4]
+            scope_id = f"{self.SCOPE_ID}:{report_year}"
+            notes.append(f"{report_year} permit report: {len(issued)} rows through {latest_issued}")
             if monthly_url:
                 try:
                     response = session.get(monthly_url, timeout=45)
@@ -102,30 +106,32 @@ class OremCollector:
             permits,
             primary_url,
             "; ".join(notes),
-            scope_id=self.SCOPE_ID,
+            scope_id=scope_id,
             issuance_error=issuance_error,
         )
 
-    def discover_report_urls(self, session: requests.Session) -> tuple[str, str | None]:
+    def discover_report_urls(self, session: requests.Session, as_of: date | None = None) -> tuple[str, str | None]:
         response = session.get(self.landing_url, timeout=45)
         response.raise_for_status()
         soup = BeautifulSoup(response.text, "html.parser")
-        year = str(date.today().year)
-        cumulative = []
-        monthly = None
+        year = (as_of or date.today()).year
+        cumulative: dict[int, set[str]] = {}
+        monthly = []
         for anchor in soup.find_all("a", href=True):
             text = " ".join(anchor.stripped_strings)
             href = urljoin(self.landing_url, anchor["href"])
-            lower = f"{text} {href}".lower()
             if not href.lower().endswith(".pdf"):
                 continue
-            if f"building permits {year}" in lower:
-                cumulative.append(href)
-            if "monthly building permit reports" in text.lower() and year in href:
-                monthly = href
-        if len(set(cumulative)) != 1:
-            raise RuntimeError("Could not identify one Orem current-year building-permit PDF")
-        return cumulative[0], monthly
+            title = ANNUAL_REPORT.fullmatch(text)
+            if title and year - 1 <= int(title[1]) <= year:
+                cumulative.setdefault(int(title[1]), set()).add(href)
+            if "monthly building permit reports" in text.lower():
+                monthly.append(href)
+        report_year = max(cumulative, default=year)
+        annual_urls = cumulative.get(report_year, set())
+        if len(annual_urls) != 1:
+            raise RuntimeError("Could not identify one Orem annual building-permit PDF")
+        return annual_urls.pop(), next((href for href in monthly if str(report_year) in href), None)
 
     @staticmethod
     def merge_reports(cumulative: list[Permit], monthly: list[Permit]) -> tuple[list[Permit], str]:

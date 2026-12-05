@@ -438,7 +438,7 @@ def _needs_scheduled_issuance_check(previous: dict, scheduled: bool) -> bool:
 
 def _record_scheduled_issuance_health(health: dict, previous: dict, scheduled: bool, generated_at: str) -> None:
     for field in ("last_scheduled_issuance_attempt_at", "last_scheduled_issuance_success_at"):
-        if previous.get("scope_id") == health.get("scope_id") and previous.get(field):
+        if previous.get(field):
             health[field] = previous[field]
     if scheduled and (health.get("issued_records_seen") or health.get("last_issuance_success_at")):
         health["last_scheduled_issuance_attempt_at"] = generated_at
