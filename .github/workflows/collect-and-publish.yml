@@ -156,7 +156,51 @@ jobs:
           if [[ -f data/permit_events.json ]]; then
             cp data/permit_events.json "$RUNNER_TEMP/utah-permit-events-before.json"
           fi
-          python -m utah_permits.main
+          cp -r public/feeds "$RUNNER_TEMP/utah-feeds-before"
+          python - <<'PYCODE'
+          import json
+          from pathlib import Path
+          path = Path("public/data/sources.json")
+          payload = json.loads(path.read_text())
+          expanded = {"Ogden", "South Salt Lake", "Saratoga Springs building permits",
+                      "Riverton issued permits", "Greater Salt Lake MSD Cityworks"}
+          found = set()
+          for source in payload["sources"]:
+              if source["source"] in expanded:
+                  found.add(source["source"])
+                  source.pop("last_scheduled_issuance_attempt_at", None)
+                  source.pop("last_scheduled_issuance_success_at", None)
+          assert found == expanded, found
+          path.write_text(json.dumps(payload))
+          PYCODE
+          GITHUB_EVENT_NAME=schedule python -m utah_permits.main
+          python - <<'PYCODE'
+          import json
+          import os
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          payload = json.loads(Path("public/data/sources.json").read_text())
+          expanded = {"Ogden", "South Salt Lake", "Saratoga Springs building permits",
+                      "Riverton issued permits", "Greater Salt Lake MSD Cityworks"}
+          for source in payload["sources"]:
+              if source["source"] in expanded:
+                  assert source["last_scheduled_issuance_success_at"] == payload["generated_at"], source["note"]
+                  print(source["source"], source["issued_records_seen"], source["current_issued_leads"],
+                        source["newest_permit_date"], source["last_scheduled_issuance_success_at"])
+          def items(path):
+              entries = ET.parse(path).findall("./channel/item")
+              return [(item.findtext("guid"), item.findtext("pubDate"), item.findtext("link")) for item in entries]
+          before = Path(os.environ["RUNNER_TEMP"]) / "utah-feeds-before"
+          for feed in sorted(before.glob("*.xml")):
+              original = items(feed)
+              final = items(Path("public/feeds") / feed.name)
+              indexed = {item[0]: item for item in final}
+              assert len(indexed) == len(final), feed
+              assert all(indexed[item[0]] == item for item in original), feed
+              if len(final) == len(original):
+                  assert final == original, feed
+              print(feed.name, len(original), "before,", len(final), "after")
+          PYCODE
 
       - name: Verify permit history and published feed identities
         if: steps.refresh.outputs.required == 'true'
