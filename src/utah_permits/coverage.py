@@ -7,7 +7,7 @@ from pathlib import Path
 from .agency_exports import DISTRICT
 from .collectors.planning_notices import PlanningNoticeCollector
 from .models import Permit
-from .public_contract import CONTRACT_VERSION, mountain_date
+from .public_contract import CONTRACT_VERSION, COVERAGE_METADATA_FIELDS, mountain_date
 
 
 _INVENTORY = json.loads(Path(__file__).with_name("utah_jurisdictions.json").read_text(encoding="utf-8"))
@@ -31,7 +31,7 @@ _EXPORT_GAPS = {
     ),
 }
 _LOOKUP_GAPS = {
-    "Lehi": "The city's building-permit portal supports individual lookups. Bulk issuance is unverified.",
+    "Lehi": "The city describes individual iWorQ lookups. The application and inspection links returned HTTP 403 from the collection environment, and published building issuance is unverified.",
 }
 _ISSUANCE_SCOPES = {
     "Provo": "Rolling 730-day ArcGIS query",
@@ -88,6 +88,7 @@ def normalize_source_health(entry: dict, generated_at: str) -> dict:
         "days_since_newest_permit", "freshness_threshold_days", "previous_records_seen", "record_count_change_pct",
         "cached_records", "cached_qualifying_records", "review_count", "file_sha256",
         "last_good_scope_id", "last_good_records_seen", "last_good_issued_records_seen", "last_good_accepted_at",
+        *COVERAGE_METADATA_FIELDS,
     ))
     scope = entry.get("report_scope") or (
         "Agency permit register" if entry.get("source_kind") == "agency_permit_export" else _ISSUANCE_SCOPES.get(source)
@@ -165,7 +166,7 @@ def _coverage_details(name: str, statuses: list[dict], retained: int, current: i
         next_step = f"Check the current district register and service area under {DISTRICT}."
         issuance_url = _MSD_BUILDING
     if scope == "verified_collection":
-        gap = _INVENTORY["notes"].get(name) or gap
+        gap = issuance.get("coverage_scope_note") or _INVENTORY["notes"].get(name) or gap
         next_step = None
     elif next_step is None:
         if scope == "failed":

@@ -68,6 +68,9 @@ async function loadSourceStatus() {
       ['This publication', attempted ? 'Source checked' : 'Prior check reused'],
     ];
     if (source.report_scope) entries.push(['Collection scope', source.report_scope]);
+    if (source.coverage_scope_note) entries.push(['Coverage limitation', source.coverage_scope_note]);
+    if (source.raw_source_rows != null) entries.push(['Official source rows', source.raw_source_rows.toLocaleString()]);
+    if (source.duplicate_or_child_rows) entries.push(['Repeated or linked rows', source.duplicate_or_child_rows.toLocaleString()]);
     if (source.retained_issued_leads) entries.push(['Current records retained from earlier checks', source.retained_issued_leads.toLocaleString()]);
     if (source.last_good_records_seen != null) entries.push(['Rows at last complete check of this scope', source.last_good_records_seen.toLocaleString()]);
     if (source.verified_coverage_start && source.verified_coverage_end) {
