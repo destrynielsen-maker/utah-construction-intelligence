@@ -4,23 +4,46 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Utah jurisdiction coverage</title>
+  <meta name="color-scheme" content="light dark">
+  <script src="appearance.js"></script>
+  <link rel="stylesheet" href="appearance.css">
   <link rel="stylesheet" href="coverage.css">
   <script src="coverage.js" defer></script>
 </head>
-<body><main>
-  <nav><a href="./">Utah permit dashboard</a> · <a href="planning.html">Planning and project activity</a></nav>
-  <h1>Utah jurisdiction coverage</h1>
-  <p class="muted">Filter by county to see its county and municipal agencies. Each agency’s coverage is shown separately.</p>
-  <div class="filter">
-    <label>Jurisdiction <input id="name" type="search" placeholder="Search city or county"></label>
-    <label>County <select id="county"><option value="">All counties</option></select></label>
-    <label>Agency type <select id="type"><option value="">All agencies</option><option value="county">Counties</option><option value="municipality">Municipalities</option></select></label>
-    <label>Coverage <select id="scope"><option value="">All coverage</option><option value="current">Current issued permits</option><option value="history">Issued permit history</option><option value="planning">Planning activity</option><option value="gap">No current issued leads</option><option value="none">No active source</option></select></label>
+<body>
+<header class="site-header">
+  <div>
+    <h1>Utah jurisdiction coverage</h1>
+    <p class="muted">Filter by county to see its county and municipal agencies. Each agency’s coverage is shown separately.</p>
+    <nav aria-label="Dashboard sections">
+      <a href="./">Utah permit dashboard</a>
+      <a href="planning.html">Planning and project activity</a>
+      <a href="coverage.html" aria-current="page">Utah coverage</a>
+    </nav>
   </div>
-  <p id="count" class="muted" aria-live="polite">Loading coverage…</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Agency</th><th>Coverage</th><th>Current issued leads</th><th>Planning records</th><th>Official source</th></tr></thead>
-    <tbody id="coverage"></tbody>
-  </table></div>
-</main></body>
+  <div class="appearance-control" hidden>
+    <label for="appearance">Appearance</label>
+    <select id="appearance">
+      <option value="light">Soft Light</option>
+      <option value="dark">Slate Dark</option>
+      <option value="system" selected>Use System</option>
+    </select>
+  </div>
+</header>
+<main class="subpage">
+  <section class="panel">
+    <div class="filter">
+      <label>Jurisdiction <input id="name" type="search" placeholder="Search city or county"></label>
+      <label>County <select id="county"><option value="">All counties</option></select></label>
+      <label>Agency type <select id="type"><option value="">All agencies</option><option value="county">Counties</option><option value="municipality">Municipalities</option></select></label>
+      <label>Coverage <select id="scope"><option value="">All coverage</option><option value="current">Current issued permits</option><option value="history">Issued permit history</option><option value="planning">Planning activity</option><option value="gap">No current issued leads</option><option value="none">No active source</option></select></label>
+    </div>
+    <p id="count" class="muted" aria-live="polite">Loading coverage…</p>
+    <div class="table-wrap stacked-table" role="region" aria-label="Jurisdiction coverage" tabindex="0"><table role="table">
+      <thead><tr><th scope="col">Agency</th><th scope="col">Coverage</th><th scope="col">Current issued leads</th><th scope="col">Planning records</th><th scope="col">Official source</th></tr></thead>
+      <tbody id="coverage" role="rowgroup"></tbody>
+    </table></div>
+  </section>
+</main>
+</body>
 </html>

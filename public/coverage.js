@@ -6,6 +6,7 @@ async function showCoverage() {
   const county = document.querySelector('#county');
   const type = document.querySelector('#type');
   const scope = document.querySelector('#scope');
+  const labels = [...document.querySelectorAll('thead th')].map(cell => cell.textContent);
   for (const row of jurisdictions.filter(row => row.type === 'county')) {
     county.add(new Option(row.name, row.name));
   }
@@ -26,6 +27,7 @@ async function showCoverage() {
     document.querySelector('#count').textContent = `${rows.length} of ${jurisdictions.length} jurisdictions`;
     const rendered = rows.map(row => {
       const tr = document.createElement('tr');
+      tr.setAttribute('role', 'row');
       const status = row.current_issued ? 'Current issued permits' : row.issued_records ? 'Issued permit history' :
         row.planning_records ? 'Planning activity' : row.source_status ? 'Source monitored' : 'No active source';
       tr.insertCell().textContent = row.name;
@@ -61,6 +63,13 @@ async function showCoverage() {
         link.textContent = row.source_status ? 'Agency source' : 'Source to verify';
         linkCell.append(link);
       }
+      [...tr.cells].forEach((cell, index) => {
+        cell.dataset.label = labels[index];
+        cell.setAttribute('role', 'cell');
+        const content = document.createElement('div');
+        content.append(...cell.childNodes);
+        cell.append(content);
+      });
       return tr;
     });
     document.querySelector('#coverage').replaceChildren(...rendered);

@@ -4,51 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Utah Construction Intelligence</title>
+  <meta name="color-scheme" content="light dark">
+  <script src="appearance.js"></script>
+  <link rel="stylesheet" href="appearance.css">
+  <link rel="stylesheet" href="dashboard.css">
   <link rel="stylesheet" href="source-status.css">
-  <style>
-    :root { font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #172033; background: #f5f7fb; }
-    * { box-sizing: border-box; }
-    body { margin: 0; }
-    header { background: #172033; color: white; padding: 28px max(20px, calc((100vw - 1500px)/2)); }
-    header h1 { margin: 0 0 6px; font-size: 28px; }
-    header p { margin: 0; opacity: .8; }
-    main { max-width: 1500px; margin: 0 auto; padding: 22px; }
-    .cards { display: grid; grid-template-columns: repeat(5, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
-    .card, .panel { background: white; border: 1px solid #e1e6ef; border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.03); }
-    .card { padding: 16px; }
-    .card .label { color: #667085; font-size: 13px; }
-    .card .value { font-size: 25px; font-weight: 700; margin-top: 6px; }
-    .panel { padding: 16px; margin-bottom: 16px; }
-    .filters { display: grid; grid-template-columns: 1.3fr repeat(5, minmax(130px, .7fr)); gap: 10px; }
-    .advanced-filters { display:grid; grid-template-columns:repeat(7,minmax(120px,1fr)); gap:10px; margin-top:10px; }
-    input, select, button.filter-action { width: 100%; padding: 9px 10px; border: 1px solid #cfd6e2; border-radius: 8px; background: white; color:#172033; }
-    button.filter-action { cursor:pointer; font-weight:600; }
-    button.filter-action:hover { background:#f4f7fb; }
-    .feeds { display: flex; flex-wrap: wrap; gap: 8px; }
-    .feeds a { text-decoration: none; border: 1px solid #cfd6e2; border-radius: 999px; padding: 7px 11px; color: #172033; background: white; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th { text-align: left; color: #667085; border-bottom: 1px solid #dfe5ee; padding: 0; white-space: nowrap; }
-    th .sort-btn { appearance:none; border:0; background:transparent; color:inherit; font:inherit; font-weight:600; width:100%; text-align:left; padding:10px 8px; cursor:pointer; white-space:nowrap; }
-    th .sort-btn:hover, th .sort-btn:focus-visible { background:#f4f7fb; color:#172033; outline:none; }
-    th .sort-indicator { display:inline-block; min-width:12px; margin-left:3px; color:#175cd3; }
-    td { padding: 10px 8px; border-bottom: 1px solid #edf0f5; vertical-align: top; }
-    td.money, td.score, td.units, td.date { white-space: nowrap; }
-    .badge { display:inline-block; padding:3px 7px; border-radius:999px; background:#eef2f7; font-size:11px; font-weight:600; white-space:nowrap; }
-    .muted { color:#667085; }
-    header nav { margin-top:12px; }
-    header nav a { color:#d3e5ff; }
-    a { color: #175cd3; }
-    @media(max-width: 1100px) { .advanced-filters { grid-template-columns:repeat(4,1fr); } }
-    @media(max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } .filters { grid-template-columns: 1fr 1fr; } .advanced-filters { grid-template-columns:1fr 1fr; } }
-    @media(max-width: 560px) { .cards, .filters, .advanced-filters { grid-template-columns: 1fr; } main { padding: 12px; } }
-  </style>
 </head>
 <body>
-<header>
-  <h1>Utah Construction Intelligence</h1>
-  <p>Single-family, multifamily and commercial permits and construction activity</p>
-  <nav aria-label="Dashboard sections"><a href="planning.html">Planning and project activity</a> · <a href="coverage.html">Utah coverage</a> · <a href="#sources">Source status</a></nav>
+<header class="site-header">
+  <div>
+    <h1>Utah Construction Intelligence</h1>
+    <p>Single-family, multifamily and commercial permits and construction activity</p>
+    <nav aria-label="Dashboard sections">
+      <a href="planning.html">Planning and project activity</a>
+      <a href="coverage.html">Utah coverage</a>
+      <a href="#sources">Source status</a>
+    </nav>
+  </div>
+  <div class="appearance-control" hidden>
+    <label for="appearance">Appearance</label>
+    <select id="appearance">
+      <option value="light">Soft Light</option>
+      <option value="dark">Slate Dark</option>
+      <option value="system" selected>Use System</option>
+    </select>
+  </div>
 </header>
 <main>
   <section class="cards">
@@ -61,7 +41,7 @@
 
   <section class="panel">
     <strong>RSS feeds</strong>
-    <div class="feeds" style="margin-top:10px">
+    <div class="feeds">
       <a href="feeds/new-construction.xml">All new construction</a>
       <a href="feeds/multifamily.xml">Multifamily</a>
       <a href="feeds/single-family.xml">Single family</a>
@@ -72,43 +52,61 @@
 
   <section class="panel">
     <div class="filters">
-      <input id="search" placeholder="Search project, address, builder, permit, type, jurisdiction…">
-      <select id="classification" aria-label="Project category"><option value="">All project categories</option><option>MULTIFAMILY</option><option>SINGLE_FAMILY</option><option>COMMERCIAL</option></select>
-      <select id="jurisdiction"><option value="">All jurisdictions</option></select>
+      <input id="search" type="search" aria-label="Search construction records" placeholder="Search projects or permits…">
+      <select id="classification" aria-label="Project category"><option value="">All categories</option><option value="MULTIFAMILY">Multifamily</option><option value="SINGLE_FAMILY">Single family</option><option value="COMMERCIAL">Commercial</option></select>
+      <select id="jurisdiction" aria-label="Jurisdiction"><option value="">All jurisdictions</option></select>
       <select id="recordScope" aria-label="Record stage"><option value="all" selected>All records</option><option value="current">Current issued permits</option><option value="issued">Current and historical issuance</option><option value="closed">Inactive and completed</option><option value="project">Other construction activity</option></select>
       <select id="days" aria-label="Record date range"><option value="0" selected>All dates</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last year</option></select>
-      <select id="minScore"><option value="0">Any score</option><option value="20">Score 20+</option><option value="30">Score 30+</option><option value="40">Score 40+</option><option value="50">Score 50+</option></select>
+      <select id="minScore" aria-label="Minimum score"><option value="0">Any score</option><option value="20">Score 20+</option><option value="30">Score 30+</option><option value="40">Score 40+</option><option value="50">Score 50+</option></select>
     </div>
-    <div class="advanced-filters">
-      <input id="issuedFrom" type="date" title="Record date on or after" aria-label="Record date on or after">
-      <input id="issuedTo" type="date" title="Record date on or before" aria-label="Record date on or before">
-      <input id="maxScore" type="number" min="0" max="100" step="1" placeholder="Max score" aria-label="Maximum score">
-      <input id="minUnits" type="number" min="0" step="1" placeholder="Min units" aria-label="Minimum units">
-      <input id="minValuation" type="number" min="0" step="1000" placeholder="Min valuation $" aria-label="Minimum valuation">
-      <input id="maxValuation" type="number" min="0" step="1000" placeholder="Max valuation $" aria-label="Maximum valuation">
-      <button class="filter-action" id="resetFilters" type="button">Reset filters</button>
+    <div class="results-tools advanced">
+      <details>
+        <summary>Advanced filters</summary>
+        <div class="advanced-filters">
+          <label>From date<input id="issuedFrom" type="date"></label>
+          <label>Through date<input id="issuedTo" type="date"></label>
+          <label>Maximum score<input id="maxScore" type="number" min="0" max="100" step="1"></label>
+          <label>Minimum units<input id="minUnits" type="number" min="0" step="1"></label>
+          <label>Minimum valuation $<input id="minValuation" type="number" min="0" step="1000"></label>
+          <label>Maximum valuation $<input id="maxValuation" type="number" min="0" step="1000"></label>
+        </div>
+      </details>
+      <button id="resetFilters" type="button">Reset filters</button>
     </div>
   </section>
 
   <section class="panel">
-    <div style="display:flex;justify-content:space-between;gap:16px;align-items:end;flex-wrap:wrap;margin-bottom:8px">
-      <div><strong>Construction records</strong><div class="muted" id="updated"></div></div>
-      <div><span class="muted" id="count" aria-live="polite"></span> <button class="filter-action" style="width:auto" id="export" type="button" disabled>Export CSV</button></div>
+    <div class="results-header">
+      <div><h2>Construction records</h2><div class="muted" id="updated"></div></div>
+      <div class="results-toolbar">
+        <span class="muted" id="count" aria-live="polite"></span>
+        <button id="export" type="button" disabled>Export CSV</button>
+      </div>
     </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr>
-          <th><button class="sort-btn" data-sort="score">Score<span class="sort-indicator"></span></button></th>
-          <th><button class="sort-btn" data-sort="issued">Date<span class="sort-indicator"></span></button></th>
-          <th><button class="sort-btn" data-sort="type">Type<span class="sort-indicator"></span></button></th>
-          <th><button class="sort-btn" data-sort="jurisdiction">Jurisdiction<span class="sort-indicator"></span></button></th>
-          <th><button class="sort-btn" data-sort="project">Project / Address<span class="sort-indicator"></span></button></th>
-          <th><button class="sort-btn" data-sort="contractor">Builder / GC<span class="sort-indicator"></span></button></th>
-          <th><button class="sort-btn" data-sort="units">Units<span class="sort-indicator"></span></button></th>
-          <th><button class="sort-btn" data-sort="valuation">Valuation<span class="sort-indicator"></span></button></th>
-          <th><button class="sort-btn" data-sort="permit">Permit<span class="sort-indicator"></span></button></th>
+    <div class="mobile-sort">
+      <label for="mobileSort">Sort by</label>
+      <select id="mobileSort">
+        <option value="score">Score</option><option value="issued" selected>Date</option>
+        <option value="type">Type</option><option value="jurisdiction">Jurisdiction</option>
+        <option value="project">Project / Address</option><option value="contractor">Builder / GC</option>
+        <option value="units">Units</option><option value="valuation">Valuation</option><option value="permit">Permit</option>
+      </select>
+      <button id="mobileDirection" type="button">Descending</button>
+    </div>
+    <div class="table-wrap stacked-table" role="region" aria-label="Construction records" tabindex="0">
+      <table id="permit-results" role="table">
+        <thead role="rowgroup"><tr>
+          <th scope="col" aria-label="Score"><button type="button" class="sort-btn" data-sort="score">Score<span class="sort-indicator" aria-hidden="true"></span></button></th>
+          <th scope="col" aria-label="Date"><button type="button" class="sort-btn" data-sort="issued">Date<span class="sort-indicator" aria-hidden="true"></span></button></th>
+          <th scope="col" aria-label="Type"><button type="button" class="sort-btn" data-sort="type">Type<span class="sort-indicator" aria-hidden="true"></span></button></th>
+          <th scope="col" aria-label="Jurisdiction"><button type="button" class="sort-btn" data-sort="jurisdiction">Jurisdiction<span class="sort-indicator" aria-hidden="true"></span></button></th>
+          <th scope="col" aria-label="Project / Address"><button type="button" class="sort-btn" data-sort="project">Project / Address<span class="sort-indicator" aria-hidden="true"></span></button></th>
+          <th scope="col" aria-label="Builder / GC"><button type="button" class="sort-btn" data-sort="contractor">Builder / GC<span class="sort-indicator" aria-hidden="true"></span></button></th>
+          <th scope="col" aria-label="Units"><button type="button" class="sort-btn" data-sort="units">Units<span class="sort-indicator" aria-hidden="true"></span></button></th>
+          <th scope="col" aria-label="Valuation"><button type="button" class="sort-btn" data-sort="valuation">Valuation<span class="sort-indicator" aria-hidden="true"></span></button></th>
+          <th scope="col" aria-label="Permit"><button type="button" class="sort-btn" data-sort="permit">Permit<span class="sort-indicator" aria-hidden="true"></span></button></th>
         </tr></thead>
-        <tbody id="rows"></tbody>
+        <tbody id="rows" role="rowgroup"></tbody>
       </table>
     </div>
   </section>
@@ -163,8 +161,23 @@ function updateSortIndicators(){
     const indicator=btn.querySelector('.sort-indicator');
     const active=btn.dataset.sort===sortState.key;
     indicator.textContent=active?(sortState.dir==='asc'?'▲':'▼'):'';
-    btn.setAttribute('aria-sort',active?(sortState.dir==='asc'?'ascending':'descending'):'none');
+    const heading=btn.closest('th');
+    if(active) heading.setAttribute('aria-sort',sortState.dir==='asc'?'ascending':'descending');
+    else heading.removeAttribute('aria-sort');
   });
+  document.querySelector('#mobileSort').value=sortState.key;
+  document.querySelector('#mobileDirection').textContent=sortState.dir==='asc'?'Ascending':'Descending';
+}
+function sortBy(key){
+  if(sortState.key===key) sortState.dir=sortState.dir==='asc'?'desc':'asc';
+  else sortState={key,dir:['score','issued','units','valuation'].includes(key)?'desc':'asc'};
+  render();
+}
+function stageBadge(p){
+  if(p.record_stage==='project') return '<small class="badge badge-review">Project activity</small>';
+  if(p.current_collection) return '<small class="badge badge-issued">Issued · current</small>';
+  const label=p.record_stage==='completed'?'Issued · completed':p.record_stage==='inactive'?'Issued · inactive':'Issued · historical';
+  return `<small class="badge">${label}</small>`;
 }
 function render(){
   const q=document.querySelector('#search').value.trim().toLowerCase();
@@ -206,16 +219,16 @@ function render(){
   matching=rows;
   document.querySelector('#export').disabled=!rows.length;
   document.querySelector('#count').textContent=rows.length?`${rows.length.toLocaleString()} of ${permits.length.toLocaleString()} records · sorted by ${sortLabel()}`:'No records match these filters.';
-  document.querySelector('#rows').innerHTML=rows.map(p=>`<tr>
-    <td class="score"><strong>${p.score}</strong></td>
-    <td class="date">${esc(p.issued_date)}<br><span class="muted">${p.record_stage==='project'?'Project activity':p.record_stage==='completed'?'Issued · completed':p.record_stage==='inactive'?'Issued · inactive':p.current_collection?'Issued · current':'Issued · historical'}</span></td>
-    <td><span class="badge">${esc(String(p.classification||'').replace('_',' '))}</span><br><span class="muted">${esc(p.permit_type)}</span>${p.construction_type?`<br><span class="muted">IBC ${esc(p.construction_type)}</span>`:''}</td>
-    <td>${esc(p.jurisdiction)}</td>
-    <td>${p.project_name?`<strong>${esc(p.project_name)}</strong><br>`:''}${esc(p.address||'—')}</td>
-    <td>${esc(p.contractor||'—')}</td>
-    <td class="units">${p.units ?? '—'}</td>
-    <td class="money">${money(p.valuation)}</td>
-    <td><a href="permit.html?id=${encodeURIComponent(p.key)}">${esc(p.permit_number)}</a><br><span class="muted">${esc(p.new_construction_confidence)}</span>${p.agency_permit_url?.startsWith('https://')?`<br><a href="${esc(p.agency_permit_url)}" target="_blank" rel="noopener noreferrer">Agency portal</a>`:''}</td>
+  document.querySelector('#rows').innerHTML=rows.map(p=>`<tr role="row">
+    <td role="cell" class="score" data-label="Score"><strong>${p.score}</strong></td>
+    <td role="cell" class="date" data-label="Date"><div>${esc(p.issued_date)}<br>${stageBadge(p)}</div></td>
+    <td role="cell" data-label="Type"><div><span class="badge">${esc(String(p.classification||'').replace('_',' '))}</span><small class="muted">${esc(p.permit_type)}</small>${p.construction_type?`<small class="muted">IBC ${esc(p.construction_type)}</small>`:''}</div></td>
+    <td role="cell" data-label="Jurisdiction"><span>${esc(p.jurisdiction)}</span></td>
+    <td role="cell" data-label="Project / Address"><div>${p.project_name?`<strong>${esc(p.project_name)}</strong><br>`:''}${esc(p.address||'—')}</div></td>
+    <td role="cell" data-label="Builder / GC"><span>${esc(p.contractor||'—')}</span></td>
+    <td role="cell" class="units" data-label="Units"><span>${p.units ?? '—'}</span></td>
+    <td role="cell" class="money" data-label="Valuation"><span>${money(p.valuation)}</span></td>
+    <td role="cell" data-label="Permit"><div><a href="permit.html?id=${encodeURIComponent(p.key)}">${esc(p.permit_number)}</a><small class="muted">${esc(p.new_construction_confidence)}</small>${p.agency_permit_url?.startsWith('https://')?`<a href="${esc(p.agency_permit_url)}" target="_blank" rel="noopener noreferrer">Agency portal</a>`:''}</div></td>
   </tr>`).join('');
   updateSortIndicators();
 }
@@ -266,15 +279,9 @@ async function boot(){
   ['classification','jurisdiction','recordScope','days','minScore'].forEach(id=>document.querySelector('#'+id).addEventListener('change',render));
   document.querySelector('#resetFilters').addEventListener('click',resetFilters);
   document.querySelector('#export').addEventListener('click',exportCsv);
-  document.querySelectorAll('.sort-btn').forEach(btn=>btn.addEventListener('click',()=>{
-    const key=btn.dataset.sort;
-    if(sortState.key===key) sortState.dir=sortState.dir==='asc'?'desc':'asc';
-    else {
-      sortState.key=key;
-      sortState.dir=['score','issued','units','valuation'].includes(key)?'desc':'asc';
-    }
-    render();
-  }));
+  document.querySelectorAll('.sort-btn').forEach(btn=>btn.addEventListener('click',()=>sortBy(btn.dataset.sort)));
+  document.querySelector('#mobileSort').addEventListener('change',event=>sortBy(event.target.value));
+  document.querySelector('#mobileDirection').addEventListener('click',()=>sortBy(sortState.key));
   render();
 }
 boot();

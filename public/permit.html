@@ -4,28 +4,46 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Permit details · Utah Construction Intelligence</title>
+  <meta name="color-scheme" content="light dark">
+  <script src="appearance.js"></script>
+  <link rel="stylesheet" href="appearance.css">
   <style>
-    :root { font-family: system-ui, sans-serif; color:#172033; background:#f5f7fb; }
-    body { margin:0; }
-    main { max-width:930px; margin:0 auto; padding:26px 18px; }
-    a { color:#175cd3; }
-    article { margin-top:20px; padding:clamp(18px,4vw,35px); background:#fff; border:1px solid #e1e6ef; border-radius:14px; }
-    h1 { font-size:clamp(24px,4vw,37px); line-height:1.15; margin:9px 0 14px; }
-    #stage, dt { color:#536176; }
-    #agency:not([hidden]) { display:inline-block; padding:9px 13px; background:#175cd3; color:#fff; border-radius:6px; font-weight:600; }
-    #agency-help { color:#536176; font-size:.91rem; margin:8px 0 0; }
-    #source:not([hidden]) { display:inline-block; margin-top:5px; }
-    dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:18px; margin:22px 0; }
-    [hidden] { display:none; }
-    dt { margin:0 0 4px; font-size:.89rem; }
-    dd { margin:0; overflow-wrap:anywhere; font-weight:600; }
+    main { max-width: 960px; }
+    .site-title { color: var(--text); text-decoration: none; }
+    .permit-detail { padding: clamp(16px, 4vw, 32px); }
+    .permit-detail h1 { font-size: clamp(1.5rem, 4vw, 2.2rem); line-height: 1.15; margin: .75rem 0; }
+    #agency { display: inline-flex; min-height: 44px; align-items: center; padding: .5rem .85rem; background: var(--button); color: var(--button-text); border-radius: 8px; font-weight: 600; text-decoration: none; }
+    #agency:hover { text-decoration: underline; }
+    #agency-help { color: var(--muted); font-size: .91rem; margin: .5rem 0 0; }
+    #source { display: inline-block; }
+    dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 18px; margin: 22px 0; }
+    dt { color: var(--muted); margin: 0 0 .25rem; font-size: .89rem; }
+    dd { margin: 0; overflow-wrap: anywhere; font-weight: 600; }
+    .agenda-description { grid-column: 1 / -1; }
   </style>
 </head>
 <body>
+<header class="site-header">
+  <div>
+    <a class="site-title" href="./">Utah Construction Intelligence</a>
+    <nav aria-label="Dashboard sections">
+      <a href="./">Utah permit dashboard</a>
+      <a href="planning.html">Planning and project activity</a>
+      <a href="coverage.html">Utah coverage</a>
+    </nav>
+  </div>
+  <div class="appearance-control" hidden>
+    <label for="appearance">Appearance</label>
+    <select id="appearance">
+      <option value="light">Soft Light</option>
+      <option value="dark">Slate Dark</option>
+      <option value="system" selected>Use System</option>
+    </select>
+  </div>
+</header>
 <main>
-  <a href="./">← Utah permit dashboard</a>
-  <article>
-    <div id="stage" aria-live="polite">Loading record…</div>
+  <article class="panel permit-detail">
+    <div class="badge" id="stage" aria-live="polite">Loading record…</div>
     <h1 id="heading" hidden></h1>
     <a id="agency" target="_blank" rel="noopener noreferrer" hidden>Open agency permit portal</a>
     <p id="agency-help" hidden>Permit details may require sign-in or access from the issuing agency.</p>
@@ -55,6 +73,8 @@ async function showPermit(){
   if(!record){ get('stage').textContent='This permit record was not found.'; return; }
   const project=record.record_stage==='project';
   get('stage').textContent=project?(record.raw?.lead_stage==='PLANNING'?'Planning activity':'Construction activity'):record.record_stage==='completed'?'Completed record':record.record_stage==='inactive'?'Inactive permit':record.current_collection?'Current issued permit':'Historical issued permit';
+  if(project) get('stage').classList.add('badge-review');
+  else if(record.current_collection) get('stage').classList.add('badge-issued');
   get('heading').textContent=record.project_name||record.address||record.permit_number;
   get('heading').hidden=false;
   document.title=`${record.permit_number} · Utah Construction Intelligence`;
@@ -80,6 +100,7 @@ async function showPermit(){
   if(raw.corroborating_url) fields.push(['Supporting agency record','View supporting record',raw.corroborating_url]);
   for(const [label,value,evidence] of fields){
     const group=document.createElement('div');
+    if(label==='Official agenda description') group.className='agenda-description';
     const term=document.createElement('dt');term.textContent=label;
     const detail=document.createElement('dd');detail.textContent=value||value===0?value:'Not reported';
     const evidenceUrl=value&&httpsUrl(evidence);

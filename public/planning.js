@@ -4,6 +4,7 @@ async function showPlanning() {
   const {projects} = await response.json();
   const search = document.querySelector('#project-search');
   const agency = document.querySelector('#project-city');
+  const labels = [...document.querySelectorAll('thead th')].map(cell => cell.textContent);
   const today = new Date().toLocaleDateString('en-CA', {timeZone: 'America/Denver'});
   for (const name of [...new Set(projects.map(project => project.jurisdiction))].sort()) {
     agency.add(new Option(name, name));
@@ -21,6 +22,7 @@ async function showPlanning() {
     document.querySelector('#count').textContent = `${matching.length} of ${projects.length} project records`;
     const rows = matching.map(project => {
       const tr = document.createElement('tr');
+      tr.setAttribute('role', 'row');
       const date = tr.insertCell();
       date.textContent = project.issued_date;
       if (project.issued_date > today) {
@@ -47,6 +49,13 @@ async function showPlanning() {
         source.textContent = 'Official source';
         evidence.append(source);
       }
+      [...tr.cells].forEach((cell, index) => {
+        cell.dataset.label = labels[index];
+        cell.setAttribute('role', 'cell');
+        const content = document.createElement('div');
+        content.append(...cell.childNodes);
+        cell.append(content);
+      });
       return tr;
     });
     document.querySelector('#projects').replaceChildren(...rows);

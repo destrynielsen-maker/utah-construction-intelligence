@@ -4,21 +4,44 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Utah planning and project activity</title>
+  <meta name="color-scheme" content="light dark">
+  <script src="appearance.js"></script>
+  <link rel="stylesheet" href="appearance.css">
   <link rel="stylesheet" href="coverage.css">
   <script src="planning.js" defer></script>
 </head>
-<body><main>
-  <nav><a href="./">Utah permit dashboard</a> · <a href="coverage.html">Utah coverage</a></nav>
-  <h1>Planning and project activity</h1>
-  <p class="muted">Official hearings, site plans, subdivision reviews, and reported development activity. Look up issuance on the permit dashboard.</p>
-  <div class="filter">
-    <label>Project, case, address, or parcel <input id="project-search" type="search"></label>
-    <label>Jurisdiction <select id="project-city"><option value="">All jurisdictions</option></select></label>
+<body>
+<header class="site-header">
+  <div>
+    <h1>Planning and project activity</h1>
+    <p class="muted">Official hearings, site plans, subdivision reviews, and reported development activity. Look up issuance on the permit dashboard.</p>
+    <nav aria-label="Dashboard sections">
+      <a href="./">Utah permit dashboard</a>
+      <a href="planning.html" aria-current="page">Planning and project activity</a>
+      <a href="coverage.html">Utah coverage</a>
+    </nav>
   </div>
-  <p id="count" class="muted" aria-live="polite">Loading project activity…</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Activity date</th><th>Jurisdiction</th><th>Project</th><th>Site</th><th>Evidence</th></tr></thead>
-    <tbody id="projects"></tbody>
-  </table></div>
-</main></body>
+  <div class="appearance-control" hidden>
+    <label for="appearance">Appearance</label>
+    <select id="appearance">
+      <option value="light">Soft Light</option>
+      <option value="dark">Slate Dark</option>
+      <option value="system" selected>Use System</option>
+    </select>
+  </div>
+</header>
+<main class="subpage">
+  <section class="panel">
+    <div class="filter">
+      <label>Project, case, address, or parcel <input id="project-search" type="search"></label>
+      <label>Jurisdiction <select id="project-city"><option value="">All jurisdictions</option></select></label>
+    </div>
+    <p id="count" class="muted" aria-live="polite">Loading project activity…</p>
+    <div class="table-wrap stacked-table" role="region" aria-label="Planning and project activity" tabindex="0"><table role="table">
+      <thead><tr><th scope="col">Activity date</th><th scope="col">Jurisdiction</th><th scope="col">Project</th><th scope="col">Site</th><th scope="col">Evidence</th></tr></thead>
+      <tbody id="projects" role="rowgroup"></tbody>
+    </table></div>
+  </section>
+</main>
+</body>
 </html>
