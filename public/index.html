@@ -317,7 +317,7 @@ function render(){
   document.querySelector('#rows').innerHTML=rows.map(p=>`<tr role="row">
     <td role="cell" class="date" data-label="Date"><div>${esc(p.issued_date)}<br>${stageBadge(p)}</div></td>
     <td role="cell" data-label="Type"><div><span class="badge">${esc(String(p.classification||'').replace('_',' '))}</span><small class="muted">${esc(p.permit_type)}</small>${p.construction_type?`<small class="muted">IBC ${esc(p.construction_type)}</small>`:''}</div></td>
-    <td role="cell" data-label="Jurisdiction"><div>${esc(p.jurisdiction)}${p.district_service_area?`<small class="muted">${esc(p.district_service_area)}</small>`:}</div></td>
+    <td role="cell" data-label="Jurisdiction"><div>${esc(p.jurisdiction)}${p.district_service_area?`<small class="muted">${esc(p.district_service_area)}</small>`:""}</div></td>
     <td role="cell" data-label="Project / Address"><div>${p.project_name?`<strong>${esc(p.project_name)}</strong><br>`:''}${esc(p.address||'—')}</div></td>
     <td role="cell" data-label="Builder / GC"><span>${esc(p.contractor||'—')}</span></td>
     <td role="cell" class="units" data-label="Units"><span>${p.units ?? '—'}</span></td>
