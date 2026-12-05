@@ -9,7 +9,7 @@ Reviewed December 5, 2026. The [coverage page](https://destrynielsen-maker.githu
 | Ogden | Limited to readable forms in linked September and October city reports. | October 30, 2026 |
 | Logan | Historical individual July–September reports. | September 30, 2026 |
 | Saratoga Springs | Limited rolling sample from the city’s Cityworks issuance table. | December 4, 2026 |
-| Riverton | Limited individual records from September–November city reports. | November 23, 2026 |
+| Riverton | Limited individual records from September–November city reports. | November 16, 2026 |
 | South Salt Lake | Live individual rows from the city's monthly issued permit reports. | October 30, 2026 |
 | Summit County | Public report with historical permits. Export needed for missing periods and richer fields. | October 31, 2026 |
 | Salt Lake City | Export needed for current issuance. Accela remains the individual research portal. | GIS archive shows February 21, 2025 |
