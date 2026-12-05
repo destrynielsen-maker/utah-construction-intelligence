@@ -1,10 +1,13 @@
 {
-  "generated_at": "2026-12-05T19:37:34+00:00",
+  "generated_at": "2026-12-05T19:40:22+00:00",
   "jurisdictions": [
     {
       "name": "Beaver County",
       "type": "county",
       "source_status": null,
+      "counties": [
+        "Beaver County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/991.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -16,6 +19,9 @@
       "name": "Box Elder County",
       "type": "county",
       "source_status": "healthy",
+      "counties": [
+        "Box Elder County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/2337.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -27,6 +33,9 @@
       "name": "Cache County",
       "type": "county",
       "source_status": "healthy",
+      "counties": [
+        "Cache County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1479.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -38,6 +47,9 @@
       "name": "Carbon County",
       "type": "county",
       "source_status": "healthy",
+      "counties": [
+        "Carbon County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1652.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -49,6 +61,9 @@
       "name": "Daggett County",
       "type": "county",
       "source_status": null,
+      "counties": [
+        "Daggett County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1936.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -60,6 +75,9 @@
       "name": "Davis County",
       "type": "county",
       "source_status": "stale",
+      "counties": [
+        "Davis County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1340.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -71,6 +89,9 @@
       "name": "Duchesne County",
       "type": "county",
       "source_status": null,
+      "counties": [
+        "Duchesne County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1686.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -82,6 +103,9 @@
       "name": "Emery County",
       "type": "county",
       "source_status": null,
+      "counties": [
+        "Emery County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1456.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -93,6 +117,9 @@
       "name": "Garfield County",
       "type": "county",
       "source_status": null,
+      "counties": [
+        "Garfield County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/2361.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -104,6 +131,9 @@
       "name": "Grand County",
       "type": "county",
       "source_status": null,
+      "counties": [
+        "Grand County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1024.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -115,6 +145,9 @@
       "name": "Iron County",
       "type": "county",
       "source_status": "healthy",
+      "counties": [
+        "Iron County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/92.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -126,6 +159,9 @@
       "name": "Juab County",
       "type": "county",
       "source_status": null,
+      "counties": [
+        "Juab County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1681.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -137,6 +173,9 @@
       "name": "Kane County",
       "type": "county",
       "source_status": "healthy",
+      "counties": [
+        "Kane County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/3687.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -148,6 +187,9 @@
       "name": "Millard County",
       "type": "county",
       "source_status": null,
+      "counties": [
+        "Millard County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/126.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -159,6 +201,9 @@
       "name": "Morgan County",
       "type": "county",
       "source_status": null,
+      "counties": [
+        "Morgan County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/2069.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -170,6 +215,9 @@
       "name": "Piute County",
       "type": "county",
       "source_status": null,
+      "counties": [
+        "Piute County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/7361.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -181,6 +229,9 @@
       "name": "Rich County",
       "type": "county",
       "source_status": "stale",
+      "counties": [
+        "Rich County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/95.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -192,6 +243,9 @@
       "name": "Salt Lake County",
       "type": "county",
       "source_status": "healthy",
+      "counties": [
+        "Salt Lake County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/712.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -203,6 +257,9 @@
       "name": "San Juan County",
       "type": "county",
       "source_status": null,
+      "counties": [
+        "San Juan County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/3367.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -214,6 +271,9 @@
       "name": "Sanpete County",
       "type": "county",
       "source_status": "healthy",
+      "counties": [
+        "Sanpete County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/98.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -225,6 +285,9 @@
       "name": "Sevier County",
       "type": "county",
       "source_status": null,
+      "counties": [
+        "Sevier County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/102.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -236,6 +299,9 @@
       "name": "Summit County",
       "type": "county",
       "source_status": "stale",
+      "counties": [
+        "Summit County"
+      ],
       "source_url": "https://www.summitcountyutah.gov/DocumentCenter/View/21667/2026-Permits-Issued?bidId=",
       "issued_records": 139,
       "current_issued": 0,
@@ -247,6 +313,9 @@
       "name": "Tooele County",
       "type": "county",
       "source_status": "healthy",
+      "counties": [
+        "Tooele County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/107.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -258,6 +327,9 @@
       "name": "Uintah County",
       "type": "county",
       "source_status": "healthy",
+      "counties": [
+        "Uintah County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/118.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -269,6 +341,9 @@
       "name": "Utah County",
       "type": "county",
       "source_status": "healthy",
+      "counties": [
+        "Utah County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1711.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -280,6 +355,9 @@
       "name": "Wasatch County",
       "type": "county",
       "source_status": "stale",
+      "counties": [
+        "Wasatch County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1570.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -291,6 +369,9 @@
       "name": "Washington County",
       "type": "county",
       "source_status": "healthy",
+      "counties": [
+        "Washington County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/701.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -302,6 +383,9 @@
       "name": "Wayne County",
       "type": "county",
       "source_status": null,
+      "counties": [
+        "Wayne County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/5039.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -313,6 +397,9 @@
       "name": "Weber County",
       "type": "county",
       "source_status": "healthy",
+      "counties": [
+        "Weber County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/2823.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -324,6 +411,9 @@
       "name": "Alpine",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Utah County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/866.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -335,6 +425,9 @@
       "name": "Alta",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Salt Lake County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -346,6 +439,9 @@
       "name": "Altamont",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Duchesne County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -357,6 +453,9 @@
       "name": "Alton",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Kane County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -368,6 +467,9 @@
       "name": "Amalga",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Cache County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -379,6 +481,9 @@
       "name": "American Fork",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Utah County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/183.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -390,6 +495,9 @@
       "name": "Annabella",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Sevier County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -401,6 +509,9 @@
       "name": "Antimony",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Garfield County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -412,6 +523,9 @@
       "name": "Apple Valley",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Washington County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -423,6 +537,9 @@
       "name": "Aurora",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Sevier County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -434,6 +551,9 @@
       "name": "Ballard",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Uintah County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -445,6 +565,9 @@
       "name": "Bear River",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Box Elder County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -456,6 +579,9 @@
       "name": "Beaver",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Beaver County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -467,6 +593,9 @@
       "name": "Bicknell",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Wayne County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -478,6 +607,9 @@
       "name": "Big Water",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Kane County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -489,6 +621,9 @@
       "name": "Blanding",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "San Juan County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -500,6 +635,9 @@
       "name": "Bluff",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "San Juan County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -511,6 +649,10 @@
       "name": "Bluffdale",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Salt Lake County",
+        "Utah County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -522,6 +664,9 @@
       "name": "Boulder",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Garfield County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -533,6 +678,9 @@
       "name": "Bountiful",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Davis County"
+      ],
       "source_url": "https://www.bountiful.gov/agendacenter",
       "issued_records": 0,
       "current_issued": 0,
@@ -544,6 +692,9 @@
       "name": "Brian Head",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Iron County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -555,6 +706,9 @@
       "name": "Brigham City",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Box Elder County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/276.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -566,6 +720,9 @@
       "name": "Brighton",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Salt Lake County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -577,6 +734,9 @@
       "name": "Bryce Canyon City",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Garfield County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -588,6 +748,9 @@
       "name": "Cannonville",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Garfield County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -599,6 +762,9 @@
       "name": "Castle Dale",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Emery County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -610,6 +776,9 @@
       "name": "Castle Valley",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Grand County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -621,6 +790,9 @@
       "name": "Cedar City",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Iron County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/431.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -632,6 +804,9 @@
       "name": "Cedar Fort",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Utah County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -643,6 +818,7 @@
       "name": "Cedar Highlands",
       "type": "municipality",
       "source_status": null,
+      "counties": [],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -654,6 +830,9 @@
       "name": "Cedar Hills",
       "type": "municipality",
       "source_status": "stale",
+      "counties": [
+        "Utah County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/434.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -665,6 +844,9 @@
       "name": "Centerfield",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Sanpete County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -676,6 +858,9 @@
       "name": "Centerville",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Davis County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/446.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -687,6 +872,9 @@
       "name": "Central Valley",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Sevier County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -698,6 +886,9 @@
       "name": "Charleston",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Wasatch County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -709,6 +900,9 @@
       "name": "Circleville",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Piute County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -720,6 +914,9 @@
       "name": "Clarkston",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Cache County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -731,6 +928,9 @@
       "name": "Clawson",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Emery County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -742,6 +942,9 @@
       "name": "Clearfield",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Davis County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/296.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -753,6 +956,9 @@
       "name": "Cleveland",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Emery County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -764,6 +970,9 @@
       "name": "Clinton",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Davis County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/301.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -775,6 +984,9 @@
       "name": "Coalville",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Summit County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/512.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -786,6 +998,9 @@
       "name": "Copperton",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Salt Lake County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -797,6 +1012,9 @@
       "name": "Corinne",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Box Elder County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -808,6 +1026,9 @@
       "name": "Cornish",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Cache County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -819,6 +1040,9 @@
       "name": "Cottonwood Heights",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Salt Lake County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/2148.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -830,6 +1054,9 @@
       "name": "Daniel",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Wasatch County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -841,6 +1068,9 @@
       "name": "Delta",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Millard County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -852,6 +1082,9 @@
       "name": "Deweyville",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Box Elder County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -863,6 +1096,10 @@
       "name": "Draper",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Salt Lake County",
+        "Utah County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/383.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -874,6 +1111,9 @@
       "name": "Duchesne City",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Duchesne County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -885,6 +1125,9 @@
       "name": "Dutch John",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Daggett County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -896,6 +1139,9 @@
       "name": "Eagle Mountain",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Utah County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/536.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -907,6 +1153,9 @@
       "name": "East Carbon",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Carbon County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -918,6 +1167,7 @@
       "name": "Echo Canyon",
       "type": "municipality",
       "source_status": null,
+      "counties": [],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -929,6 +1179,9 @@
       "name": "Elk Ridge",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Utah County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -940,6 +1193,9 @@
       "name": "Elmo",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Emery County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -951,6 +1207,9 @@
       "name": "Elsinore",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Sevier County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -962,6 +1221,9 @@
       "name": "Elwood",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Box Elder County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -973,6 +1235,9 @@
       "name": "Emery",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Emery County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -984,6 +1249,9 @@
       "name": "Emigration Canyon",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Salt Lake County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -995,6 +1263,9 @@
       "name": "Enoch",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Iron County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/418.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -1006,6 +1277,9 @@
       "name": "Enterprise",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Washington County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1017,6 +1291,9 @@
       "name": "Ephraim",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Sanpete County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1028,6 +1305,9 @@
       "name": "Erda",
       "type": "municipality",
       "source_status": "stale",
+      "counties": [
+        "Tooele County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/7563.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -1039,6 +1319,9 @@
       "name": "Escalante",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Garfield County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1050,6 +1333,9 @@
       "name": "Eureka",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Juab County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1061,6 +1347,9 @@
       "name": "Fairfield",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Utah County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1072,6 +1361,9 @@
       "name": "Fairview",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Sanpete County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1083,6 +1375,9 @@
       "name": "Farmington",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Davis County"
+      ],
       "source_url": "https://farmington.utah.gov/public-notices/",
       "issued_records": 0,
       "current_issued": 0,
@@ -1094,6 +1389,9 @@
       "name": "Farr West",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Weber County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/308.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -1105,6 +1403,9 @@
       "name": "Fayette",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Sanpete County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1116,6 +1417,9 @@
       "name": "Ferron",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Emery County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1127,6 +1431,9 @@
       "name": "Fielding",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Box Elder County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1138,6 +1445,9 @@
       "name": "Fillmore",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Millard County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1149,6 +1459,9 @@
       "name": "Fountain Green",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Sanpete County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1160,6 +1473,9 @@
       "name": "Francis",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Summit County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1171,6 +1487,9 @@
       "name": "Fruit Heights",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Davis County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/557.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -1182,6 +1501,9 @@
       "name": "Garden City",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Rich County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1193,6 +1515,9 @@
       "name": "Garland",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Box Elder County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1204,6 +1529,9 @@
       "name": "Genola",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Utah County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1215,6 +1543,9 @@
       "name": "Glendale",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Kane County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1226,6 +1557,9 @@
       "name": "Glenwood",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Sevier County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1237,6 +1571,9 @@
       "name": "Goshen",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Utah County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1248,6 +1585,9 @@
       "name": "Grantsville",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Tooele County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1841.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -1259,6 +1599,9 @@
       "name": "Green River",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Emery County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1270,6 +1613,9 @@
       "name": "Gunnison",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Sanpete County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1281,6 +1627,9 @@
       "name": "Hanksville",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Wayne County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1292,6 +1641,9 @@
       "name": "Harrisville",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Weber County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/311.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -1303,6 +1655,9 @@
       "name": "Hatch",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Garfield County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1314,6 +1669,9 @@
       "name": "Heber City",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Wasatch County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1626.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -1325,6 +1683,9 @@
       "name": "Helper",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Carbon County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1336,6 +1697,9 @@
       "name": "Henefer",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Summit County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1347,6 +1711,9 @@
       "name": "Henrieville",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Garfield County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1358,6 +1725,9 @@
       "name": "Herriman",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Salt Lake County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1151.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -1369,6 +1739,9 @@
       "name": "Hideout",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Wasatch County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1380,6 +1753,9 @@
       "name": "Highland",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Utah County"
+      ],
       "source_url": "https://www.highlandut.gov/229/Current-Projects",
       "issued_records": 0,
       "current_issued": 0,
@@ -1391,6 +1767,9 @@
       "name": "Hildale",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Washington County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1402,6 +1781,9 @@
       "name": "Hinckley",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Millard County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1413,6 +1795,9 @@
       "name": "Holden",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Millard County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1424,6 +1809,9 @@
       "name": "Holladay",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Salt Lake County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/389.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -1435,6 +1823,9 @@
       "name": "Honeyville",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Box Elder County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1446,6 +1837,9 @@
       "name": "Hooper",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Weber County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/2240.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -1457,6 +1851,9 @@
       "name": "Howell",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Box Elder County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1468,6 +1865,9 @@
       "name": "Huntington",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Emery County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1479,6 +1879,9 @@
       "name": "Huntsville",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Weber County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1490,6 +1893,9 @@
       "name": "Hurricane",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Washington County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/210.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -1501,6 +1907,9 @@
       "name": "Hyde Park",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Cache County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1512,6 +1921,9 @@
       "name": "Hyrum",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Cache County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/483.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -1523,6 +1935,9 @@
       "name": "Interlaken Town",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Wasatch County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1534,6 +1949,9 @@
       "name": "Ivins",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Washington County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/2347.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -1545,6 +1963,9 @@
       "name": "Joseph",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Sevier County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1556,6 +1977,9 @@
       "name": "Junction",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Piute County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1567,6 +1991,9 @@
       "name": "Kamas",
       "type": "municipality",
       "source_status": "no_data",
+      "counties": [
+        "Summit County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/514.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -1578,6 +2005,9 @@
       "name": "Kanab",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Kane County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1589,6 +2019,9 @@
       "name": "Kanarraville",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Iron County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1600,6 +2033,9 @@
       "name": "Kanosh",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Millard County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1611,6 +2047,9 @@
       "name": "Kaysville",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Davis County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1546.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -1622,6 +2061,9 @@
       "name": "Kearns",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Salt Lake County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1561.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -1633,6 +2075,9 @@
       "name": "Kingston",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Piute County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1644,6 +2089,9 @@
       "name": "Koosharem",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Sevier County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1655,6 +2103,9 @@
       "name": "LaVerkin",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Washington County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/573.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -1666,6 +2117,9 @@
       "name": "Lake Point",
       "type": "municipality",
       "source_status": "stale",
+      "counties": [
+        "Tooele County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/8061.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -1677,6 +2131,9 @@
       "name": "Laketown",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Rich County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1688,6 +2145,9 @@
       "name": "Layton",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Davis County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/316.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -1699,6 +2159,9 @@
       "name": "Leamington",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Millard County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1710,6 +2173,9 @@
       "name": "Leeds",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Washington County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1721,6 +2187,9 @@
       "name": "Lehi",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Utah County"
+      ],
       "source_url": "https://www.lehi-ut.gov/news/posts/public-hearing-notice-for-planning-commission-items-december-10-2026/",
       "issued_records": 0,
       "current_issued": 0,
@@ -1732,6 +2201,9 @@
       "name": "Levan",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Juab County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1743,6 +2215,9 @@
       "name": "Lewiston",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Cache County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1754,6 +2229,9 @@
       "name": "Lindon",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Utah County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/522.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -1765,6 +2243,9 @@
       "name": "Loa",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Wayne County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1776,6 +2257,9 @@
       "name": "Logan",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Cache County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/487.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -1787,6 +2271,9 @@
       "name": "Lyman",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Wayne County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1798,6 +2285,9 @@
       "name": "Lynndyl",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Millard County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1809,6 +2299,9 @@
       "name": "Magna City",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Salt Lake County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1559.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -1820,6 +2313,9 @@
       "name": "Manila",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Daggett County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1831,6 +2327,9 @@
       "name": "Manti",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Sanpete County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1842,6 +2341,9 @@
       "name": "Mantua",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Box Elder County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1853,6 +2355,9 @@
       "name": "Mapleton",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Utah County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/583.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -1864,6 +2369,9 @@
       "name": "Marriott-Slaterville",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Weber County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1875,6 +2383,9 @@
       "name": "Marysvale",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Piute County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1886,6 +2397,9 @@
       "name": "Mayfield",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Sanpete County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1897,6 +2411,9 @@
       "name": "Meadow",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Millard County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1908,6 +2425,9 @@
       "name": "Mendon",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Cache County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1919,6 +2439,9 @@
       "name": "Midvale",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Salt Lake County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/754.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -1930,6 +2453,9 @@
       "name": "Midway",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Wasatch County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/459.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -1941,6 +2467,9 @@
       "name": "Milford",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Beaver County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1952,6 +2481,9 @@
       "name": "Millcreek",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Salt Lake County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/5815.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -1963,6 +2495,9 @@
       "name": "Millville",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Cache County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1974,6 +2509,9 @@
       "name": "Minersville",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Beaver County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -1985,6 +2523,9 @@
       "name": "Moab",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Grand County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1736.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -1996,6 +2537,9 @@
       "name": "Mona",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Juab County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2007,6 +2551,9 @@
       "name": "Monroe",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Sevier County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2018,6 +2565,9 @@
       "name": "Monticello",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "San Juan County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2029,6 +2579,9 @@
       "name": "Morgan",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Morgan County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2040,6 +2593,9 @@
       "name": "Moroni",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Sanpete County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2051,6 +2607,9 @@
       "name": "Mount Pleasant",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Sanpete County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2062,6 +2621,9 @@
       "name": "Murray",
       "type": "municipality",
       "source_status": "no_data",
+      "counties": [
+        "Salt Lake County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/983.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -2073,6 +2635,9 @@
       "name": "Myton",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Duchesne County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2084,6 +2649,9 @@
       "name": "Naples",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Uintah County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2095,6 +2663,9 @@
       "name": "Nephi",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Juab County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2106,6 +2677,9 @@
       "name": "New Harmony",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Washington County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2117,6 +2691,9 @@
       "name": "Newton",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Cache County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2128,6 +2705,9 @@
       "name": "Nibley",
       "type": "municipality",
       "source_status": "stale",
+      "counties": [
+        "Cache County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/4067.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -2139,6 +2719,9 @@
       "name": "North Logan",
       "type": "municipality",
       "source_status": "stale",
+      "counties": [
+        "Cache County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/2324.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -2150,6 +2733,9 @@
       "name": "North Ogden",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Weber County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/425.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -2161,6 +2747,9 @@
       "name": "North Salt Lake",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Davis County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/453.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -2172,6 +2761,9 @@
       "name": "Oak City",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Millard County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2183,6 +2775,9 @@
       "name": "Oakley",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Summit County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2194,6 +2789,9 @@
       "name": "Ogden",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Weber County"
+      ],
       "source_url": "https://www.ogdencity.gov/1944/Building-Permits?bidId=",
       "issued_records": 4,
       "current_issued": 4,
@@ -2205,6 +2803,9 @@
       "name": "Ogden Valley City",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Weber County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2216,6 +2817,7 @@
       "name": "Ophir",
       "type": "municipality",
       "source_status": null,
+      "counties": [],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2227,6 +2829,9 @@
       "name": "Orangeville",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Emery County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2238,6 +2843,9 @@
       "name": "Orderville",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Kane County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2249,6 +2857,9 @@
       "name": "Orem",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Utah County"
+      ],
       "source_url": "https://orem.gov/12-07-2026-development-review-committee-agenda/",
       "issued_records": 62,
       "current_issued": 13,
@@ -2260,6 +2871,9 @@
       "name": "Panguitch",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Garfield County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2271,6 +2885,9 @@
       "name": "Paradise",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Cache County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2282,6 +2899,9 @@
       "name": "Paragonah",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Iron County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2293,6 +2913,10 @@
       "name": "Park City",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Summit County",
+        "Wasatch County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1860.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -2304,6 +2928,9 @@
       "name": "Parowan",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Iron County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2315,6 +2942,9 @@
       "name": "Payson",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Utah County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/668.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -2326,6 +2956,9 @@
       "name": "Perry",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Box Elder County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/671.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -2337,6 +2970,9 @@
       "name": "Plain City",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Weber County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2348,6 +2984,9 @@
       "name": "Pleasant Grove",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Utah County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1404.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -2359,6 +2998,9 @@
       "name": "Pleasant View",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Weber County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/676.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -2370,6 +3012,9 @@
       "name": "Plymouth",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Box Elder County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2381,6 +3026,9 @@
       "name": "Portage",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Box Elder County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2392,6 +3040,9 @@
       "name": "Price",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Carbon County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/562.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -2403,6 +3054,9 @@
       "name": "Providence",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Cache County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2414,6 +3068,9 @@
       "name": "Provo",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Utah County"
+      ],
       "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1",
       "issued_records": 393,
       "current_issued": 44,
@@ -2425,6 +3082,9 @@
       "name": "Randolph",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Rich County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2436,6 +3096,9 @@
       "name": "Redmond",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Sevier County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2447,6 +3110,9 @@
       "name": "Richfield",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Sevier County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2458,6 +3124,9 @@
       "name": "Richmond",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Cache County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2469,6 +3138,9 @@
       "name": "River Heights",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Cache County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2480,6 +3152,9 @@
       "name": "Riverdale",
       "type": "municipality",
       "source_status": "stale",
+      "counties": [
+        "Weber County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/678.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -2491,6 +3166,9 @@
       "name": "Riverton",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Salt Lake County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/5473.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -2502,6 +3180,9 @@
       "name": "Rockville",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Washington County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2513,6 +3194,9 @@
       "name": "Rocky Ridge",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Juab County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2524,6 +3208,9 @@
       "name": "Roosevelt",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Duchesne County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2535,6 +3222,9 @@
       "name": "Roy",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Weber County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/10.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -2546,6 +3236,9 @@
       "name": "Rush Valley",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Tooele County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2557,6 +3250,9 @@
       "name": "Salem",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Utah County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/7083.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -2568,6 +3264,9 @@
       "name": "Salina",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Sevier County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2579,6 +3278,9 @@
       "name": "Salt Lake City",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Salt Lake County"
+      ],
       "source_url": "https://www.slc.gov/planning/public-meetings/open-houses/",
       "issued_records": 6,
       "current_issued": 0,
@@ -2590,6 +3292,9 @@
       "name": "Sandy",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Salt Lake County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/466.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -2601,6 +3306,9 @@
       "name": "Santa Clara",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Washington County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1605.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -2612,6 +3320,10 @@
       "name": "Santaquin",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Juab County",
+        "Utah County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/2207.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -2623,6 +3335,9 @@
       "name": "Saratoga Springs",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Utah County"
+      ],
       "source_url": "https://www.saratogasprings-ut.gov/229/Applications-Pending-Recently-Approved",
       "issued_records": 0,
       "current_issued": 0,
@@ -2634,6 +3349,9 @@
       "name": "Scipio",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Millard County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2645,6 +3363,9 @@
       "name": "Scofield",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Carbon County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2656,6 +3377,9 @@
       "name": "Sigurd",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Sevier County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2667,6 +3391,9 @@
       "name": "Smithfield",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Cache County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/505.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -2678,6 +3405,9 @@
       "name": "Snowville",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Box Elder County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2689,6 +3419,9 @@
       "name": "South Jordan",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Salt Lake County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1032.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -2700,6 +3433,9 @@
       "name": "South Ogden",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Weber County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/351.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -2711,6 +3447,9 @@
       "name": "South Salt Lake",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Salt Lake County"
+      ],
       "source_url": "https://sslc.gov/Archive.aspx?AMID=44",
       "issued_records": 2,
       "current_issued": 1,
@@ -2722,6 +3461,9 @@
       "name": "South Weber",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Davis County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2733,6 +3475,9 @@
       "name": "Spanish Fork",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Utah County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/6.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -2744,6 +3489,9 @@
       "name": "Spring City",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Sanpete County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2755,6 +3503,9 @@
       "name": "Spring Lake",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Utah County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2766,6 +3517,9 @@
       "name": "Springdale",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Washington County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2777,6 +3531,9 @@
       "name": "Springville",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Utah County"
+      ],
       "source_url": "https://maps.springville.org/server/rest/services/New_Development_Points/FeatureServer/0",
       "issued_records": 0,
       "current_issued": 0,
@@ -2788,6 +3545,9 @@
       "name": "St. George",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Washington County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/242.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -2799,6 +3559,9 @@
       "name": "Sterling",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Sanpete County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2810,6 +3573,9 @@
       "name": "Stockton",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Tooele County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2821,6 +3587,9 @@
       "name": "Sunset",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Davis County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2832,6 +3601,9 @@
       "name": "Syracuse",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Davis County"
+      ],
       "source_url": "https://syracuseut.gov/AgendaCenter",
       "issued_records": 0,
       "current_issued": 0,
@@ -2843,6 +3615,9 @@
       "name": "Tabiona",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Duchesne County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2854,6 +3629,9 @@
       "name": "Taylorsville",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Salt Lake County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/722.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -2865,6 +3643,9 @@
       "name": "Tooele",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Tooele County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/687.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -2876,6 +3657,9 @@
       "name": "Toquerville",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Washington County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2887,6 +3671,9 @@
       "name": "Torrey",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Wayne County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2898,6 +3685,9 @@
       "name": "Town of Independence",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Wasatch County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2909,6 +3699,9 @@
       "name": "Tremonton",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Box Elder County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/743.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -2920,6 +3713,9 @@
       "name": "Trenton",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Cache County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2931,6 +3727,9 @@
       "name": "Tropic",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Garfield County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2942,6 +3741,9 @@
       "name": "Uintah",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Weber County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2953,6 +3755,9 @@
       "name": "Vernal",
       "type": "municipality",
       "source_status": "stale",
+      "counties": [
+        "Uintah County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/631.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -2964,6 +3769,9 @@
       "name": "Vernon",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Tooele County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2975,6 +3783,9 @@
       "name": "Vineyard",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Utah County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/531.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -2986,6 +3797,9 @@
       "name": "Virgin",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Washington County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -2997,6 +3811,9 @@
       "name": "Wales",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Sanpete County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -3008,6 +3825,9 @@
       "name": "Wallsburg",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Wasatch County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -3019,6 +3839,9 @@
       "name": "Washington City",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Washington County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/237.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -3030,6 +3853,9 @@
       "name": "Washington Terrace",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Weber County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -3041,6 +3867,9 @@
       "name": "Wellington",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Carbon County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -3052,6 +3881,9 @@
       "name": "Wellsville",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Cache County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -3063,6 +3895,9 @@
       "name": "Wendover",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Tooele County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1489.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -3074,6 +3909,9 @@
       "name": "West Bountiful",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Davis County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1554.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -3085,6 +3923,9 @@
       "name": "West Haven City",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Weber County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -3096,6 +3937,9 @@
       "name": "West Jordan",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Salt Lake County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/396.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -3107,6 +3951,9 @@
       "name": "West Point",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Davis County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/370.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -3118,6 +3965,9 @@
       "name": "West Valley City",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Salt Lake County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/402.html",
       "issued_records": 0,
       "current_issued": 0,
@@ -3129,6 +3979,9 @@
       "name": "White City",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Salt Lake County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -3140,6 +3993,9 @@
       "name": "Willard",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Box Elder County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -3151,6 +4007,7 @@
       "name": "Willow",
       "type": "municipality",
       "source_status": null,
+      "counties": [],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -3162,6 +4019,9 @@
       "name": "Woodland Hills",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Utah County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -3173,6 +4033,9 @@
       "name": "Woodruff",
       "type": "municipality",
       "source_status": null,
+      "counties": [
+        "Rich County"
+      ],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
@@ -3184,6 +4047,9 @@
       "name": "Woods Cross",
       "type": "municipality",
       "source_status": "healthy",
+      "counties": [
+        "Davis County"
+      ],
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1843.html",
       "issued_records": 0,
       "current_issued": 0,
