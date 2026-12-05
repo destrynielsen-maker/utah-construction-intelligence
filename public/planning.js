@@ -36,6 +36,16 @@ async function showPlanning() {
       details.href = 'permit.html?' + new URLSearchParams({id: project.key, view: 'planning'});
       details.textContent = project.project_name || project.permit_type;
       title.append(details);
+      const stage = {
+        APPLICATION: 'Application filed',
+        APPROVED: 'Approved application',
+        READY_TO_ISSUE: 'Ready for issuance',
+      }[project.raw?.lead_stage];
+      if (stage) {
+        const label = document.createElement('small');
+        label.textContent = stage;
+        title.append(label);
+      }
       if (project.raw?.agenda_item) {
         const summary = document.createElement('small');
         summary.textContent = project.raw.agenda_item;

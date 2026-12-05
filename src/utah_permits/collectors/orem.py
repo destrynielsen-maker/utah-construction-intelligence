@@ -129,24 +129,30 @@ class OremCollector:
 
     @staticmethod
     def merge_reports(cumulative: list[Permit], monthly: list[Permit]) -> tuple[list[Permit], str]:
-        by_key = {p.key: p for p in cumulative}
+        def identity(permit):
+            address = " ".join(re.findall(r"[A-Z0-9]+", permit.address.upper()))
+            return permit.issued_date, permit.permit_type.casefold(), address
+
+        by_key = {}
         conflicts = set()
-        matched = 0
-        added = 0
-        for permit in monthly:
-            prior = by_key.get(permit.key)
-            if prior is None:
-                by_key[permit.key] = permit
-                added += 1
-            elif (prior.issued_date, prior.permit_type.casefold()) != (permit.issued_date, permit.permit_type.casefold()):
+        for permit in cumulative:
+            prior = by_key.setdefault(permit.key, permit)
+            if identity(prior) != identity(permit):
                 conflicts.add(permit.key)
-            elif permit.key not in conflicts:
+        cumulative_keys = set(by_key)
+        confirmed = set()
+        for permit in monthly:
+            prior = by_key.setdefault(permit.key, permit)
+            if identity(prior) != identity(permit):
+                conflicts.add(permit.key)
+            elif permit.key in cumulative_keys:
                 prior.raw["corroborating_source_url"] = permit.source_url
-                matched += 1
+                confirmed.add(permit.key)
         for key in conflicts:
             by_key.pop(key)
         return list(by_key.values()), (
-            f"monthly report: {matched} dates and permit types confirmed, {added} additional rows, "
+            f"monthly report: {len(confirmed - conflicts)} dates, types and addresses confirmed, "
+            f"{len(by_key.keys() - cumulative_keys)} additional rows, "
             f"{len(conflicts)} conflicts held for review"
         )
 

@@ -56,19 +56,19 @@ class Permit:
 
     @property
     def agency_permit_url(self) -> str | None:
-        return _AGENCY_PERMIT_PORTALS.get(self.jurisdiction) if self.has_issue_date else None
+        return self.raw.get("record_url") or (_AGENCY_PERMIT_PORTALS.get(self.jurisdiction) if self.has_issue_date else None)
 
     @property
     def is_completed(self) -> bool:
         status = (self.status or "").strip().lower()
         return bool(self.raw.get("completion_date") or status in {
-            "complete", "completed", "finaled", "finalized", "certificate of occupancy issued",
+            "complete", "completed", "finaled", "finalized", "project complete", "certificate of occupancy issued",
         })
 
     @property
     def is_inactive(self) -> bool:
         return (self.status or "").strip().lower() in {
-            "closed", "void", "cancelled", "canceled", "expired", "returned for correction",
+            "closed", "void", "cancelled", "canceled", "expired", "withdrawn", "revoked", "suspended", "returned for correction",
         }
 
     def to_dict(self) -> dict[str, Any]:

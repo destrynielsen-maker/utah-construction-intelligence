@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import re
 
+from .agency_exports import EXPORT_KIND
 from .models import Permit
 
 
@@ -20,6 +21,26 @@ def _source_specific_classification(p: Permit) -> tuple[str, bool, str] | None:
     building_use = (p.building_use or "").strip().upper()
     if p.raw.get("source_kind") == "official_planning_agenda":
         return "OTHER", False, "HIGH"
+    if p.raw.get("source_kind") == EXPORT_KIND:
+        if not p.has_issue_date:
+            return "OTHER", False, "HIGH"
+        work = _norm(" ".join(filter(None, (p.permit_type, p.building_use, p.raw.get("description")))))
+        if not re.search(
+            r"\b(?:new (?:construction|build(?:ing)?|commercial|industrial|institutional|warehouse|residential|"
+            r"single[- ]family|multi[- ]?family|apartments?|condominiums?|town\s?(?:homes?|houses?)|"
+            r"duplex|triplex|fourplex|house|home|residence|dwelling|shell)|ground[- ]up|shell building)\b",
+            work,
+        ):
+            return "OTHER", False, "HIGH"
+        if re.search(r"\b(?:remodel|renovation|addition|alteration|interior finish|demolition|tenant (?:finish|improvement))\b", work):
+            return "OTHER", False, "HIGH"
+        if re.search(r"\b(?:multi[- ]?family|apartments?|condominiums?|town\s?(?:homes?|houses?)|duplex|triplex|fourplex)\b", work):
+            return "MULTIFAMILY", True, "HIGH"
+        if re.search(r"\b(?:single[- ]family|new (?:house|home|residence))\b", work):
+            return "SINGLE_FAMILY", True, "HIGH"
+        if re.search(r"\b(?:commercial|industrial|warehouse|institutional)\b", work):
+            return "COMMERCIAL", True, "HIGH"
+        return "OTHER", False, "LOW"
 
     if source == "ogden":
         if p.raw.get("work_classification") != "New Build" or not p.has_issue_date:

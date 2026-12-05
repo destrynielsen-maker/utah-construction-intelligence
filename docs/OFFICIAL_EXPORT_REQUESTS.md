@@ -1,0 +1,28 @@
+# Utah building permit export requests
+
+Use the agency's form and add your own name, contact information, and any required purpose statement. The text below is ready to submit once those fields are filled in. No requests have been submitted.
+
+| Agency | Records to request | Where to submit |
+|---|---|---|
+| Summit County Building Department | County-issued building permits, including missing November 2026 and 2025 periods. Park City and other independent city permits are separate. | [Summit County GRAMA instructions](https://summitcountyutah.gov/2694/GRAMA-Requests) |
+| Salt Lake City Building Services | City-issued building permits in Accela, including the period after the public GIS archive stopped in February 2025. | [Salt Lake City records portal](https://saltlakecityut.justfoia.com/publicportal/home/newrequest) |
+| Greater Salt Lake Municipal Services District Building Services | District permit register with a municipality or unincorporated service-area field for Brighton, Copperton, Emigration Canyon, Kearns, Magna, White City and unincorporated Salt Lake County. Confirm which agencies issue in their own names. | [MSD GRAMA request form](https://www.msd.utah.gov/FormCenter/General-Forms-4/GRAMA-Request-Form-49) |
+| Additional municipal or county issuers | The issuing agency's individual new-building permits. Start with the largest gaps on the [Utah coverage page](https://destrynielsen-maker.github.io/utah-construction-intelligence/coverage.html). Request records directly from a separate city or district when the county does not issue for it. | The issuer's official recorder or building department |
+
+## Request text
+
+**Subject — Existing building permit register from January 1, 2025**
+
+I am requesting a copy of the existing public register of individually issued building permits for your issuing authority, from January 1, 2025 through the latest available date. The purpose is to document local construction activity and make public permit information easier to research.
+
+Please provide any existing CSV or Excel export. If an existing report is available in another format, please send its public URL or a copy in its current format. Please provide the fields already maintained in the register where public, including the official permit number, issuing authority, site address, permit type and work description, application and issue dates, official status, reported contractor and role, valuation, square footage, dwelling units, inspection and completion dates, and a public permit-detail URL.
+
+Please include the existing field definitions or guidance on which date and status indicate issuance. If the same file includes planning or permit applications, please retain the original status and date fields so they can be distinguished from issued permits. Please omit personal contact details, private application materials, and exempt records.
+
+Does your agency already publish or distribute this file on a recurring basis? If so, please provide the URL or distribution procedure, reporting frequency, and any reuse terms for displaying public permit details with links to the agency record. If fulfilling the request would incur a fee, please send the estimate and options before doing any billable work.
+
+## Fees and file handoff
+
+The state portal lists $5 for the first five records, $1.05 per additional record, or $4,000 for the full list with daily or weekly updates. It warns of incomplete submissions and delays of two to four weeks. Review any quote and reuse terms before authorizing a purchase. [Utah state building-permit order page](https://secure.utah.gov/datarequest/buildingpermits/index.html)
+
+Provide the original agency file, its publication or receipt date, the agency landing page or download URL, any field definitions, and any reuse terms. The import procedure is in [Agency permit registers](AGENCY_PERMIT_REGISTERS.md).
