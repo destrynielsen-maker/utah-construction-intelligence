@@ -1,9 +1,10 @@
 {
-  "generated_at": "2026-12-05T22:41:46+00:00",
+  "generated_at": "2026-12-05T22:47:12+00:00",
   "builders": [
     {
       "contractor": "Jacobsen Construction Company, Inc.",
       "permits_90d": 13,
+      "retained_permits_90d": 0,
       "single_family": 0,
       "multifamily": 13,
       "commercial": 0,
@@ -16,6 +17,7 @@
     {
       "contractor": "Brighton Homes Utah II, LLC",
       "permits_90d": 8,
+      "retained_permits_90d": 0,
       "single_family": 8,
       "multifamily": 0,
       "commercial": 0,
@@ -28,6 +30,7 @@
     {
       "contractor": "Alpine Homes LLC",
       "permits_90d": 5,
+      "retained_permits_90d": 0,
       "single_family": 5,
       "multifamily": 0,
       "commercial": 0,
@@ -40,6 +43,7 @@
     {
       "contractor": "Lennar Homes of Utah, LLC",
       "permits_90d": 3,
+      "retained_permits_90d": 0,
       "single_family": 3,
       "multifamily": 0,
       "commercial": 0,
@@ -52,6 +56,7 @@
     {
       "contractor": "DRM Construction",
       "permits_90d": 2,
+      "retained_permits_90d": 0,
       "single_family": 0,
       "multifamily": 2,
       "commercial": 0,
@@ -64,6 +69,7 @@
     {
       "contractor": "Pinnacle Builders",
       "permits_90d": 2,
+      "retained_permits_90d": 0,
       "single_family": 2,
       "multifamily": 0,
       "commercial": 0,
@@ -76,6 +82,7 @@
     {
       "contractor": "Praus LLC",
       "permits_90d": 2,
+      "retained_permits_90d": 0,
       "single_family": 0,
       "multifamily": 0,
       "commercial": 2,
@@ -88,6 +95,7 @@
     {
       "contractor": "Arive Homes",
       "permits_90d": 2,
+      "retained_permits_90d": 0,
       "single_family": 2,
       "multifamily": 0,
       "commercial": 0,
@@ -100,6 +108,7 @@
     {
       "contractor": "Tri Pointe Homes",
       "permits_90d": 2,
+      "retained_permits_90d": 0,
       "single_family": 2,
       "multifamily": 0,
       "commercial": 0,
@@ -112,6 +121,7 @@
     {
       "contractor": "IVORY HOMES",
       "permits_90d": 2,
+      "retained_permits_90d": 0,
       "single_family": 2,
       "multifamily": 0,
       "commercial": 0,
@@ -124,6 +134,7 @@
     {
       "contractor": "Whitehaven Builders LLC",
       "permits_90d": 2,
+      "retained_permits_90d": 0,
       "single_family": 2,
       "multifamily": 0,
       "commercial": 0,
@@ -136,6 +147,7 @@
     {
       "contractor": "RICHMOND AMERICAN HOMES OF UTAH, INC",
       "permits_90d": 2,
+      "retained_permits_90d": 0,
       "single_family": 2,
       "multifamily": 0,
       "commercial": 0,
@@ -148,6 +160,7 @@
     {
       "contractor": "Layton Construction",
       "permits_90d": 1,
+      "retained_permits_90d": 0,
       "single_family": 0,
       "multifamily": 0,
       "commercial": 1,
@@ -160,6 +173,7 @@
     {
       "contractor": "Brett Heywood",
       "permits_90d": 1,
+      "retained_permits_90d": 0,
       "single_family": 0,
       "multifamily": 1,
       "commercial": 0,
@@ -172,6 +186,7 @@
     {
       "contractor": "Tom Stuart Construction",
       "permits_90d": 1,
+      "retained_permits_90d": 0,
       "single_family": 0,
       "multifamily": 0,
       "commercial": 1,
@@ -184,6 +199,7 @@
     {
       "contractor": "Hughes General Contractors",
       "permits_90d": 1,
+      "retained_permits_90d": 0,
       "single_family": 0,
       "multifamily": 0,
       "commercial": 1,
@@ -196,6 +212,7 @@
     {
       "contractor": "PNE Construction",
       "permits_90d": 1,
+      "retained_permits_90d": 0,
       "single_family": 0,
       "multifamily": 0,
       "commercial": 1,
@@ -208,6 +225,7 @@
     {
       "contractor": "Gordon Milar Construction LLC",
       "permits_90d": 1,
+      "retained_permits_90d": 0,
       "single_family": 1,
       "multifamily": 0,
       "commercial": 0,
@@ -220,6 +238,7 @@
     {
       "contractor": "VELLINGA CUSTOM HOMES INC",
       "permits_90d": 1,
+      "retained_permits_90d": 0,
       "single_family": 1,
       "multifamily": 0,
       "commercial": 0,
@@ -232,6 +251,7 @@
     {
       "contractor": "Superior Excavation & Construction LLC",
       "permits_90d": 1,
+      "retained_permits_90d": 0,
       "single_family": 0,
       "multifamily": 0,
       "commercial": 1,
@@ -244,6 +264,7 @@
     {
       "contractor": "Torchlight LLC",
       "permits_90d": 1,
+      "retained_permits_90d": 0,
       "single_family": 1,
       "multifamily": 0,
       "commercial": 0,
@@ -256,6 +277,7 @@
     {
       "contractor": "Datwyler Construction LLC",
       "permits_90d": 1,
+      "retained_permits_90d": 0,
       "single_family": 1,
       "multifamily": 0,
       "commercial": 0,
@@ -268,6 +290,7 @@
     {
       "contractor": "Kevin Jimenez",
       "permits_90d": 1,
+      "retained_permits_90d": 0,
       "single_family": 1,
       "multifamily": 0,
       "commercial": 0,
@@ -280,6 +303,7 @@
     {
       "contractor": "Whitehaven Builders",
       "permits_90d": 1,
+      "retained_permits_90d": 0,
       "single_family": 1,
       "multifamily": 0,
       "commercial": 0,
@@ -292,6 +316,7 @@
     {
       "contractor": "Butterfield Construction LLC",
       "permits_90d": 1,
+      "retained_permits_90d": 0,
       "single_family": 0,
       "multifamily": 1,
       "commercial": 0,
@@ -304,6 +329,7 @@
     {
       "contractor": "Scott Hatch Homes, LLC",
       "permits_90d": 1,
+      "retained_permits_90d": 0,
       "single_family": 1,
       "multifamily": 0,
       "commercial": 0,
@@ -316,6 +342,7 @@
     {
       "contractor": "Les Allen Construction Management",
       "permits_90d": 1,
+      "retained_permits_90d": 0,
       "single_family": 1,
       "multifamily": 0,
       "commercial": 0,
@@ -328,6 +355,7 @@
     {
       "contractor": "Mountain View Homes Design Build, LLC",
       "permits_90d": 1,
+      "retained_permits_90d": 0,
       "single_family": 1,
       "multifamily": 0,
       "commercial": 0,
