@@ -8,6 +8,7 @@ _AGENCY_PERMIT_PORTALS = {
     "Provo": "https://www.provo.gov/CityViewPortal",
     "Orem": "https://orem.cityinspect.com/login",
     "Summit County": "https://summit.co.ut.eprocess360.com/login/link/dashboard",
+    "Salt Lake City": "https://aca-prod.accela.com/SLCREF/Welcome.aspx",
 }
 
 

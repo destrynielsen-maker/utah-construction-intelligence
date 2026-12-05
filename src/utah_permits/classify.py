@@ -46,6 +46,11 @@ def _source_specific_classification(p: Permit) -> tuple[str, bool, str] | None:
                 return "SINGLE_FAMILY", True, "HIGH"
         return "OTHER", False, "HIGH"
 
+    if source == "salt lake city" and p.raw.get("source_kind") == "city_permit_archive":
+        category = {"new commercial building": "COMMERCIAL", "new multifamily building": "MULTIFAMILY",
+                    "new single-family dwelling": "SINGLE_FAMILY"}.get(permit_type)
+        return category or "OTHER", bool(category and p.has_issue_date), "HIGH"
+
     if source in {"lehi", "saratoga springs", "eagle mountain", "spanish fork", "springville", "pleasant grove", "vineyard", "payson", "mapleton", "salem", "santaquin", "highland", "alpine", "cedar hills", "lindon", "draper", "sandy", "south jordan", "herriman", "riverton", "west jordan", "salt lake city", "layton", "farmington", "kaysville", "centerville", "bountiful", "woods cross", "north salt lake", "west bountiful", "fruit heights", "clinton", "syracuse"}:
         # These jurisdictions are currently early-stage planning/development sources only.
         # Keep observations useful in storage/source health without allowing

@@ -4,7 +4,11 @@ from __future__ import annotations
 
 import hashlib
 import re
+import subprocess
 from datetime import date, timedelta
+from urllib.parse import urljoin
+
+from bs4 import BeautifulSoup
 
 from .base import CollectionResult, new_session
 from .public_notices import notice_details, notice_links
@@ -28,9 +32,11 @@ _ACTIONS = (
     (r"\b(?:site plan|project plan|design review|development plan)\b", "Site or design review"),
     (r"\b(?:development agreement|planned development(?: amendment)?)\b", "Development agreement"),
     (r"\b(?:zone change|zoning map amendment|rezon(?:e|ing)|zoning amendment)\b", "Rezoning"),
-    (r"\b(?:subdivision|plat amendment|lot split|lot line adjustment|lot consolidation)\b", "Subdivision or plat review"),
+    (r"\b(?:amendment of the .{0,30}zone map|general plan amendment)\b", "Land-use amendment"),
+    (r"\b(?:subdivision|plat amendment|lot split|lot line adjustment|lot consolidation|boundary line agreement)\b", "Subdivision or plat review"),
     (r"\bconditional use(?: permit)?\b", "Conditional use review"),
     (r"\bannexation\b", "Annexation"),
+    (r"\broad dedication(?:\s*/\s*realignment| and realignment)\b", "Road realignment review"),
 )
 _LOCATOR = re.compile(
     r"\b(?:located|situated)\s+(?:(?:generally|approximately|roughly)\s+)?(?:at|near|in the vicinity of)\s+"
@@ -50,7 +56,7 @@ _ADDRESS = re.compile(
     re.I,
 )
 _PARCEL = re.compile(
-    r"\b(?:parcel(?:\s+(?:number|no\.?|id|#))?|tax\s+id|APN|TIN)\s*[:#]?\s*"
+    r"\b(?:parcels?(?:\s+(?:number|no\.?|id|#))?|tax\s+id|APN|TIN)\s*[:#]?\s*"
     r"([A-Z0-9]{1,7}(?:-[A-Z0-9]{1,8}){1,5}|\d{6,16})\b", re.I,
 )
 _INFRASTRUCTURE_ONLY = re.compile(r"\b(?:sewer main|water tank|pump station|pump house|storm drain|sign permit|cell tower|utility easement)\b", re.I)
@@ -62,6 +68,12 @@ _APPROXIMATE_SITE = re.compile(
     r"[^.;,]{3,100})", re.I,
 )
 _STREET_REFERENCE = re.compile(r"\b(?:street|st|avenue|road|rd|drive|dr|parkway|pkwy|boulevard|blvd)\b|\b\d+\s*[NSEW]\b", re.I)
+_GRID_INTERSECTION = re.compile(
+    r"\b\d{1,6}\s*(?:north|south|east|west|[NSEW])\.?\s*(?:and|&)\s*"
+    r"\d{1,6}\s*(?:north|south|east|west|[NSEW])\b", re.I,
+)
+_LEGAL_SITE = re.compile(r"\bSection\s+\d{1,2},?\s*T\s*\d{1,2}\s*[NS]\s*R\s*\d{1,2}\s*[EW]\b", re.I)
+_STAFF_CASE = re.compile(r"^(CUP\s+20\d{2}-\d{2,5}).*staff report", re.I)
 
 
 class PlanningNoticeCollector:
@@ -69,9 +81,10 @@ class PlanningNoticeCollector:
     interval_hours = 24
     notice_limit = 4
 
-    def __init__(self, name: str, body: int):
+    def __init__(self, name: str, body: int, attachment_kind: str | None = None):
         self.name = name
         self.landing_url = PUBLIC_BODY_URL.format(body)
+        self.attachment_kind = attachment_kind
 
     def collect(self, session=None, *, today: date | None = None) -> CollectionResult:
         session = session or new_session()
@@ -83,7 +96,10 @@ class PlanningNoticeCollector:
         for url in urls:
             notice = session.get(url, timeout=12)
             notice.raise_for_status()
-            for permit in self.parse_notice(notice.text, notice.url):
+            records = self.parse_notice(notice.text, notice.url)
+            if not records and self.attachment_kind:
+                records = self.parse_attachments(session, notice.text, notice.url)
+            for permit in records:
                 if not (today - timedelta(days=150)).isoformat() <= permit.issued_date <= (today + timedelta(days=45)).isoformat():
                     continue
                 previous = seen.get(permit.key)
@@ -99,6 +115,55 @@ class PlanningNoticeCollector:
         meeting_date, agenda = notice_details(html)
         if not meeting_date or re.search(r"\b(?:meeting (?:is |has been )?cancell?ed|notice of cancellation)\b", agenda[:500], re.I):
             return []
+        return self.parse_agenda(meeting_date, agenda, url)
+
+    def parse_attachments(self, session, html: str, notice_url: str) -> list[Permit]:
+        meeting_date, _ = notice_details(html)
+        if not meeting_date:
+            return []
+        records = []
+        checked = 0
+        for anchor in BeautifulSoup(html, "html.parser").select('a[href^="/pmn/files/"]'):
+            label = anchor.get_text(" ", strip=True)
+            if not re.fullmatch(r"/pmn/files/\d+\.pdf", anchor["href"]):
+                continue
+            staff = _STAFF_CASE.search(label) if self.attachment_kind == "staff" else None
+            if not staff and (self.attachment_kind != "agenda" or not re.search(r"public hearing notice", label, re.I)):
+                continue
+            if checked == 2:
+                break
+            checked += 1
+            url = urljoin(notice_url, anchor["href"])
+            with session.get(url, timeout=15, stream=True) as response:
+                response.raise_for_status()
+                content = bytearray()
+                for chunk in response.iter_content(65536):
+                    content.extend(chunk)
+                    if len(content) > 6_000_000:
+                        break
+            if len(content) > 6_000_000 or not content.startswith(b"%PDF"):
+                continue
+            pdf = subprocess.run(["pdftotext", "-layout", "-f", "1", "-l", "3", "-", "-"],
+                                 input=bytes(content), capture_output=True, check=True, timeout=15)
+            agenda = pdf.stdout.decode("utf-8")
+            if staff:
+                parcel = _PARCEL.search(agenda)
+                summary = re.search(r"PROJECT SUMMARY:\s*([^\r\n]+)", agenda, re.I)
+                if parcel and summary and re.search(r"Conditional Use Permit", summary[1], re.I):
+                    case = re.sub(r"\s+", "-", staff[1]).upper()
+                    records.append(Permit(
+                        "UT", self.name, f"PLAN-{case}", meeting_date, "Conditional use review", "",
+                        f"Utah Public Notice · {self.name}", url, project_name=summary[1].strip(), apn=parcel[1],
+                        status="Planning staff report",
+                        raw={"lead_stage": "PLANNING", "date_semantics": "planning_commission_meeting_date",
+                             "source_kind": "official_planning_agenda", "agency_case_number": case},
+                    ))
+            else:
+                records.extend(self.parse_agenda(meeting_date, agenda, url))
+                break
+        return records
+
+    def parse_agenda(self, meeting_date: str, agenda: str, url: str) -> list[Permit]:
         permits = {}
         for item in _ITEM.split(agenda):
             item = " ".join(item.split())
@@ -115,7 +180,7 @@ class PlanningNoticeCollector:
             match, label = action
             subject = item.split("(Staff", 1)[0]
             case = _CASE.search(subject)
-            heading = re.match(r"^(?:[A-Z0-9]{1,3}[.)]\s*)", subject, re.I)
+            heading = re.match(r"^(?:[A-Z0-9]{1,3}[.)]\s*){1,3}", subject, re.I)
             location_match = _LOCATOR.search(subject, match.start())
             address_match = _ADDRESS.match(subject, heading.end() if heading else 0)
             if not address_match and location_match:
@@ -128,6 +193,9 @@ class PlanningNoticeCollector:
             parcel = _PARCEL.search(subject)
             approximate = _APPROXIMATE_SITE.search(subject, match.end()) if not address_match else None
             site = approximate[1].strip() if approximate and _STREET_REFERENCE.search(approximate[1]) else None
+            if not address_match and not site:
+                site_match = _GRID_INTERSECTION.search(subject, match.end()) or _LEGAL_SITE.search(subject, match.end())
+                site = site_match[0] if site_match else None
             if address_match and re.search(r"(?:council chambers|county offices|city offices|weber center|city hall)\b",
                                           subject[max(0, address_match.start() - 55):address_match.start()], re.I):
                 address_match = None
@@ -152,5 +220,5 @@ class PlanningNoticeCollector:
                      "source_kind": "official_planning_agenda", "approximate_location": site,
                      "agenda_item": detail[:450], "agency_case_number": case[0] if case else None},
             )
-            permits[permit.key] = permit
+            permits.setdefault(permit.key, permit)
         return list(permits.values())

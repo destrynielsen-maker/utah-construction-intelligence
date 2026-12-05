@@ -12,6 +12,12 @@ The [Ogden City Recorder archive](https://www.ogdencity.gov/1944/Building-Permit
 
 Official planning agendas are checked daily in jurisdictions where the state directory and recent project records were verified. The planning page keeps hearing dates, case numbers, parcels, street addresses, and explicitly approximate locations as listed. A future hearing is shown as scheduled. Hearing items stay out of issued-permit leads, builder rankings, permit valuation totals, and RSS. A source awaiting usable evidence remains identified as a gap on the coverage page.
 
+### Additional records checked December 5, 2026
+
+- [Cedar City](https://www.utah.gov/pmn/files/1520925.pdf) publishes the site or intersection in its hearing attachment. [Tooele County’s ranch housing staff report](https://www.utah.gov/pmn/files/1521547.pdf) lists case CUP 2026-161 and parcel 06-039-0-0005. [Utah County’s public agenda](https://www.utah.gov/pmn/sitemap/notice/1120879.html) identifies a proposed zoning change by township, range, and section.
+- [Washington County](https://www.utah.gov/pmn/sitemap/notice/1128527.html) lists a parcel-specific road realignment hearing. [Davis County](https://www.utah.gov/pmn/sitemap/notice/1109387.html) lists a parcel-specific boundary line case. Both are planning activities.
+- The [Salt Lake City public permit archive](https://maps.slc.gov/server/rest/services/Accela/Accela_Permits_v2/MapServer/1) supplied six individually reviewed 2024 new-building permits for a one-time history import. Their labels show the reported Type VB or Type IIIB and link to the original record. The city's current individual lookup is [Accela](https://www.slc.gov/buildingservices/how-to-research-building-permits-online/). The archive stopped advancing in February 2025 and remains outside current leads and RSS.
+
 ## Provo
 
 **Primary source:** Provo City public ArcGIS `DevServ/CurrentProjects/MapServer/1` (Building Permits).
