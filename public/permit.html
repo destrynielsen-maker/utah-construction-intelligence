@@ -79,7 +79,7 @@ async function showPermit(){
   if(!record){ get('stage').textContent='This permit record was not found.'; return; }
   const project=record.record_stage==='project';
   const projectStages={PLANNING:'Planning activity',APPLICATION:'Application filed',APPROVED:'Approved application',READY_TO_ISSUE:'Ready for issuance'};
-  get('stage').textContent=project?(projectStages[record.raw?.lead_stage]||'Construction activity'):record.record_stage==='completed'?'Completed record':record.record_stage==='inactive'?'Inactive permit':record.current_collection?'Current issued permit':'Historical issued permit';
+  get('stage').textContent=project?(projectStages[record.raw?.lead_stage]||'Construction activity'):record.record_stage==='completed'?'Completed record':record.record_stage==='inactive'?'Inactive permit':record.retained_issuance?'Current issued permit · stale source':record.current_collection?'Current issued permit':'Historical issued permit';
   if(project) get('stage').classList.add('badge-review');
   else if(record.current_collection) get('stage').classList.add('badge-issued');
   get('heading').textContent=record.project_name||record.address||record.permit_number;
