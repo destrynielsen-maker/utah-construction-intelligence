@@ -45,13 +45,13 @@ SOURCE_FIELDS = (
     "coverage_scope_note", "coverage_is_partial", "coverage_next_step", "excluded_types", "note",
 )
 COVERAGE_FIELDS = (
-    "name", "canonical_issuer_id", "type", "counties", "service_provider", "service_area", "technical_status",
+    "name", "canonical_issuer_id", "type", "counties", "service_provider", "technical_status",
     "issuance_technical_status", "issuance_coverage", "acquisition_status", "planning_status",
     "current_count_status", "issued_records", "current_issued", "retained_current_issued", "planning_records", "application_records",
     "issued_by_type", "latest_issuance", "observed_issuance_start", "observed_issuance_end",
     "retained_issuance_start", "retained_issuance_end",
     "verified_coverage_start", "verified_coverage_end", "last_issuance_success_at",
-    "last_success_at", "report_scope", "issuance_source_url", "planning_source_url", "gap", "next_step",
+    "last_success_at", "report_scope", "issuance_source_url", "planning_source_url", "gap", "next_step", "service_area",
 )
 
 
