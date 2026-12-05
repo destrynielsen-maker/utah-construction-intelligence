@@ -2,7 +2,8 @@ from __future__ import annotations
 
 from calendar import month_abbr
 from collections import Counter
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
+from hashlib import sha256
 import re
 import subprocess
 from urllib.parse import urlencode, urljoin, urlsplit, urlunsplit
@@ -11,6 +12,7 @@ from bs4 import BeautifulSoup
 
 from .base import CollectionResult, new_session
 from ..models import Permit
+from ..public_contract import mountain_date
 
 
 _MONTHS = {name.lower(): index for index, name in enumerate(month_abbr) if name}
@@ -30,15 +32,17 @@ class OgdenCollector:
 
     def collect(self, session=None, *, today: date | None = None) -> CollectionResult:
         session = session or new_session()
-        today = today or date.today()
+        today = today or mountain_date(datetime.now(timezone.utc))
         index = session.get(self.landing_url, timeout=18)
         index.raise_for_status()
         reports, unlinked = self.recent_reports(index.text, index.url, today)
         rows = {}
         notes = []
         conflicts = set()
+        periods = []
         for month, url in reports:
-            permits, counts = self.reconcile_report(self._read_report(session, url), url, month, today)
+            report_text, digest = self._read_report(session, url)
+            permits, counts = self.reconcile_report(report_text, url, month, today)
             if not permits:
                 raise RuntimeError(f"Ogden's {month:%B %Y} report yielded no confirmed issued permits")
             notes.append(
@@ -50,11 +54,14 @@ class OgdenCollector:
                 f"{counts['image_only']} pages without extractable text."
             )
             for permit in permits:
+                permit.raw["source_file_sha256"] = digest
                 previous = rows.setdefault(permit.key, permit)
                 if previous.issued_date != permit.issued_date:
                     conflicts.add(permit.key)
             if counts["review"]:
                 conflicts.add(month.isoformat())
+            periods.append({"month": month.isoformat(), "pdf_sha256": digest, "source_url": url,
+                            "unique_issued": len(permits), **counts})
         if unlinked:
             notes.append("Months without a linked edition: " + ", ".join(f"{month:%B %Y}" for month in unlinked) + ".")
         notes.append("Coverage is limited to readable forms in the linked editions. Publication dates and an independent monthly permit total are unavailable.")
@@ -62,10 +69,22 @@ class OgdenCollector:
             self.name, list(rows.values()), self.landing_url, " ".join(notes),
             scope_id=self.SCOPE_ID,
             issuance_error=("Ogden report forms need review: " + ", ".join(sorted(conflicts))) if conflicts else None,
+            coverage_metadata={
+                "report_scope": "Readable City Recorder forms from recent linked monthly editions",
+                "requested_coverage_start": (today - timedelta(days=90)).isoformat(),
+                "requested_coverage_end": today.isoformat(),
+                "coverage_scope_note": (
+                    "Individual readable forms are verified. Unlinked months and image-only pages leave the full window incomplete."
+                ),
+                "raw_source_rows": sum(period.get("forms", 0) for period in periods),
+                "duplicate_or_child_rows": sum(period.get("duplicates", 0) for period in periods),
+                "source_review_count": sum(period.get("review", 0) for period in periods),
+                "report_periods": periods,
+            },
         )
 
     @staticmethod
-    def _read_report(session, url: str) -> str:
+    def _read_report(session, url: str) -> tuple[str, str]:
         with session.get(url, timeout=(10, 35), stream=True) as report:
             report.raise_for_status()
             pdf = bytearray()
@@ -75,9 +94,10 @@ class OgdenCollector:
                     raise RuntimeError("Ogden monthly report exceeds the 65 MB download limit")
         if not pdf.startswith(b"%PDF"):
             raise RuntimeError("Ogden monthly report did not return a PDF")
-        return subprocess.run(
+        content = subprocess.run(
             ["pdftotext", "-layout", "-", "-"], input=bytes(pdf), capture_output=True, check=True, timeout=45,
         ).stdout.decode("utf-8")
+        return content, sha256(pdf).hexdigest()
 
     @classmethod
     def latest_report(cls, html: str, base_url: str, today: date) -> tuple[date, str]:

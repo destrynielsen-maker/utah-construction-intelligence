@@ -29,6 +29,7 @@ RECORD_FIELDS = (
     "review_date", "review_result", "inspection_status", "inspection_result", "closure_date", "retained_issuance",
     "qualification_reason", "classifier_version", "first_seen_at", "last_seen_at", "government_record_url",
     "source_file_sha256", "source_edition", "field_evidence", "owner", "developer", "architect",
+    "reported_party_name", "reported_party_role", "linked_addresses",
 )
 SOURCE_FIELDS = (
     "source", "issuing_authority", "source_url", "record_kinds", "technical_status",
@@ -47,6 +48,7 @@ COVERAGE_FIELDS = (
     "issuance_technical_status", "issuance_coverage", "acquisition_status", "planning_status",
     "current_count_status", "issued_records", "current_issued", "retained_current_issued", "planning_records", "application_records",
     "issued_by_type", "latest_issuance", "observed_issuance_start", "observed_issuance_end",
+    "retained_issuance_start", "retained_issuance_end",
     "verified_coverage_start", "verified_coverage_end", "last_issuance_success_at",
     "last_success_at", "report_scope", "issuance_source_url", "planning_source_url", "gap", "next_step",
 )

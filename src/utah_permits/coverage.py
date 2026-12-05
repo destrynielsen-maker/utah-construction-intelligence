@@ -30,6 +30,14 @@ _EXPORT_GAPS = {
         "https://www.summitcountyutah.gov/558/Issued-Building-Permits",
     ),
 }
+_HISTORICAL_SOURCES = {
+    "Logan": (
+        "Official July–September 2026 reports support individual historical issuance. "
+        "The report's latest issued record is September 30, and the newest retained new-building permit is September 28.",
+        "Verify newer linked city editions or request the October onward issued-permit register.",
+        "https://www.loganutah.gov/government/departments/community_development/building_department/documents.php",
+    ),
+}
 _LOOKUP_GAPS = {
     "Lehi": "The city describes individual iWorQ lookups. The application and inspection links returned HTTP 403 from the collection environment, and published building issuance is unverified.",
 }
@@ -161,7 +169,10 @@ def _coverage_details(name: str, statuses: list[dict], retained: int, current: i
     project_sources = [s for s in statuses if set(s["record_kinds"]) & {"project_activity", "building_applications"}]
     project_source = next((s for s in project_sources if s["technical_status"] == "ok"), None)
     scope, gap = _issuance_coverage(name, issuance, retained, bool(sources.get(name) or statuses))
-    gap_note, next_step, issuance_url = _EXPORT_GAPS.get(name, (None, None, None))
+    gap_note, next_step, issuance_url = (_EXPORT_GAPS.get(name) or _HISTORICAL_SOURCES.get(name)
+                                         or (None, None, None))
+    if name in _HISTORICAL_SOURCES and not issuance:
+        gap = gap_note
     if name in _MSD_SERVICE_AREAS:
         next_step = f"Check the current district register and service area under {DISTRICT}."
         issuance_url = _MSD_BUILDING
@@ -250,9 +261,11 @@ def write_coverage(data_dir: Path, source_status: list[dict], permits: list[Perm
     current_by_type = defaultdict(Counter)
     agency_permit_types = defaultdict(Counter)
     latest = {}
+    oldest = {}
     for permit in permits:
-        if permit.has_issue_date:
+        if permit.has_issue_date and permit.issued_date:
             latest[permit.jurisdiction] = max(latest.get(permit.jurisdiction, ""), permit.issued_date)
+            oldest[permit.jurisdiction] = min(oldest.get(permit.jurisdiction, permit.issued_date), permit.issued_date)
             if permit.permit_type:
                 agency_permit_types[permit.jurisdiction][permit.permit_type] += 1
             if permit.qualifies:
@@ -274,6 +287,8 @@ def write_coverage(data_dir: Path, source_status: list[dict], permits: list[Perm
     for authority_type, names in authorities.items():
         for name in sorted(names):
             statuses = health[name]
+            details = _coverage_details(name, statuses, issued[name], current[name], activity[name])
+            historical = details["issuance_coverage"] == "historical_snapshot"
             counties = [name] if authority_type == "county" else (
                 ["Salt Lake County"] if name == DISTRICT or name in _MSD_SERVICE_AREAS | {"Magna City"}
                 else _INVENTORY["municipal_counties"].get(name, [])
@@ -286,8 +301,10 @@ def write_coverage(data_dir: Path, source_status: list[dict], permits: list[Perm
                 "application_records": application_counts[name],
                 "issued_by_type": dict(issued_by_type[name]), "current_by_type": dict(current_by_type[name]),
                 "observed_permit_types": dict(agency_permit_types[name]),
+                "retained_issuance_start": oldest.get(name) if historical else None,
+                "retained_issuance_end": latest.get(name) if historical else None,
                 "latest_issuance": max(filter(None, [latest.get(name), *(s.get("newest_permit_date") for s in statuses)]), default=None),
-                **_coverage_details(name, statuses, issued[name], current[name], activity[name]),
+                **details,
             })
     (data_dir / "coverage.json").write_text(
         json.dumps({"schema_version": 2, "contract_version": CONTRACT_VERSION, "generated_at": generated_at,

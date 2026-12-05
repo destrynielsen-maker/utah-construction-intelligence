@@ -162,6 +162,14 @@ async function showPermit(){
   if(project&&raw.agenda_item) fields.unshift(['Official agenda description',raw.agenda_item]);
   if(raw.description) fields.unshift(['Work description',raw.description]);
   if(project&&raw.approximate_location) fields.push(['Approximate location',raw.approximate_location]);
+  if(record.reported_party_name) fields.push([record.reported_party_role||'Reported party',record.reported_party_name]);
+  for(const related of record.linked_addresses||[]){
+    if(!related.address) continue;
+    const facts=[related.address];
+    if((related.units??related.reported_units)!=null) facts.push(`${related.units??related.reported_units} reported units`);
+    if(related.reported_area_sqft!=null) facts.push(`${related.reported_area_sqft.toLocaleString()} sq ft`);
+    fields.push(['Linked address',facts.join(' · '),related.source_url]);
+  }
   if(record.square_footage_source_url) fields.push(['Area evidence',record.square_footage_scope||'View official area source',record.square_footage_source_url]);
   const supportingSource=raw.corroborating_source_url||raw.agency_export_url||raw.corroborating_url;
   if(supportingSource) fields.push(['Supporting agency record','View supporting record',supportingSource]);

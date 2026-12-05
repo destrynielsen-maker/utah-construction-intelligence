@@ -51,12 +51,13 @@ Total Sq Feet: 7,500.00
         )
         september = edition.format(number=101, month=9)
         october = edition.format(number=102, month=10)
-        collector._read_report = Mock(side_effect=[september, october])
+        collector._read_report = Mock(side_effect=[(september, "a" * 64), (october, "b" * 64)])
         result = collector.collect(session, today=date(2026, 12, 5))
         self.assertEqual([permit.issued_date for permit in result.permits], ["2026-09-15", "2026-10-15"])
         self.assertIn("Months without a linked edition: November 2026, December 2026.", result.note)
         self.assertIn("September 2026: 1 PDF pages, 1 readable permit forms, 1 unique issued permits", result.note)
         self.assertIsNone(result.issuance_error)
+        self.assertEqual(result.permits[0].raw["source_file_sha256"], "a" * 64)
 
     def test_ogden_counts_media_and_refuses_ambiguous_form_copies(self):
         sheet = "Permit No. BLDC000123-2026\nPermit Status:Issued\nIssue Date: 10/15/2026"

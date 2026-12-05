@@ -20,3 +20,5 @@ One September number, `2026-00000249`, appears on five lines dated June 9, 2026.
 - `2024-00000221` appears as one September 3, 2026 permit line with five reported units. The identifier year does not replace the printed issue date. [September report, page 2](https://www.loganutah.gov/departments/comdev/building/Sept%202026.pdf?t=20261008114510501#page=2)
 
 The city labels parties “Issued To.” The collector retains that exact role without assigning general contractor or developer status. The printed issue date supports historical issuance, and the report does not state later inspection, completion, or closure status. Each accepted record carries its official report page and the SHA-256 of the downloaded PDF. Any published backfill must honor the `historical` publication scope. The collector is available for a bounded archive import and is not registered as a scheduled issuer source.
+
+The archive batch adds the 44 qualifying new-building permits to searchable history. The 132 other accepted records were used to reconcile the reports. The source period and those excluded categories remain documented as acquisition evidence.
