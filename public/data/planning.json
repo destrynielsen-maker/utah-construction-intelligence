@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T19:40:22+00:00",
+  "generated_at": "2026-12-05T20:22:44+00:00",
   "projects": [
     {
       "state": "UT",
@@ -108,7 +108,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-15T23:12:48+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-12-17",
@@ -517,7 +517,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-12-01T00:56:25+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "hearing_item": "Public hearing and consideration of Kevin Anderson\u2019s request for approval of a conditional use permit for Shelfology\u00a0to allow the proposed Warehousing & Fabrication use in the Heavy Commercial zone located at 305 S 850 E Suite 105A.",
         "hearing_date": "2026-12-10",
@@ -556,7 +556,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-25T00:40:27+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-12-10",
@@ -596,7 +596,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-12-04T01:09:18+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-12-10",
@@ -636,7 +636,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-12-04T01:09:18+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-12-10",
@@ -799,7 +799,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-12-01T00:56:25+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "source_kind": "pmn_planning_notice",
@@ -840,7 +840,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-25T00:40:27+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-12-10",
@@ -881,7 +881,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-25T00:40:27+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-12-10",
@@ -922,7 +922,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-25T00:40:27+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-12-10",
@@ -963,7 +963,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-25T00:40:27+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-12-10",
@@ -1414,7 +1414,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-12-03T18:46:52+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-12-09",
@@ -1823,7 +1823,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-12-05T00:38:54+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-12-09",
@@ -1862,7 +1862,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-12-03T18:29:24+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-12-08",
@@ -1901,7 +1901,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-12-03T18:29:24+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-12-08",
@@ -1940,7 +1940,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-12-03T18:29:24+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-12-08",
@@ -1979,7 +1979,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-12-03T18:29:24+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-12-08",
@@ -2018,7 +2018,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-24T00:36:57+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-12-08",
@@ -2059,7 +2059,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-24T00:36:57+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-12-08",
@@ -2100,7 +2100,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-24T00:36:57+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-12-08",
@@ -2141,7 +2141,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-24T00:36:57+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-12-08",
@@ -2182,7 +2182,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-24T00:36:57+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-12-08",
@@ -2428,7 +2428,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-12-03T18:46:52+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "date_semantics": "scheduled_public_hearing_date"
@@ -2670,7 +2670,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-30T00:44:01+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-12-08",
@@ -2710,7 +2710,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-30T00:44:01+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-12-08",
@@ -2750,7 +2750,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-30T00:44:01+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-12-08",
@@ -2790,7 +2790,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-12-04T01:09:18+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-12-08",
@@ -2830,7 +2830,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-12-03T18:46:52+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-12-08",
@@ -2869,7 +2869,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-12-05T00:38:54+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-12-07",
@@ -2908,7 +2908,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-12-05T00:38:54+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-12-07",
@@ -2947,7 +2947,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-12-05T12:24:38+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "agenda_item": "Preliminary Plat \u2013 Payan Deep Lot Subdivision \u2013 Located generally at 440 N 300 West",
         "agenda_date": "2026-12-07",
@@ -2986,7 +2986,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-12-05T12:24:38+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "agenda_item": "Temporary Site Plan \u2013 Frederico Christmas Tree 2026 \u2013 Located generally at 25 W Center Street",
         "agenda_date": "2026-12-07",
@@ -3025,7 +3025,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-12-05T12:24:38+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "agenda_item": "Final Plat \u2013 Payan Deep Lot Subdivision \u2013 Located generally at 440 N 300 West",
         "agenda_date": "2026-12-07",
@@ -3064,7 +3064,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-12-03T18:46:52+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "date_semantics": "scheduled_public_hearing_date"
@@ -3101,7 +3101,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-12-03T18:46:52+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "date_semantics": "scheduled_public_hearing_date"
@@ -3464,7 +3464,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-12-03T18:46:52+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "date_semantics": "planning_commission_meeting_date"
@@ -3501,7 +3501,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-12-03T18:46:52+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "date_semantics": "planning_commission_meeting_date"
@@ -3538,7 +3538,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-12-03T18:46:52+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "date_semantics": "scheduled_public_hearing_date"
@@ -3698,7 +3698,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-15T22:19:32+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "source_kind": "public_hearing",
@@ -4185,7 +4185,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-15T23:12:48+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-11-19",
@@ -4225,7 +4225,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-06T19:25:18+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-11-19",
@@ -4264,7 +4264,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-06T19:25:18+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-11-19",
@@ -4303,7 +4303,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-11T06:22:42+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "source_kind": "pmn_planning_notice",
@@ -4344,7 +4344,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-11T06:22:42+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "source_kind": "pmn_planning_notice",
@@ -4385,7 +4385,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-19T00:40:17+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "source_kind": "pmn_planning_notice",
@@ -4426,7 +4426,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-06T06:48:00+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-11-19",
@@ -5205,7 +5205,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-14T06:24:29+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-11-18",
@@ -5287,7 +5287,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-12-03T18:46:52+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "date_semantics": "scheduled_public_hearing_date"
@@ -5365,7 +5365,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-07T13:02:47+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-11-17",
@@ -5404,7 +5404,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-07T13:02:47+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-11-17",
@@ -5443,7 +5443,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-07T13:02:47+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-11-17",
@@ -5482,7 +5482,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-17T20:56:02+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "posted_date": "2026-11-17",
@@ -5730,7 +5730,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-11T06:22:42+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-11-12",
@@ -5773,7 +5773,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-11T06:22:42+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-11-12",
@@ -5816,7 +5816,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-11T06:22:42+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-11-12",
@@ -5859,7 +5859,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-11T06:22:42+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-11-12",
@@ -5984,7 +5984,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-03T23:24:24+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "hearing_item": "Public hearing and consideration of Grow Development\u2019s request for approval of the Morgan Lane Preliminary Subdivision, a 4-lot residential development located at 105 S 1100 W.",
         "hearing_date": "2026-11-12",
@@ -6023,7 +6023,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-03T23:24:24+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "hearing_item": "Public hearing and consideration of Albion Development\u2019s request for approval of a glass requirement exception for the Grow Industrial Site Plan located at 4218 W 1700 N.",
         "hearing_date": "2026-11-12",
@@ -6062,7 +6062,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-16T02:54:31+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-11-12",
@@ -6389,7 +6389,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-29T22:45:51+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-11-12",
@@ -6512,7 +6512,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-06T06:48:00+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-11-10",
@@ -6551,7 +6551,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-06T06:48:00+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-11-10",
@@ -6590,7 +6590,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-28T22:36:06+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-11-10",
@@ -6631,7 +6631,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-28T22:36:06+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-11-10",
@@ -6672,7 +6672,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-03T23:24:24+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-11-10",
@@ -6835,7 +6835,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-05T19:57:57+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-11-10",
@@ -6956,7 +6956,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-07T05:59:08+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-11-10",
@@ -7077,7 +7077,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-12-03T18:46:52+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-11-10",
@@ -7116,7 +7116,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-06T19:25:18+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-11-10",
@@ -7524,7 +7524,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-27T18:01:48+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "source_kind": "pmn_planning_notice",
@@ -7565,7 +7565,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-28T05:43:47+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-11-05",
@@ -7768,7 +7768,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-12-03T18:46:52+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "date_semantics": "planning_commission_meeting_date"
@@ -7805,7 +7805,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-12-03T18:46:52+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "date_semantics": "planning_commission_meeting_date"
@@ -7842,7 +7842,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-23T04:50:56+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-11-03",
@@ -7881,7 +7881,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-23T04:50:56+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-11-03",
@@ -7920,7 +7920,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-11-03T23:24:24+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "posted_date": "2026-11-03",
@@ -8292,7 +8292,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-08T23:21:38+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-10-28",
@@ -8331,7 +8331,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-23T04:50:56+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-10-27",
@@ -8370,7 +8370,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-23T04:50:56+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-10-27",
@@ -8490,7 +8490,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-15T17:02:01+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-10-27",
@@ -8571,7 +8571,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-22T21:36:47+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-10-27",
@@ -8611,7 +8611,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-22T21:36:47+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-10-27",
@@ -8651,7 +8651,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-22T21:36:47+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-10-27",
@@ -8892,7 +8892,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-15T17:02:01+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-10-22",
@@ -8931,7 +8931,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-15T17:02:01+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-10-22",
@@ -8970,7 +8970,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-13T22:45:49+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "hearing_item": "Public hearing and consideration of Jim Karren\u2019s request for approval of the Karren Estates Plat A Preliminary 3-lot Subdivision located at 105 South 500 West.",
         "hearing_date": "2026-10-22",
@@ -9009,7 +9009,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-08T23:21:38+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-10-22",
@@ -9049,7 +9049,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-19T22:21:51+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-10-22",
@@ -9499,7 +9499,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-08T23:21:38+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-10-20",
@@ -9579,7 +9579,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-16T21:09:50+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "posted_date": "2026-10-16",
@@ -9662,7 +9662,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-08T23:21:38+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-10-13",
@@ -9701,7 +9701,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-08T23:21:38+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-10-13",
@@ -9862,7 +9862,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-30T05:33:46+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-10-13",
@@ -9902,7 +9902,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-13T22:45:49+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "posted_date": "2026-10-13",
@@ -9945,7 +9945,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-30T22:17:01+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-10-13",
@@ -9984,7 +9984,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-07T23:05:55+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-10-13",
@@ -10345,7 +10345,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-06T18:23:02+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-10-08",
@@ -10591,7 +10591,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-05T14:41:33+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "hearing_item": "Public hearing and recommendation of Tapley Mitchell\u2019s request for review of the Tapley Project Concept located at 58 South 300 West, adding four townhome units and retaining the existing structures on site.",
         "hearing_date": "2026-10-08",
@@ -10917,7 +10917,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-02T05:38:33+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-10-07",
@@ -11162,7 +11162,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-25T21:35:53+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-10-06",
@@ -11326,7 +11326,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-06T18:23:02+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "posted_date": "2026-10-06",
@@ -11370,7 +11370,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-10-06T18:23:02+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "posted_date": "2026-10-06",
@@ -11659,7 +11659,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-25T21:35:53+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "posted_date": "2026-09-25",
@@ -11744,7 +11744,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-15T11:45:15+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "hearing_item": "Public hearing and recommendation of Windy City Development\u2019s request for review of the Spring Meadow Villas Preliminary PRD Subdivision, a 71-lot residential subdivision located at 1630 S 500 E.",
         "hearing_date": "2026-09-24",
@@ -11783,7 +11783,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-15T11:45:15+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "hearing_item": "Public hearing and recommendation of Cole Peck\u2019s request for review of the Lakeview Land and Rock General Plan Amendment located at approximately 600 South 600 East, changing the designation for LDR (Low Density Residential) to Commercial and Heavy Commercial.",
         "hearing_date": "2026-09-24",
@@ -11822,7 +11822,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-15T11:45:15+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "hearing_item": "Public hearing and consideration of McClure Engineering\u2019s request for conditional use approval of the Lehi Taco Bell site plan with exceptions to the 40% glass requirement located at 1937 North 3600 West",
         "hearing_date": "2026-09-24",
@@ -11861,7 +11861,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-15T11:45:15+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "hearing_item": "Public hearing and consideration of DR Horton\u2019s request for approval of Inverness Preliminary Plat E including 405 townhome units located at approximately Center Street and Traverse Terrace Road and requesting a substitution for required amenities.",
         "hearing_date": "2026-09-24",
@@ -11900,7 +11900,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-15T11:45:15+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "hearing_item": "Public hearing and consideration of Clark Robinson\u2019s request for conditional use approval of Inclined Indoor Wingsuit Lehi Concept Plan and with exceptions to the 40% glass requirement located at 2959 North Triumph Boulevard in the Commercial zone.",
         "hearing_date": "2026-09-24",
@@ -12183,7 +12183,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-16T00:35:55+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-09-22",
@@ -12223,7 +12223,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-16T00:35:55+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-09-22",
@@ -12628,7 +12628,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-16T00:45:36+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-09-16",
@@ -12792,7 +12792,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-16T01:25:08+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "posted_date": "2026-09-15",
@@ -12836,7 +12836,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-15T22:24:23+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-09-15",
@@ -12994,7 +12994,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-16T00:55:33+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-09-10",
@@ -13240,7 +13240,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-16T01:25:08+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "posted_date": "2026-09-09",
@@ -13324,7 +13324,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-16T05:55:45+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-09-08",
@@ -14098,7 +14098,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-15T21:06:55+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-09-02",
@@ -14138,7 +14138,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-12-03T18:46:52+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "date_semantics": "planning_commission_meeting_date"
@@ -14175,7 +14175,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-16T00:45:36+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-09-02",
@@ -14339,7 +14339,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-16T00:55:33+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-08-27",
@@ -14383,7 +14383,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-16T00:55:33+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-08-27",
@@ -14426,7 +14426,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-16T00:55:33+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-08-27",
@@ -14510,7 +14510,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-15T19:13:22+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-08-27",
@@ -14549,7 +14549,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-15T19:13:22+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-08-27",
@@ -14588,7 +14588,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-15T19:13:22+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-08-27",
@@ -15070,7 +15070,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-16T00:45:36+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-08-19",
@@ -15111,7 +15111,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-16T00:45:36+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-08-19",
@@ -15152,7 +15152,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-16T00:45:36+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-08-19",
@@ -15193,7 +15193,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-16T00:45:36+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-08-19",
@@ -15357,7 +15357,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-16T16:23:53+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-08-18",
@@ -15396,7 +15396,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-15T19:13:22+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "hearing_date": "2026-08-13",
@@ -16069,7 +16069,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-16T16:10:41+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-08-06",
@@ -16108,7 +16108,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-16T16:10:41+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-08-06",
@@ -16147,7 +16147,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-16T00:45:36+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-08-05",
@@ -16188,7 +16188,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-16T16:23:53+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-08-04",
@@ -16426,7 +16426,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-15T22:10:03+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-07-28",
@@ -16465,7 +16465,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-16T01:25:08+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "posted_date": "2026-07-28",
@@ -16627,7 +16627,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-16T07:06:14+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-07-28",
@@ -16666,7 +16666,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-16T07:06:14+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-07-28",
@@ -16705,7 +16705,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-16T07:06:14+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "activity_date": "2026-07-28",
@@ -16947,7 +16947,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-15T22:10:03+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-07-14",
@@ -16986,7 +16986,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-15T22:10:03+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "meeting_date": "2026-07-14",
@@ -17025,7 +17025,7 @@
       "qualifies": false,
       "score": 0,
       "first_seen_at": "2026-09-16T01:25:08+00:00",
-      "last_seen_at": "2026-12-05T19:40:22+00:00",
+      "last_seen_at": "2026-12-05T20:22:44+00:00",
       "raw": {
         "lead_stage": "PLANNING",
         "posted_date": "2026-07-14",
