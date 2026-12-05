@@ -45,6 +45,12 @@ class PublicCoverageTests(unittest.TestCase):
         self.assertIn("current", city["gap"].lower())
         self.assertIn("register", city["next_step"])
         self.assertEqual(rows["Murray"]["issuance_coverage"], "source_unverified")
+        self.assertEqual(rows["Murray"]["acquisition_status"], "export_needed")
+        self.assertIn("address and parcel", rows["Murray"]["gap"])
+        self.assertEqual(rows["South Jordan"]["issuance_coverage"], "lookup_only")
+        self.assertEqual(rows["South Jordan"]["acquisition_status"], "export_needed")
+        self.assertIn("cityview.southjordanutah.gov", rows["South Jordan"]["issuance_source_url"])
+        self.assertEqual(rows["St. George"]["current_count_status"], "unverified")
         self.assertEqual(rows["Altamont"]["issuance_coverage"], "not_researched")
         self.assertTrue(all(row["gap"] and row["next_step"] for row in rows.values()))
 

@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 from calendar import month_name, monthrange
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
+from hashlib import sha256
 import io
 import re
 from urllib.parse import urljoin, urlsplit
@@ -12,6 +13,7 @@ import pdfplumber
 from .base import CollectionResult, new_session
 from .orem import OremCollector
 from ..models import Permit
+from ..public_contract import mountain_date
 
 
 _MONTHS = {month.lower(): i for i, month in enumerate(month_name) if month}
@@ -28,17 +30,19 @@ class SouthSaltLakeCollector:
     name = "South Salt Lake"
     SCOPE_ID = "city-monthly-issued-reports-v1"
     interval_hours = 24
+    required_coverage_metadata = ("report_periods",)
     landing_url = "https://sslc.gov/Archive.aspx?AMID=44"
 
     def collect(self, session=None, *, today: date | None = None) -> CollectionResult:
         session = session or new_session()
-        today = today or date.today()
+        today = today or mountain_date(datetime.now(timezone.utc))
         index = session.get(self.landing_url, timeout=18)
         index.raise_for_status()
         reports = self.report_links(index.text, index.url, today)
         if not reports:
             raise RuntimeError("South Salt Lake did not list a dated monthly permit report")
         rows = {}
+        periods = []
         for month, url in reports[:3]:
             report = session.get(url, timeout=18)
             report.raise_for_status()
@@ -47,13 +51,64 @@ class SouthSaltLakeCollector:
                 raise RuntimeError("South Salt Lake permit file redirected outside the city's site")
             if len(report.content) > 2_000_000 or not report.content.startswith(b"%PDF"):
                 raise RuntimeError("South Salt Lake did not return a usable permit PDF")
-            for row in self.parse_report(report.content, report.url, month):
+            permits = self.parse_report(report.content, report.url, month)
+            for row in permits:
                 rows.setdefault(row.key, row)
+            periods.append({
+                "period_start": month.replace(day=1).isoformat(),
+                "period_end": month.isoformat(),
+                "source_url": report.url,
+                "pdf_sha256": sha256(report.content).hexdigest(),
+                "reported_total": len(permits),
+                "unique_issued": len(permits),
+            })
         return CollectionResult(
             self.name, list(rows.values()), self.landing_url,
             f"Three latest city-issued permit reports, through {reports[0][0]:%B %Y}.",
             scope_id=self.SCOPE_ID,
+            coverage_metadata=self._report_coverage(periods, len(rows), today),
         )
+
+    @staticmethod
+    def _report_coverage(periods: list[dict], unique_count: int, today: date) -> dict:
+        requested_start = today - timedelta(days=90)
+        ranges = sorted((date.fromisoformat(period["period_start"]), date.fromisoformat(period["period_end"]))
+                        for period in periods)
+        one_day = timedelta(days=1)
+        missing = []
+        next_day = requested_start
+        for start, end in ranges:
+            if end < next_day:
+                continue
+            if start > next_day:
+                missing.append(f"{next_day.isoformat()} through {(start - one_day).isoformat()}")
+            next_day = end + one_day
+        if next_day <= today:
+            missing.append(f"{next_day.isoformat()} through {today.isoformat()}")
+        raw_rows = sum(period["reported_total"] for period in periods)
+        repeated_ids = raw_rows - unique_count
+        contiguous = all(previous_end + one_day == start for (_, previous_end), (start, _) in zip(ranges, ranges[1:]))
+        notes = ["Each linked report reconciles to its printed dates and permit total."]
+        if missing:
+            notes.append(f"Dates outside those reports in the requested window are {', '.join(missing)}.")
+        if repeated_ids:
+            notes.append(f"{repeated_ids} repeated permit numbers across report months require review.")
+        return {
+            "report_scope": "Three latest linked city-issued permit reports",
+            "requested_coverage_start": requested_start.isoformat(),
+            "requested_coverage_end": today.isoformat(),
+            "verified_coverage_start": ranges[0][0].isoformat() if contiguous and not repeated_ids else None,
+            "verified_coverage_end": ranges[-1][1].isoformat() if contiguous and not repeated_ids else None,
+            "coverage_is_partial": bool(missing or repeated_ids or not contiguous),
+            "coverage_scope_note": " ".join(notes),
+            "coverage_next_step": "Check missing monthly editions or validate a dated official export." if missing or not contiguous else (
+                "Check the report evidence for repeated permit numbers." if repeated_ids else None
+            ),
+            "raw_source_rows": raw_rows,
+            "duplicate_or_child_rows": repeated_ids,
+            "source_review_count": repeated_ids,
+            "report_periods": periods,
+        }
 
     @classmethod
     def report_links(cls, html: str, base_url: str, today: date) -> list[tuple[date, str]]:

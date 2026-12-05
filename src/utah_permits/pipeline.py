@@ -591,6 +591,14 @@ def _collect_exports(root, existing, previous_sources, generated_at, as_of, lega
         yield health, keys
 
 
+def _needs_coverage_metadata(collector, previous: dict) -> bool:
+    fields = getattr(collector, "required_coverage_metadata", ())
+    return (
+        previous.get("technical_status") == "ok" and previous.get("issuance_status") == "ok"
+        and any(previous.get(field) is None for field in fields)
+    )
+
+
 def _needs_scheduled_issuance_check(previous: dict, scheduled: bool) -> bool:
     return (scheduled and not previous.get("last_scheduled_issuance_attempt_at")
             and bool(previous.get("issued_records_seen") or previous.get("last_issuance_success_at")))
@@ -629,6 +637,7 @@ def run(root: Path) -> dict:
         interval = getattr(collector, "interval_hours", None)
         if (interval and previous and previous.get("last_attempt_at")
                 and previous.get("scope_id") == collector.SCOPE_ID
+                and not _needs_coverage_metadata(collector, previous)
                 and not _needs_scheduled_issuance_check(previous, scheduled)):
             previous_attempt = datetime.fromisoformat(previous["last_attempt_at"])
             if now - previous_attempt < timedelta(hours=interval):

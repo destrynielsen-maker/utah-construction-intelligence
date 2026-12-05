@@ -41,8 +41,45 @@ _HISTORICAL_SOURCES = {
         "https://www.loganutah.gov/government/departments/community_development/building_department/documents.php",
     ),
 }
+_UNVERIFIED_CITY_ISSUANCE = {
+    "Eagle Mountain": (
+        "The permit portal denied anonymous collection. The public address map contains no dated permit records.",
+        "https://eaglemountain.gov/government/building/",
+    ),
+    "St. George": (
+        "The public development tracker shows departmental releases. The building portal requires an account, and the public permit map has no issue dates or work types.",
+        "https://sgcityutah.gov/departments/community_development/building_department.php",
+    ),
+    "Washington City": (
+        "The city requires a CityInspect account. County maps and city project approvals do not establish individual building issuance.",
+        "https://washingtonutah.gov/development/building",
+    ),
+    "Cedar City": (
+        "The public monthly report provides totals. The checked state registry sample reports filing dates without official issue dates or a legal issuer.",
+        "https://www.cedarcityut.gov/129/Building-Zoning",
+    ),
+    "Murray": (
+        "The building portal requires an account. The public eProcess 360 map supports address and parcel lookup.",
+        "https://www.murray.utah.gov/167/Building-Division",
+    ),
+    "West Valley City": (
+        "The building permit portal requires an account. The public engineering records cover stormwater permits.",
+        "https://www.wvc-ut.gov/government/department_list/community_development/building_inspections/apply_for_a_building_permit.php",
+    ),
+    "West Jordan": (
+        "The official individual reports found are from 2024. Later files from that archive lack individual issue dates, and the current permit portal requires an account.",
+        "https://www.westjordan.utah.gov/community-development/building-and-safety/",
+    ),
+}
 _LOOKUP_GAPS = {
-    "Lehi": "The city describes individual iWorQ lookups. The application and inspection links returned HTTP 403 from the collection environment, and published building issuance is unverified.",
+    "Lehi": (
+        "The city documents individual iWorQ lookups. The application and inspection links returned HTTP 403 from the collection environment.",
+        "https://www.lehi-ut.gov/departments/building-and-inspections/",
+    ),
+    "South Jordan": (
+        "CityView verifies permits by number or address. The public locator has no issue-date range search.",
+        "https://cityview.southjordanutah.gov/CityViewPortal/Permit/Locator",
+    ),
 }
 _ISSUANCE_SCOPES = {
     "Provo": "Rolling 730-day ArcGIS query",
@@ -140,7 +177,9 @@ def _issuance_coverage(name: str, issuance: dict, retained: int, candidate: bool
     if name in _EXPORT_GAPS:
         return "historical_snapshot", _EXPORT_GAPS[name][0]
     if name in _LOOKUP_GAPS:
-        return "lookup_only", _LOOKUP_GAPS[name]
+        return "lookup_only", _LOOKUP_GAPS[name][0]
+    if name in _UNVERIFIED_CITY_ISSUANCE:
+        return "source_unverified", _UNVERIFIED_CITY_ISSUANCE[name][0]
     if retained:
         return "historical_snapshot", "Retained permits are searchable. Current individual issued-permit collection is unverified."
     if candidate:
@@ -182,6 +221,11 @@ def _coverage_details(name: str, statuses: list[dict], retained: int, current: i
                                          or (None, None, None))
     if name in _HISTORICAL_SOURCES and not issuance:
         gap = gap_note
+    if not issuance:
+        city_gap = _LOOKUP_GAPS.get(name) or _UNVERIFIED_CITY_ISSUANCE.get(name)
+        if city_gap:
+            issuance_url = city_gap[1]
+            next_step = "Obtain a date-bounded municipal register with individual permit numbers, issue dates, and work types."
     if scope == "district_service":
         next_step = "Check the district's service-area records and source freshness."
         issuance_url = _MSD_BUILDING
@@ -202,7 +246,7 @@ def _coverage_details(name: str, statuses: list[dict], retained: int, current: i
         else:
             next_step = "Identify the responsible building office and verify an official register with dated individual permits."
     if scope != "verified_collection":
-        local_note = _INVENTORY["notes"].get(name) if not gap_note and (name not in _MSD_SERVICE_AREAS) else None
+        local_note = _INVENTORY["notes"].get(name) if not gap_note and not issuance_url else None
         supplement = gap_note if gap_note and scope != "historical_snapshot" else local_note
         gap = f"{gap} {supplement}" if supplement else gap
         if project_sources and not issuance:
@@ -213,6 +257,7 @@ def _coverage_details(name: str, statuses: list[dict], retained: int, current: i
         "verified_collection" if scope == "verified_collection" else
         "district_service" if scope == "district_service" else
         "export_needed" if (name in _EXPORT_GAPS and (not issuance or name != DISTRICT))
+        or (not issuance and (name in _UNVERIFIED_CITY_ISSUANCE or name in _LOOKUP_GAPS))
         or any(s["source_kind"] == "agency_permit_export" for s in issuance_sources) else
         scope if scope in {"lookup_only", "not_researched"} else
         "source_unverified" if not issuance else scope
