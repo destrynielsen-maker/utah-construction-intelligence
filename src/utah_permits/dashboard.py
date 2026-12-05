@@ -19,19 +19,19 @@ def _dashboard_row(permit: Permit, current_issued_keys: set[str],
     kind = ("building_permit" if permit.has_issue_date else
             "building_application" if date_type == "application_recorded_date" else
             "planning" if raw.get("lead_stage") == "PLANNING" else "project_activity")
-    square_footage = raw.get("square_footage")
-    if square_footage is None:
-        square_footage = raw.get("square_feet")
+    area_field = "square_footage" if raw.get("square_footage") is not None else "square_feet"
+    square_footage = raw.get(area_field)
     if type(square_footage) not in (int, float) or not math.isfinite(square_footage) or square_footage < 0:
         square_footage = None
-    area_source = raw.get("square_footage_source_url")
+    area_source = raw.get("square_footage_source_url") or raw.get("field_evidence", {}).get(area_field, {}).get("source_url")
     area_scope = raw.get("square_footage_scope")
     if square_footage is not None:
-        if permit.jurisdiction == "South Salt Lake" and raw.get("work_classification") == "New medical clinic":
-            area_source = area_source or raw.get("corroborating_url")
+        if (area_field == "square_feet" and permit.jurisdiction == "South Salt Lake"
+                and raw.get("work_classification") == "New medical clinic"):
+            area_source = raw.get("corroborating_url") or area_source
             area_scope = area_scope or "Clinic area reported by VA"
         else:
-            if permit.jurisdiction == "Ogden" and raw.get("square_feet") is not None:
+            if permit.jurisdiction == "Ogden" and area_field == "square_feet":
                 area_scope = area_scope or "Total square feet on permit form"
             area_source = area_source or permit.source_url
     return {**permit.to_dict(), "record_stage": stage, "record_kind": kind,
@@ -94,7 +94,8 @@ def write_public_data(public_dir: Path, permits: list[Permit], source_status: li
                     "archived_applications": [_dashboard_row(p, set()) for p in archived_applications]}, indent=2),
         encoding="utf-8",
     )
-    write_coverage(data_dir, source_status, permits, projects, current_issued_keys, generated_at)
+    write_coverage(data_dir, source_status, permits, projects, current_issued_keys, generated_at,
+                   retained_keys=retained_issued_keys)
 
 
 def builder_rollups(permits: list[Permit], *, retained_issued_keys: set[str] | None = None) -> list[dict]:

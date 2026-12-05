@@ -86,6 +86,7 @@ def normalize_source_health(entry: dict, generated_at: str) -> dict:
         "last_success_at", "last_scheduled_issuance_attempt_at", "last_scheduled_issuance_success_at",
         "days_since_newest_permit", "freshness_threshold_days", "previous_records_seen", "record_count_change_pct",
         "cached_records", "cached_qualifying_records", "review_count", "file_sha256",
+        "last_good_scope_id", "last_good_records_seen", "last_good_issued_records_seen", "last_good_accepted_at",
     ))
     scope = entry.get("report_scope") or (
         "Agency permit register" if entry.get("source_kind") == "agency_permit_export" else _ISSUANCE_SCOPES.get(source)
@@ -93,6 +94,7 @@ def normalize_source_health(entry: dict, generated_at: str) -> dict:
     return {
         **defaults, "issuing_authority": source, "status": "unknown", "freshness_status": "unknown", "volume_status": "unknown",
         "records_seen": 0, "qualifying_records": 0, "current_issued_leads": 0,
+        "retained_issued_leads": 0, "records_accepted": 0, "issued_observation_status": "unavailable",
         "cached_data_available": False, "note": "", **entry,
         "technical_status": technical, "issued_records_seen": issued, "project_records_seen": project,
         "issuance_status": issuance, "last_issuance_success_at": last_issuance_success,
@@ -105,6 +107,8 @@ def _issuance_coverage(name: str, issuance: dict, retained: int, candidate: bool
     if issuance:
         if issuance["technical_status"] == "error" or issuance["issuance_status"] == "error":
             return "failed", "The latest issued-permit check failed. Previously verified records remain available where collected."
+        if issuance["issuance_status"] == "incomplete":
+            return "partial", "The latest issued-permit check needs reconciliation. Previously verified records remain available where collected."
         if issuance["freshness_status"] == "stale":
             return "stale", "The latest observed issue date is outside this source's freshness window."
         if issuance["verified_zero_issuance"] or (
@@ -130,6 +134,8 @@ def _issuance_coverage(name: str, issuance: dict, retained: int, candidate: bool
 def _current_count_status(coverage: str, issuance: dict, current: int) -> str:
     if coverage == "failed":
         return "failed_refresh"
+    if issuance.get("issuance_status") == "incomplete":
+        return "incomplete_refresh"
     if coverage == "stale":
         return "stale"
     if current:
@@ -225,7 +231,7 @@ def planning_collectors() -> list[PlanningNoticeCollector]:
 
 
 def write_coverage(data_dir: Path, source_status: list[dict], permits: list[Permit], projects: list[Permit],
-                   current_keys: set[str], generated_at: str) -> None:
+                   current_keys: set[str], generated_at: str, *, retained_keys: set[str] | None = None) -> None:
     health = defaultdict(list)
     for entry in source_status:
         normalized = normalize_source_health(entry, generated_at)
@@ -246,6 +252,7 @@ def write_coverage(data_dir: Path, source_status: list[dict], permits: list[Perm
         if permit.key in current_keys:
             current_by_type[permit.jurisdiction][permit.classification] += 1
     current = Counter(p.jurisdiction for p in permits if p.key in current_keys)
+    retained = Counter(p.jurisdiction for p in permits if retained_keys and p.key in retained_keys)
     activity = Counter(p.jurisdiction for p in projects)
     rows = []
     authorities = {
@@ -262,7 +269,8 @@ def write_coverage(data_dir: Path, source_status: list[dict], permits: list[Perm
             )
             rows.append({
                 "name": name, "type": authority_type, "counties": counties,
-                "issued_records": issued[name], "current_issued": current[name], "planning_records": activity[name],
+                "issued_records": issued[name], "current_issued": current[name],
+                "retained_current_issued": retained[name], "planning_records": activity[name],
                 "issued_by_type": dict(issued_by_type[name]), "current_by_type": dict(current_by_type[name]),
                 "observed_permit_types": dict(agency_permit_types[name]),
                 "latest_issuance": max(filter(None, [latest.get(name), *(s.get("newest_permit_date") for s in statuses)]), default=None),

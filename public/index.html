@@ -47,7 +47,7 @@
       <input id="search" type="search" aria-label="Search construction records" placeholder="Search projects or permits…">
       <select id="classification" aria-label="Project category"><option value="">All categories</option><option value="MULTIFAMILY">Multifamily</option><option value="SINGLE_FAMILY">Single family</option><option value="COMMERCIAL">Commercial</option></select>
       <select id="jurisdiction" aria-label="Jurisdiction"><option value="">All jurisdictions</option></select>
-      <select id="recordScope" aria-label="Record stage"><option value="all" selected>All records</option><option value="current">Current issued permits</option><option value="issued">Current and historical issuance</option><option value="closed">Inactive and completed</option><option value="project">Other construction activity</option></select>
+      <select id="recordScope" aria-label="Record stage"><option value="all" selected>All records</option><option value="current">Current issued permits</option><option value="fresh">Current issued · recent source checks</option><option value="issued">Current and historical issuance</option><option value="closed">Inactive and completed</option><option value="project">Other construction activity</option></select>
       <select id="days" aria-label="Record date range"><option value="0" selected>All dates</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last year</option></select>
       <select id="minScore" aria-label="Minimum score"><option value="0">Any score</option><option value="20">Score 20+</option><option value="30">Score 30+</option><option value="40">Score 40+</option><option value="50">Score 50+</option></select>
     </div>
@@ -199,6 +199,7 @@ function sortBy(key){
 }
 function stageBadge(p){
   if(p.record_stage==='project') return '<small class="badge badge-review">Project activity</small>';
+  if(p.current_collection && p.retained_issuance) return '<small class="badge badge-retained">Issued · stale source</small>';
   if(p.current_collection) return '<small class="badge badge-issued">Issued · current</small>';
   const label=p.record_stage==='completed'?'Issued · completed':p.record_stage==='inactive'?'Issued · inactive':'Issued · historical';
   return `<small class="badge">${label}</small>`;
@@ -213,8 +214,9 @@ function showIssuerCoverage(jurisdiction){
   const scope=document.querySelector('#issuerCoverageScope');
   const gap=document.querySelector('#issuerCoverageGap');
   title.textContent=report?.issuance_label ? `${jurisdiction} · ${report.issuance_label}` : jurisdiction;
+  const retained=report?.retained_current_issued ? ` (${report.retained_current_issued} retained from earlier checks)` : '';
   counts.textContent=report
-    ? `${report.current_issued} current issued leads within 90 days · ${report.issued_records} tracked permits with issuance evidence · ${report.planning_records} planning or project records`
+    ? `${report.current_issued} current issued leads within 90 days${retained} · ${report.issued_records} tracked permits with issuance evidence · ${report.planning_records} planning or project records`
     : '';
   const checked=report?.last_issuance_success_at?.slice(0,10);
   const details=[report?.report_scope,report?.latest_issuance&&`Latest official issue date observed ${report.latest_issuance}`,checked&&`Last successful permit check ${checked}`];
@@ -222,10 +224,12 @@ function showIssuerCoverage(jurisdiction){
   gap.textContent=report ? [report.gap,report.next_step].filter(Boolean).join(' ') : 'Issued-permit coverage details could not be loaded.';
 }
 function emptyResultsMessage(jurisdiction,scope){
-  if(!jurisdiction || scope!=='current') return 'No records match these filters.';
+  if(!jurisdiction || !['current','fresh'].includes(scope)) return 'No records match these filters.';
   const report=issuerCoverage.get(jurisdiction);
+  if(scope==='fresh' && report?.retained_current_issued) return 'No permits backed by a recent successful source check match. Use the current issued filter to include retained records.';
   switch(report?.current_count_status){
     case 'failed_refresh': return 'The latest permit refresh failed. Use the issuance history filter to review available records.';
+    case 'incomplete_refresh': return 'The latest permit refresh returned incomplete results. Use the issuance history filter to review available records.';
     case 'stale': return 'The latest permit report is overdue. Use the issuance history filter to review available records.';
     case 'verified_zero': return 'The verified reporting period contains no qualifying issued permits.';
     case 'no_qualifying_rows': return 'The checked records include no current permits that qualify for this dashboard.';
@@ -259,7 +263,7 @@ function render(){
     if(q && !hay.includes(q)) return false;
     if(cls && p.classification!==cls) return false;
     if(jur && p.jurisdiction!==jur) return false;
-    const visible=scope==='all'||(scope==='current'?p.current_collection:scope==='closed'?['inactive','completed'].includes(p.record_stage):p.record_stage===scope);
+    const visible=scope==='all'||(scope==='current'?p.current_collection:scope==='fresh'?p.current_collection&&!p.retained_issuance:scope==='closed'?['inactive','completed'].includes(p.record_stage):p.record_stage===scope);
     if(!visible) return false;
     if(cutoff && (!issued || issued<cutoff)) return false;
     if(issuedFrom && (!issued || issued<issuedFrom)) return false;
@@ -297,7 +301,7 @@ function render(){
 }
 function exportCsv(){
   const fields=['permit_number','record_stage','current_collection','issued_date','jurisdiction','address','permit_type','classification','contractor','units','valuation','score','source_url','construction_type','construction_type_source_url','agency_permit_url','key','work_description','status','application_date','inspection_date','completion_date','square_footage','source_observed_at',
-    'project_name','contractor_role','record_kind','activity_date','activity_date_type','square_footage_scope','square_footage_source_url'];
+    'project_name','contractor_role','record_kind','activity_date','activity_date_type','square_footage_scope','square_footage_source_url','retained_issuance'];
   const quote=value=>{
     const field=String(value??'');
     const safe=typeof value!=='number'&&/^[\s]*[=+\-@]|^[\t\r\n]/.test(field)?"'"+field:field;
@@ -342,7 +346,7 @@ async function boot(){
   const query=new URLSearchParams(location.search);
   const agency=document.querySelector('#jurisdiction');
   if([...agency.options].some(option=>option.value===query.get('jurisdiction'))) agency.value=query.get('jurisdiction');
-  if(query.get('scope')==='current') document.querySelector('#recordScope').value='current';
+  if(['current','fresh'].includes(query.get('scope'))) document.querySelector('#recordScope').value=query.get('scope');
   ['search','issuedFrom','issuedTo','maxScore','minUnits','minValuation','maxValuation'].forEach(id=>document.querySelector('#'+id).addEventListener('input',render));
   ['classification','jurisdiction','recordScope','days','minScore'].forEach(id=>document.querySelector('#'+id).addEventListener('change',render));
   document.querySelector('#resetFilters').addEventListener('click',resetFilters);

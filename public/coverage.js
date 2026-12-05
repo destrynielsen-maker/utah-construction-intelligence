@@ -11,6 +11,7 @@ async function showCoverage() {
     no_qualifying_rows: 'Observed permits did not meet the current feed rules',
     no_collected_rows: 'The source returned no individual permit rows',
     failed_refresh: 'The latest permit check failed',
+    incomplete_refresh: 'The latest permit check needs reconciliation',
     stale: 'The latest issue date is outside the freshness window',
     verified_zero: 'Officially verified zero in the stated period',
     unverified: 'Current issuance unverified',
@@ -82,9 +83,11 @@ async function showCoverage() {
       const current = tr.insertCell();
       const params = new URLSearchParams({jurisdiction: row.name});
       if (row.current_issued) {
-        const retained = ['failed_refresh', 'stale'].includes(row.current_count_status);
-        link(current, `${row.current_issued} ${retained ? 'retained in the current window' : 'current issued records'}`, './?' + params + '&scope=current');
-        if (retained) detail(current, countLabels[row.current_count_status]);
+        link(current, `${row.current_issued} current issued records`, './?' + params + '&scope=current');
+        if (row.retained_current_issued) detail(current, `${row.retained_current_issued} retained from earlier checks`);
+        if (['failed_refresh', 'incomplete_refresh', 'stale'].includes(row.current_count_status)) {
+          detail(current, countLabels[row.current_count_status]);
+        }
       } else {
         current.textContent = countLabels[row.current_count_status] || 'Current issuance unverified';
       }
