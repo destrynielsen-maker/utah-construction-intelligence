@@ -2,7 +2,7 @@
 
 A browser-accessible construction lead feed built from public Utah building-permit sources.
 
-**MVP sources:** Provo, Orem, and Summit County.
+The dashboard publishes qualifying individual records from official municipal, county, and service-district sources. Utah coverage shows active collections, retained issuance, planning and application coverage, and gaps by legal issuer. GitHub Actions checks sources four times daily, with per-source polling intervals. [Live dashboard](https://destrynielsen-maker.github.io/utah-construction-intelligence/) · [Utah coverage](https://destrynielsen-maker.github.io/utah-construction-intelligence/coverage.html)
 
 **Primary lead categories:**
 
