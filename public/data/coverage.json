@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T19:30:44+00:00",
+  "generated_at": "2026-12-05T19:37:34+00:00",
   "jurisdictions": [
     {
       "name": "Beaver County",
@@ -59,11 +59,11 @@
     {
       "name": "Davis County",
       "type": "county",
-      "source_status": null,
+      "source_status": "stale",
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1340.html",
       "issued_records": 0,
       "current_issued": 0,
-      "planning_records": 0,
+      "planning_records": 1,
       "latest_issuance": null,
       "gap": "Individual municipal sources are tracked separately. County issued-permit feed still needs verification."
     },
@@ -246,13 +246,13 @@
     {
       "name": "Tooele County",
       "type": "county",
-      "source_status": null,
+      "source_status": "healthy",
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/107.html",
       "issued_records": 0,
       "current_issued": 0,
-      "planning_records": 0,
+      "planning_records": 1,
       "latest_issuance": null,
-      "gap": null
+      "gap": "Official planning and parcel-specific staff reports are tracked. A public issued-permit feed remains unverified."
     },
     {
       "name": "Uintah County",
@@ -268,11 +268,11 @@
     {
       "name": "Utah County",
       "type": "county",
-      "source_status": null,
-      "source_url": "https://maps.utahcounty.gov/arcgis/rest/services/CommunityDev-Fire/Building_Permits/MapServer",
+      "source_status": "healthy",
+      "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1711.html",
       "issued_records": 0,
       "current_issued": 0,
-      "planning_records": 0,
+      "planning_records": 1,
       "latest_issuance": null,
       "gap": "The county permit GIS was not available for anonymous collection. Municipal coverage is listed separately."
     },
@@ -290,11 +290,11 @@
     {
       "name": "Washington County",
       "type": "county",
-      "source_status": null,
+      "source_status": "healthy",
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/701.html",
       "issued_records": 0,
       "current_issued": 0,
-      "planning_records": 0,
+      "planning_records": 1,
       "latest_issuance": null,
       "gap": "County land-use notices are listed. A dated, individual issued-permit feed still needs verification."
     },
@@ -620,11 +620,11 @@
     {
       "name": "Cedar City",
       "type": "municipality",
-      "source_status": null,
+      "source_status": "healthy",
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/431.html",
       "issued_records": 0,
       "current_issued": 0,
-      "planning_records": 0,
+      "planning_records": 2,
       "latest_issuance": null,
       "gap": "Official planning notices are available. A public issued-permit feed remains unverified."
     },
@@ -2292,13 +2292,13 @@
     {
       "name": "Park City",
       "type": "municipality",
-      "source_status": null,
+      "source_status": "healthy",
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1860.html",
       "issued_records": 0,
       "current_issued": 0,
-      "planning_records": 0,
+      "planning_records": 9,
       "latest_issuance": null,
-      "gap": "Park City issues separately from Summit County. The individual record source remains unverified."
+      "gap": "Official planning notices are tracked separately from Summit County permits. A public issued-permit feed remains unverified."
     },
     {
       "name": "Parowan",
@@ -2580,11 +2580,11 @@
       "type": "municipality",
       "source_status": "healthy",
       "source_url": "https://www.slc.gov/planning/public-meetings/open-houses/",
-      "issued_records": 0,
+      "issued_records": 6,
       "current_issued": 0,
       "planning_records": 15,
-      "latest_issuance": null,
-      "gap": "Individual permits can be researched in Accela. The checked GIS issue records end in February 2025."
+      "latest_issuance": "2024-12-20",
+      "gap": "Planning and six verified archival building permits. Current individual permits can be researched in Accela."
     },
     {
       "name": "Sandy",
