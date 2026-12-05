@@ -102,6 +102,8 @@ def _source_specific_classification(p: Permit) -> tuple[str, bool, str] | None:
         return "OTHER", False, "HIGH"
 
     if source == "provo":
+        if not p.has_issue_date:
+            return "OTHER", False, "HIGH"
         negative = (
             "remodel", "alteration", "addition", "tenant", "repair", "roof", "solar",
             "siding", "electrical", "mechanical", "plumbing", "sign", "demolition",

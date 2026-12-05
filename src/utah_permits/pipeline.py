@@ -233,12 +233,17 @@ def _successful_source_status(
     issued = [permit for permit in result.permits if permit.has_issue_date]
     projects = [permit for permit in result.permits if not permit.has_issue_date]
     dates = [value for value in _valid_dates(issued) if value <= as_of.isoformat()]
+    issuance_error = getattr(result, "issuance_error", None)
     project_activity = _project_activity_dates(projects)
     newest = max(dates) if dates else None
     oldest = min(dates) if dates else None
     freshness_status, age_days, threshold = _freshness(result.source, newest, as_of)
     latest_project = project_activity["latest_project_date"]
-    if not issued and latest_project:
+    if issuance_error:
+        newest = (previous or {}).get("newest_permit_date")
+        oldest = (previous or {}).get("oldest_permit_date")
+        freshness_status, age_days, threshold = _freshness(result.source, newest, as_of)
+    elif not issued and latest_project:
         freshness_status, _, _ = _freshness(result.source, latest_project, as_of)
     scope_id = getattr(result, "scope_id", None)
     previous_scope = (previous or {}).get("scope_id")
@@ -249,7 +254,9 @@ def _successful_source_status(
     )
     volume_status, change_pct = _volume_health(records_seen, previous_count)
 
-    if records_seen == 0:
+    if issuance_error:
+        status = "degraded"
+    elif records_seen == 0:
         status = "no_data"
     elif freshness_status == "stale":
         status = "stale"
@@ -278,6 +285,11 @@ def _successful_source_status(
         "records_seen": records_seen,
         "qualifying_records": qualified_count,
         "issued_records_seen": len(issued),
+        "issuance_status": "error" if issuance_error else "ok" if dates else "unavailable",
+        "last_issuance_success_at": generated_at if dates else (
+            (previous or {}).get("last_issuance_success_at") or
+            ((previous or {}).get("last_success_at") if (previous or {}).get("issued_records_seen") else None)
+        ),
         "project_records_seen": len(projects),
         "newest_permit_date": newest,
         "oldest_permit_date": oldest,
@@ -306,9 +318,9 @@ def _failed_source_status(
     project_activity = _project_activity_dates([permit for permit in cached if not permit.has_issue_date])
     cached_dates = [value for value in _valid_dates([permit for permit in cached if permit.has_issue_date])
                     if value <= as_of.isoformat()]
-    previous_issuance = previous if previous and previous.get("issued_records_seen") else {}
-    newest = max(cached_dates, default=previous_issuance.get("newest_permit_date"))
-    oldest = min(cached_dates, default=previous_issuance.get("oldest_permit_date"))
+    previous_issuance = previous or {}
+    newest = max(filter(None, [*cached_dates, previous_issuance.get("newest_permit_date")]), default=None)
+    oldest = min(filter(None, [*cached_dates, previous_issuance.get("oldest_permit_date")]), default=None)
     freshness_status, age_days, threshold = _freshness(collector.name, newest, as_of)
     last_success = (previous or {}).get("last_success_at")
     cached_available = bool(cached or last_success)
@@ -343,6 +355,10 @@ def _failed_source_status(
         "record_count_change_pct": None,
         "last_attempt_at": generated_at,
         "last_success_at": last_success,
+        "issuance_status": "error" if newest else "unavailable",
+        "last_issuance_success_at": previous_issuance.get("last_issuance_success_at") or (
+            last_success if previous_issuance.get("issued_records_seen") else None
+        ),
         "cached_data_available": cached_available,
         "source_url": getattr(
             collector,
