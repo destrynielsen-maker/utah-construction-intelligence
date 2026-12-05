@@ -27,13 +27,13 @@
 
 .cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
 .card { padding: 16px; }
-.card .label { color: var(--muted); font-size: .9375rem; }
+.card .label { color: var(--muted); font-size: .9375rem; overflow-wrap: anywhere; }
 .card .value { font-size: 1.5rem; font-weight: 700; margin-top: 4px; overflow-wrap: anywhere; }
 .filters { display: grid; grid-template-columns: 1.3fr repeat(5, minmax(0, .7fr)); gap: 10px; }
 .advanced { margin-top: 10px; }
-.advanced summary { display: list-item; padding-block: .375rem; cursor: pointer; font-weight: 600; color: var(--link); }
+.advanced summary { display: list-item; padding-block: .375rem; cursor: pointer; font-weight: 600; color: var(--link); overflow-wrap: anywhere; }
 .advanced-filters { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: end; gap: 10px; margin-top: .5rem; }
-.advanced-filters label { min-width: 0; font-size: .875rem; font-weight: 600; }
+.advanced-filters label { min-width: 0; font-size: .875rem; font-weight: 600; overflow-wrap: anywhere; }
 .advanced-filters input { display: block; margin-top: .25rem; }
 :is(#construction-records, .rss-feeds) > summary { cursor: pointer; font-weight: 700; }
 #construction-records > summary h2 { display: inline; margin: 0; font-size: 1.125rem; }
@@ -48,6 +48,9 @@
 .results-tools details { width: 100%; }
 .results-header { margin: .25rem 0 .5rem; }
 .results-toolbar { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.issuer-coverage { border: 1px solid var(--line); border-radius: .5rem; padding: .75rem; margin: .5rem 0 1rem; }
+.issuer-coverage p { margin: .3rem 0; }
+.issuer-coverage p:empty { display: none; }
 .mobile-sort { display: none; }
 #permit-results th { padding: .2rem; }
 #permit-results th:last-child { min-width: 9.25rem; }

@@ -23,6 +23,6 @@ Does your agency already publish or distribute this file on a recurring basis? I
 
 ## Fees and file handoff
 
-The state portal lists $5 for the first five records, $1.05 per additional record, or $4,000 for the full list with daily or weekly updates. It warns of incomplete submissions and delays of two to four weeks. Review any quote and reuse terms before authorizing a purchase. [Utah state building-permit order page](https://secure.utah.gov/datarequest/buildingpermits/index.html)
+Utah List Service lists the full building-permit feed at **$4,000 per month** for subscribers. It lists searches at $5 for the first five records and $1.05 per additional record. The order page describes daily or weekly updates and warns that agency submissions can be incomplete or arrive two to four weeks after issuance. Review a current written quote, a usable sample, and the reuse terms before authorizing a purchase. [Utah List Service pricing](https://secure.utah.gov/datarequest/index.html) · [Building-permit order page](https://secure.utah.gov/datarequest/buildingpermits/index.html)
 
 Provide the original agency file, its publication or receipt date, the agency landing page or download URL, any field definitions, and any reuse terms. The import procedure is in [Agency permit registers](AGENCY_PERMIT_REGISTERS.md).

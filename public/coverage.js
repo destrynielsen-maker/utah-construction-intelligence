@@ -6,9 +6,44 @@ async function showCoverage() {
   const county = document.querySelector('#county');
   const type = document.querySelector('#type');
   const scope = document.querySelector('#scope');
-  const statusLabels = {live: 'Live issuance', partial: 'Partial coverage', export_needed: 'Agency export needed', source_unavailable: 'Source unavailable'};
   const typeLabels = {SINGLE_FAMILY: 'single family', MULTIFAMILY: 'multifamily', COMMERCIAL: 'commercial'};
+  const countLabels = {
+    no_qualifying_rows: 'Observed permits did not meet the current feed rules',
+    no_collected_rows: 'The source returned no individual permit rows',
+    failed_refresh: 'The latest permit check failed',
+    stale: 'The latest issue date is outside the freshness window',
+    verified_zero: 'Officially verified zero in the stated period',
+    unverified: 'Current issuance unverified',
+  };
+  const projectLabels = {
+    available: 'Planning or project activity available',
+    check_failed: 'Latest project check failed',
+    no_records: 'No project rows collected',
+    not_collected: 'Planning and activity are outside collection scope',
+  };
   const labels = [...document.querySelectorAll('thead th')].map(cell => cell.textContent);
+  const timestamp = new Intl.DateTimeFormat('en-US', {
+    dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/Denver',
+  });
+  const issuer = new URLSearchParams(location.search).get('jurisdiction');
+  if (issuer) search.value = issuer;
+
+  function detail(cell, text, className) {
+    if (!text) return;
+    const small = document.createElement('small');
+    small.textContent = text;
+    if (className) small.className = className;
+    cell.append(small);
+  }
+
+  function link(cell, name, href) {
+    if (!href?.startsWith('https://') && !href?.startsWith('./?') && !href?.startsWith('planning.html?')) return;
+    const anchor = document.createElement('a');
+    anchor.href = href;
+    anchor.textContent = name;
+    cell.append(anchor);
+  }
+
   for (const row of jurisdictions.filter(row => row.type === 'county')) {
     county.add(new Option(row.name, row.name));
   }
@@ -20,53 +55,60 @@ async function showCoverage() {
       switch (scope.value) {
         case 'history': return row.issued_records > 0;
         case 'planning': return row.planning_records > 0;
-        default: return !scope.value || row.coverage_status === scope.value;
+        case 'export_needed': return [row.acquisition_status, row.coverage_status].includes('export_needed');
+        default: return !scope.value || row.issuance_coverage === scope.value;
       }
     });
-    document.querySelector('#count').textContent = `${rows.length} of ${jurisdictions.length} jurisdictions`;
+    document.querySelector('#count').textContent = `${rows.length} of ${jurisdictions.length} jurisdiction entries`;
     const rendered = rows.map(row => {
       const tr = document.createElement('tr');
       tr.setAttribute('role', 'row');
-      const status = statusLabels[row.coverage_status] || (row.current_issued ? 'Live issuance' : 'Partial coverage');
       tr.insertCell().textContent = row.name;
-      tr.insertCell().textContent = status;
-      for (const [count, path] of [[row.current_issued, './'], [row.planning_records, 'planning.html']]) {
-        const cell = tr.insertCell();
-        if (count) {
-          const link = document.createElement('a');
-          const parameters = new URLSearchParams({jurisdiction: row.name});
-          if (path === './') parameters.set('scope', 'current');
-          link.href = path + '?' + parameters;
-          link.textContent = count;
-          cell.append(link);
-        } else {
-          cell.textContent = '0';
-        }
+      const issuance = tr.insertCell();
+      issuance.textContent = row.issuance_label || (row.current_issued ? 'Issuance source checked' : 'Current issuance unverified');
+      detail(issuance, row.gap, 'secondary');
+      detail(issuance, row.report_scope);
+      if (row.verified_coverage_start && row.verified_coverage_end) {
+        detail(issuance, `Verified period ${row.verified_coverage_start} through ${row.verified_coverage_end}`);
+      } else if (row.observed_issuance_start && row.observed_issuance_end) {
+        detail(issuance, `Observed issue dates ${row.observed_issuance_start} through ${row.observed_issuance_end}`);
+      } else if (row.latest_issuance) {
+        detail(issuance, `Latest retained issue date ${row.latest_issuance}`);
       }
-      if (row.latest_issuance) {
-        const date = document.createElement('small');
-        date.textContent = `Latest issue date ${row.latest_issuance}`;
-        tr.cells[1].append(date);
+      if (row.last_issuance_success_at) {
+        detail(issuance, `Last successful permit check ${timestamp.format(new Date(row.last_issuance_success_at))} Mountain Time`);
+      }
+      detail(issuance, row.next_step, 'secondary');
+      const current = tr.insertCell();
+      const params = new URLSearchParams({jurisdiction: row.name});
+      if (row.current_issued) {
+        const retained = ['failed_refresh', 'stale'].includes(row.current_count_status);
+        link(current, `${row.current_issued} ${retained ? 'retained in the current window' : 'current issued records'}`, './?' + params + '&scope=current');
+        if (retained) detail(current, countLabels[row.current_count_status]);
+      } else {
+        current.textContent = countLabels[row.current_count_status] || 'Current issuance unverified';
       }
       if (row.issued_records) {
-        const counts = document.createElement('small');
         const details = Object.entries(row.issued_by_type || {}).map(([kind, count]) => `${count} ${typeLabels[kind] || kind}`);
-        counts.textContent = `${row.issued_records} tracked issued permits${details.length ? ' · ' + details.join(', ') : ''}`;
-        tr.cells[1].append(counts);
+        detail(current, `${row.issued_records} retained issued records${details.length ? ' · ' + details.join(', ') : ''}`);
       }
-      if (row.gap) {
-        const report = document.createElement('small');
-        report.textContent = row.gap;
-        report.className = 'secondary';
-        tr.cells[1].append(report);
+      const planning = tr.insertCell();
+      if (row.planning_records) {
+        link(planning, `${row.planning_records} published project records`, 'planning.html?' + params);
+        if (row.planning_status === 'check_failed') detail(planning, projectLabels.check_failed);
+      } else {
+        planning.textContent = row.planning_status === 'available'
+          ? 'Project source available. No rows in the published view.'
+          : projectLabels[row.planning_status] || 'Project availability unverified';
       }
-      const linkCell = tr.insertCell();
-      if (row.source_url?.startsWith('https://')) {
-        const link = document.createElement('a');
-        link.href = row.source_url;
-        link.textContent = row.source_status ? 'Agency source' : 'Source to verify';
-        linkCell.append(link);
+      const links = tr.insertCell();
+      if (row.issuance_source_url) link(links, row.access_method === 'lookup_only' ? 'Agency permit lookup' : 'Building records source', row.issuance_source_url);
+      if (row.planning_source_url && row.planning_source_url !== row.issuance_source_url) {
+        const item = document.createElement('div');
+        link(item, 'Agency project source', row.planning_source_url);
+        links.append(item);
       }
+      if (!row.issuance_source_url && !row.planning_source_url) link(links, 'Agency source to verify', row.source_url);
       [...tr.cells].forEach((cell, index) => {
         cell.dataset.label = labels[index];
         cell.setAttribute('role', 'cell');

@@ -14,7 +14,7 @@
 <header class="site-header">
   <div>
     <h1>Utah jurisdiction coverage</h1>
-    <p class="muted">Filter by county to see its county, municipal and district agencies. Counts reflect the new-build permits tracked here.</p>
+    <p class="muted">Filter by county to see county, municipal and district entries. Report scope and date ranges describe the sources checked. Counts show published records.</p>
     <nav aria-label="Dashboard sections">
       <a href="./">Utah permit dashboard</a>
       <a href="planning.html">Planning and project activity</a>
@@ -36,11 +36,26 @@
       <label>Jurisdiction <input id="name" type="search" placeholder="Search city, county or district"></label>
       <label>County <select id="county"><option value="">All counties</option></select></label>
       <label>Agency type <select id="type"><option value="">All agencies</option><option value="county">Counties</option><option value="municipality">Municipalities</option><option value="district">Service districts</option></select></label>
-      <label>Coverage <select id="scope"><option value="">All coverage</option><option value="live">Live issuance</option><option value="partial">Partial coverage</option><option value="export_needed">Agency export needed</option><option value="source_unavailable">Source unavailable</option><option value="history">Issued permit history</option><option value="planning">Planning activity</option></select></label>
+      <label>Coverage
+        <select id="scope">
+          <option value="">All coverage</option>
+          <option value="verified_collection">Issuance source checked</option>
+          <option value="partial">Limited issuance collection</option>
+          <option value="stale">Issuance report overdue</option>
+          <option value="failed">Issuance check failed</option>
+          <option value="historical_snapshot">Historical issuance only</option>
+          <option value="lookup_only">Individual permit lookup only</option>
+          <option value="export_needed">Agency export needed</option>
+          <option value="source_unverified">Issued-permit source unverified</option>
+          <option value="not_researched">Source research pending</option>
+          <option value="history">With issued-permit history</option>
+          <option value="planning">With published planning activity</option>
+        </select>
+      </label>
     </div>
     <p id="count" class="muted" aria-live="polite">Loading coverage…</p>
     <div class="table-wrap stacked-table" role="region" aria-label="Jurisdiction coverage" tabindex="0"><table role="table">
-      <thead><tr><th scope="col">Agency</th><th scope="col">Coverage</th><th scope="col">Current issued leads</th><th scope="col">Planning records</th><th scope="col">Official source</th></tr></thead>
+      <thead><tr><th scope="col">Agency</th><th scope="col">Issued-permit coverage</th><th scope="col">Published issued records</th><th scope="col">Planning and activity</th><th scope="col">Official sources</th></tr></thead>
       <tbody id="coverage" role="rowgroup"></tbody>
     </table></div>
   </section>

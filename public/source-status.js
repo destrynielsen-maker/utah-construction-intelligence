@@ -17,31 +17,37 @@ async function loadSourceStatus() {
     return node;
   }
 
-  function presentation(source) {
+  function presentation(source, permits) {
     if (source.technical_status === 'error' || source.status === 'error') {
-      return ['blocked', 'Source unavailable', source.cached_records
+      return ['blocked', 'Latest check failed', source.cached_data_available
         ? 'The latest check failed. Earlier records are kept.' : 'The latest check could not reach or read this source.'];
     }
     if (source.issuance_status === 'error') {
-      return ['limited', 'Permit collection failed', 'The permit report could not be read. Earlier permits are kept and project activity can still update.'];
+      return ['limited', 'Permit check failed', 'Earlier permits remain searchable. The project source may have a newer successful check.'];
+    }
+    if (source.verified_zero_issuance) {
+      return ['good', 'Verified zero issuance', 'The official source confirmed zero issued permits for the verified period.'];
     }
     if (source.status === 'no_data') {
-      return ['limited', 'No matching activity', 'The source responded. The latest check found no qualifying entries for this source.'];
+      return ['limited', 'No collected rows', 'The check returned an empty set for the collection scope.'];
     }
     if (source.status === 'stale') {
-      return source.newest_permit_date
-        ? ['limited', 'Permit report delayed', 'The latest official issue date is older than expected. These permits are outside the current feed.']
+      return permits
+        ? ['limited', 'Permit report overdue', 'The latest observed issue date is outside the source’s freshness window. Earlier records are kept.']
         : ['limited', 'Older project activity', 'The source responded. Its latest dated project activity is older than expected.'];
     }
     if (['warning', 'degraded'].includes(source.status)) {
-      return ['limited', 'Limited coverage', 'The source reported fewer records than expected.'];
+      return ['limited', 'Limited collection', 'The number of observed records needs a completeness check.'];
     }
-    return source.issued_records_seen
-      ? ['good', 'Collecting permits', 'The source reports individual building permit issue dates.']
-      : ['good', 'Collecting project activity', 'This source tracks planning, development, or construction activity.'];
+    if (permits && !source.issued_records_seen) {
+      return ['limited', 'Issuance unverified', 'The check yielded no individual issued permit rows.'];
+    }
+    return permits
+      ? ['good', 'Permit check succeeded', 'The check found dated individual permit records for this collection scope.']
+      : ['good', 'Project check succeeded', 'This collection covers planning, development, or construction activity.'];
   }
 
-  function sourceCard(source, level, label, explanation) {
+  function sourceCard(source, permits, attempted, level, label, explanation) {
     const card = element('article', '', 'source-card');
     card.dataset.level = level;
     card.dataset.source = source.source;
@@ -51,8 +57,21 @@ async function loadSourceStatus() {
     identity.append(heading, element('p', explanation));
 
     const facts = element('dl', '', 'source-facts');
-    const entries = [];
-    if (source.newest_permit_date) entries.push(['Latest permit issue', displayDate(source.newest_permit_date)]);
+    const kindLabels = {
+      issued_permits: 'Issued permits', project_activity: 'Planning and project activity', building_applications: 'Building applications',
+    };
+    const kinds = source.record_kinds || [permits ? 'issued_permits' : 'project_activity'];
+    const checks = {ok: 'Succeeded', error: 'Failed'};
+    const entries = [
+      ['Scope', kinds.map(kind => kindLabels[kind] || kind).join(', ')],
+      ['Technical check', checks[source.technical_status] || 'Unverified'],
+      ['This publication', attempted ? 'Source checked' : 'Prior check reused'],
+    ];
+    if (source.report_scope) entries.push(['Collection scope', source.report_scope]);
+    if (source.verified_coverage_start && source.verified_coverage_end) {
+      entries.push(['Verified issue period', `${displayDate(source.verified_coverage_start)} through ${displayDate(source.verified_coverage_end)}`]);
+    }
+    if (source.newest_permit_date) entries.push(['Latest observed issue date', displayDate(source.newest_permit_date)]);
     if (source.last_issuance_success_at) entries.push(['Last successful permit check', displayDate(source.last_issuance_success_at, true)]);
     if (source.last_scheduled_issuance_success_at) entries.push(['Last successful scheduled permit check', displayDate(source.last_scheduled_issuance_success_at, true)]);
     if (source.source_observed_on) entries.push(['Agency export date', displayDate(source.source_observed_on)]);
@@ -60,13 +79,22 @@ async function loadSourceStatus() {
     if (source.latest_construction_date && source.latest_construction_date !== source.latest_project_date) {
       entries.push(['Latest construction update', displayDate(source.latest_construction_date)]);
     }
-    if (source.issued_records_seen || source.newest_permit_date) entries.push(['Current issued leads', (source.current_issued_leads || 0).toLocaleString()]);
-    if (source.project_snapshot_date) entries.push(['Project list checked', displayDate(source.project_snapshot_date)]);
+    if (permits) {
+      const active = source.current_issued_leads || 0;
+      const value = active ? active.toLocaleString() :
+        source.technical_status === 'error' || source.issuance_status === 'error' ? 'Latest permit check failed' :
+        source.verified_zero_issuance ? 'Zero in the verified period' :
+        source.status === 'stale' ? 'Source report overdue' :
+        source.issued_records_seen ? 'No rows matched current feed rules' : 'No individual issue rows collected';
+      entries.push(['Published current issued records', value]);
+    }
+    if (source.project_snapshot_date) entries.push(['Project list snapshot', displayDate(source.project_snapshot_date)]);
     entries.push(['Last source check', displayDate(source.last_attempt_at, true)]);
     if (source.technical_status === 'error') {
       entries.push(['Last successful check', displayDate(source.last_success_at, true)]);
+      if (source.cached_records) entries.push(['Retained records', source.cached_records.toLocaleString()]);
     } else {
-      entries.push(['Official entries checked', (source.records_seen || 0).toLocaleString()]);
+      entries.push(['Rows from the last check', (source.records_seen || 0).toLocaleString()]);
     }
     for (const [key, value] of entries) {
       const cell = element('div');
@@ -98,26 +126,25 @@ async function loadSourceStatus() {
     const refreshed = displayDate(report.generated_at, true);
     checked.textContent = refreshed ? `Dashboard refreshed ${refreshed} Mountain Time.` : 'Dashboard refresh time unavailable.';
     const groups = {
-      blocked: ['Unavailable', 'The last check failed.', []],
-      limited: ['Limited or delayed', 'The source responded with older, fewer, or no matching entries.', []],
-      good: ['Working', 'Sources checked successfully for permits or project activity.', []],
+      permits: ['Issued-permit sources', []],
+      projects: ['Planning and project sources', []],
     };
     for (const source of [...(report.sources || [])].sort((a, b) => a.source.localeCompare(b.source))) {
-      const [level, label, explanation] = presentation(source);
-      groups[level][2].push(sourceCard(source, level, label, explanation));
+      const permits = source.record_kinds?.includes('issued_permits') ?? Boolean(source.issued_records_seen || source.newest_permit_date);
+      const attempted = source.attempted_in_publication ?? source.last_attempt_at === report.generated_at;
+      const [level, label, explanation] = presentation(source, permits);
+      groups[permits ? 'permits' : 'projects'][1].push(sourceCard(source, permits, attempted, level, label, explanation));
     }
-    for (const [level, [title, description, cards]] of Object.entries(groups)) {
+    for (const [key, [title, cards]] of Object.entries(groups)) {
       const group = element('details', '', 'source-group');
-      group.dataset.level = level;
-      group.open = cards.length > 0 && level !== 'good';
+      group.open = key === 'permits';
       const summary = element('summary', title);
-      summary.append(element('span', `${cards.length} sources`, 'group-count'), element('span', description, 'group-description'));
+      summary.append(element('span', `${cards.length} sources`, 'group-count'));
       const list = element('div', '', 'source-list');
       list.append(...(cards.length ? cards : [element('p', 'No sources in this group.', 'muted')]));
       group.append(summary, list);
       target.appendChild(group);
     }
-    if (!target.querySelector('details[open]')) target.querySelector('[data-level="good"]').open = true;
   } catch {
     checked.textContent = 'Source status could not be loaded.';
   }

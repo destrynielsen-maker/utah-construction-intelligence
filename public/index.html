@@ -34,12 +34,12 @@
   </div>
 </header>
 <main>
-  <section class="cards">
-    <div class="card"><div class="label">Searchable records</div><div class="value" id="total">—</div><div class="label" id="currentTotal"></div></div>
+  <section class="cards" aria-label="All Utah dashboard records">
+    <div class="card"><div class="label">Searchable records across Utah</div><div class="value" id="total">—</div><div class="label" id="currentTotal"></div></div>
     <div class="card"><div class="label">Single family</div><div class="value" id="single">—</div></div>
     <div class="card"><div class="label">Multifamily</div><div class="value" id="multi">—</div></div>
     <div class="card"><div class="label">Commercial</div><div class="value" id="commercial">—</div></div>
-    <div class="card"><div class="label">Reported valuation across records</div><div class="value" id="valuation">—</div></div>
+    <div class="card"><div class="label">Reported valuation across all records</div><div class="value" id="valuation">—</div></div>
   </section>
 
   <section class="panel">
@@ -75,6 +75,14 @@
         <span class="muted" id="count" aria-live="polite"></span>
         <button id="export" type="button" disabled>Export CSV</button>
       </div>
+    </div>
+    <p class="muted" id="filteredValuation" hidden></p>
+    <div class="issuer-coverage" id="issuerCoverage" hidden>
+      <strong id="issuerCoverageTitle"></strong>
+      <p id="issuerCoverageCounts"></p>
+      <p id="issuerCoverageScope"></p>
+      <p id="issuerCoverageGap"></p>
+      <a href="coverage.html">See Utah coverage</a>
     </div>
     <div class="mobile-sort">
       <label for="mobileSort">Sort by</label>
@@ -138,6 +146,7 @@ const money = n => n == null ? '—' : new Intl.NumberFormat('en-US',{style:'cur
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let permits=[];
 let matching=[];
+let issuerCoverage=new Map();
 let generatedAt='';
 let sortState={key:'issued',dir:'desc'};
 
@@ -194,6 +203,38 @@ function stageBadge(p){
   const label=p.record_stage==='completed'?'Issued · completed':p.record_stage==='inactive'?'Issued · inactive':'Issued · historical';
   return `<small class="badge">${label}</small>`;
 }
+function showIssuerCoverage(jurisdiction){
+  const panel=document.querySelector('#issuerCoverage');
+  panel.hidden=!jurisdiction;
+  const report=issuerCoverage.get(jurisdiction);
+  if(!jurisdiction) return;
+  const title=document.querySelector('#issuerCoverageTitle');
+  const counts=document.querySelector('#issuerCoverageCounts');
+  const scope=document.querySelector('#issuerCoverageScope');
+  const gap=document.querySelector('#issuerCoverageGap');
+  title.textContent=report?.issuance_label ? `${jurisdiction} · ${report.issuance_label}` : jurisdiction;
+  counts.textContent=report
+    ? `${report.current_issued} current issued leads within 90 days · ${report.issued_records} tracked permits with issuance evidence · ${report.planning_records} planning or project records`
+    : '';
+  const checked=report?.last_issuance_success_at?.slice(0,10);
+  const details=[report?.report_scope,report?.latest_issuance&&`Latest official issue date observed ${report.latest_issuance}`,checked&&`Last successful permit check ${checked}`];
+  scope.textContent=details.filter(Boolean).join(' · ');
+  gap.textContent=report ? [report.gap,report.next_step].filter(Boolean).join(' ') : 'Issued-permit coverage details could not be loaded.';
+}
+function emptyResultsMessage(jurisdiction,scope){
+  if(!jurisdiction || scope!=='current') return 'No records match these filters.';
+  const report=issuerCoverage.get(jurisdiction);
+  switch(report?.current_count_status){
+    case 'failed_refresh': return 'The latest permit refresh failed. Use the issuance history filter to review available records.';
+    case 'stale': return 'The latest permit report is overdue. Use the issuance history filter to review available records.';
+    case 'verified_zero': return 'The verified reporting period contains no qualifying issued permits.';
+    case 'no_qualifying_rows': return 'The checked records include no current permits that qualify for this dashboard.';
+    case 'no_collected_rows': return 'The latest source check returned no permit records.';
+    case 'unverified': return `Current issued-permit coverage has yet to be verified for ${jurisdiction}.`;
+    case 'observed': return 'No current issued permits match these filters.';
+    default: return 'No current issued permits are shown. Check issuer coverage below.';
+  }
+}
 function render(){
   const q=document.querySelector('#search').value.trim().toLowerCase();
   const cls=document.querySelector('#classification').value;
@@ -233,7 +274,14 @@ function render(){
 
   matching=rows;
   document.querySelector('#export').disabled=!rows.length;
-  document.querySelector('#count').textContent=rows.length?`${rows.length.toLocaleString()} of ${permits.length.toLocaleString()} records · sorted by ${sortLabel()}`:'No records match these filters.';
+  document.querySelector('#count').textContent=rows.length?`${rows.length.toLocaleString()} of ${permits.length.toLocaleString()} records · sorted by ${sortLabel()}`:emptyResultsMessage(jur,scope);
+  const valuationSummary=document.querySelector('#filteredValuation');
+  valuationSummary.hidden=!rows.length;
+  const reported=rows.filter(row=>numberOrNull(row.valuation)!==null);
+  valuationSummary.textContent=reported.length
+    ? `Filtered records · ${money(reported.reduce((sum,row)=>sum+Number(row.valuation),0))} in reported valuation across ${reported.length.toLocaleString()} of ${rows.length.toLocaleString()} results`
+    : 'Filtered records · valuation unreported';
+  showIssuerCoverage(jur);
   document.querySelector('#rows').innerHTML=rows.map(p=>`<tr role="row">
     <td role="cell" class="score" data-label="Score"><strong>${p.score}</strong></td>
     <td role="cell" class="date" data-label="Date"><div>${esc(p.issued_date)}<br>${stageBadge(p)}</div></td>
@@ -248,7 +296,8 @@ function render(){
   updateSortIndicators();
 }
 function exportCsv(){
-  const fields=['permit_number','record_stage','current_collection','issued_date','jurisdiction','address','permit_type','classification','contractor','units','valuation','score','source_url','construction_type','construction_type_source_url','agency_permit_url','key','work_description','status','application_date','inspection_date','completion_date','square_footage','source_observed_at'];
+  const fields=['permit_number','record_stage','current_collection','issued_date','jurisdiction','address','permit_type','classification','contractor','units','valuation','score','source_url','construction_type','construction_type_source_url','agency_permit_url','key','work_description','status','application_date','inspection_date','completion_date','square_footage','source_observed_at',
+    'project_name','contractor_role','record_kind','activity_date','activity_date_type','square_footage_scope','square_footage_source_url'];
   const quote=value=>{
     const field=String(value??'');
     const safe=typeof value!=='number'&&/^[\s]*[=+\-@]|^[\t\r\n]/.test(field)?"'"+field:field;
@@ -275,7 +324,11 @@ function resetFilters(){
 }
 
 async function boot(){
-  const permitPayload=await fetch('data/permits.json?'+Date.now()).then(r=>r.json());
+  const [permitPayload,coveragePayload]=await Promise.all([
+    fetch('data/permits.json?'+Date.now()).then(r=>r.json()),
+    fetch('data/coverage.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)
+  ]);
+  issuerCoverage=new Map((coveragePayload?.jurisdictions||[]).map(row=>[row.name,row]));
   permits=permitPayload.permits||[]; generatedAt=permitPayload.generated_at||'';
   const currentCount=permits.filter(p=>p.current_collection).length;
   document.querySelector('#total').textContent=permits.length.toLocaleString();
@@ -285,7 +338,7 @@ async function boot(){
   document.querySelector('#commercial').textContent=permits.filter(p=>p.classification==='COMMERCIAL').length.toLocaleString();
   document.querySelector('#valuation').textContent=money(permits.reduce((s,p)=>s+(p.valuation||0),0));
   document.querySelector('#updated').textContent=generatedAt ? `Data generated ${new Date(generatedAt).toLocaleString()}` : '';
-  [...new Set(permits.map(p=>p.jurisdiction))].sort().forEach(j=>document.querySelector('#jurisdiction').insertAdjacentHTML('beforeend',`<option>${esc(j)}</option>`));
+  [...new Set([...issuerCoverage.keys(),...permits.map(p=>p.jurisdiction)])].sort().forEach(j=>document.querySelector('#jurisdiction').add(new Option(j,j)));
   const query=new URLSearchParams(location.search);
   const agency=document.querySelector('#jurisdiction');
   if([...agency.options].some(option=>option.value===query.get('jurisdiction'))) agency.value=query.get('jurisdiction');

@@ -52,6 +52,36 @@ class ClassificationTests(unittest.TestCase):
         p = classify_permit(permit("Provo", "Interior Remodel", building_use="MFR"))
         self.assertFalse(p.qualifies)
 
+    def test_provo_occupancy_labels_do_not_qualify_existing_work(self):
+        for work_type, use in (
+            ("Apartment Remodel", "MFR"),
+            ("Addition - Single Family Dwelling", "SFR"),
+            ("Duplex Alteration", "TFR"),
+            ("Apartment", "MFR"),
+        ):
+            with self.subTest(work_type=work_type):
+                result = classify_permit(permit("Provo", work_type, building_use=use))
+                self.assertFalse(result.qualifies)
+                self.assertEqual(result.score, 0)
+
+    def test_provo_mixed_work_is_held_for_review(self):
+        result = classify_permit(permit("Provo", "New Construction and Tenant Improvement", building_use="COM"))
+        self.assertFalse(result.qualifies)
+        self.assertEqual(result.new_construction_confidence, "LOW")
+        self.assertIn("classification_review", result.raw)
+
+    def test_provo_explicit_new_buildings_remain_eligible(self):
+        for work_type, use, category in (
+            ("New Single-Family Dwelling", "SFR", "SINGLE_FAMILY"),
+            ("New Apartment Building", "MFR", "MULTIFAMILY"),
+            ("New Duplex", "TFR", "MULTIFAMILY"),
+            ("New Commercial Building", "COM", "COMMERCIAL"),
+        ):
+            with self.subTest(work_type=work_type):
+                result = classify_permit(permit("Provo", work_type, building_use=use))
+                self.assertTrue(result.qualifies)
+                self.assertEqual(result.classification, category)
+
 
 if __name__ == "__main__":
     unittest.main()

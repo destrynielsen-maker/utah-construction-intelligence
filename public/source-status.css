@@ -16,7 +16,7 @@
 .source-card p { margin: 5px 0 0; font-size: .86rem; line-height: 1.4; }
 .source-badge { display: inline-block; padding: 3px 7px; margin: 0 0 3px 7px; border-radius: 5px; background: var(--fill); color: var(--ink); font-size: .75rem; }
 .source-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; margin: 0; font-size: .82rem; }
-.source-facts dt { color: var(--muted); }
+.source-facts dt { color: var(--muted); overflow-wrap: anywhere; }
 .source-facts dd { margin: 3px 0 0; overflow-wrap: anywhere; font-weight: 650; }
 .source-actions { display: flex; flex-wrap: wrap; gap: 8px 16px; grid-column: 1 / -1; font-size: .83rem; }
 .source-notes { flex: 1; min-width: 135px; overflow-wrap: anywhere; }

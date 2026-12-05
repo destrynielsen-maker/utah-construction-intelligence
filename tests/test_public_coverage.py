@@ -1,0 +1,80 @@
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from utah_permits.coverage import normalize_source_health, write_coverage
+from utah_permits.models import Permit
+
+
+GENERATED_AT = "2026-12-05T21:41:20+00:00"
+
+
+class PublicCoverageTests(unittest.TestCase):
+    def coverage(self, health, permits=(), projects=(), current=()):
+        with tempfile.TemporaryDirectory() as directory:
+            data_dir = Path(directory)
+            write_coverage(data_dir, health, permits, projects, set(current), GENERATED_AT)
+            publication = json.loads((data_dir / "coverage.json").read_text(encoding="utf-8"))
+        self.assertEqual(publication["schema_version"], 2)
+        return {row["name"]: row for row in publication["jurisdictions"]}
+
+    def test_planning_check_and_retained_history_do_not_establish_current_issuance(self):
+        source = {"source": "Salt Lake City", "status": "healthy", "technical_status": "ok",
+                  "freshness_status": "fresh", "project_records_seen": 1, "last_success_at": GENERATED_AT,
+                  "source_url": "https://www.slc.gov/planning/public-meetings/open-houses/"}
+        historical = Permit("UT", "Salt Lake City", "BLD2024-1", "2024-07-15", "New Build",
+                            "456 N Main St", "Official historical layer", "https://example.test/permits", qualifies=True)
+        project = Permit("UT", "Salt Lake City", "PLAN-1", "2026-12-02", "Planning",
+                         "123 N Main St", "Official planning source", source["source_url"],
+                         raw={"lead_stage": "PLANNING"})
+        rows = self.coverage([source], [historical, project], [project])
+        city = rows["Salt Lake City"]
+        self.assertEqual(city["technical_status"], "ok")
+        self.assertEqual(city["planning_status"], "available")
+        self.assertEqual(city["planning_records"], 1)
+        self.assertEqual(city["issuance_coverage"], "historical_snapshot")
+        self.assertEqual(city["issuance_technical_status"], "not_configured")
+        self.assertEqual(city["acquisition_status"], "export_needed")
+        self.assertEqual(city["access_method"], "lookup_only")
+        self.assertEqual(city["issued_records"], 1)
+        self.assertEqual(city["current_count_status"], "unverified")
+        self.assertIsNone(city["observed_issuance_start"])
+        self.assertIn("current", city["gap"].lower())
+        self.assertIn("register", city["next_step"])
+        self.assertEqual(rows["Murray"]["issuance_coverage"], "source_unverified")
+        self.assertEqual(rows["Altamont"]["issuance_coverage"], "not_researched")
+        self.assertTrue(all(row["gap"] and row["next_step"] for row in rows.values()))
+
+    def test_cached_and_refreshed_health_share_fields_without_claiming_a_new_check(self):
+        base = {"source": "Murray", "status": "no_data", "technical_status": "ok"}
+        cached = normalize_source_health({**base, "last_attempt_at": "2026-12-04T21:00:00+00:00"}, GENERATED_AT)
+        refreshed = normalize_source_health({**base, "last_attempt_at": GENERATED_AT,
+                                             "issuance_status": "unavailable", "project_records_seen": 0}, GENERATED_AT)
+        self.assertEqual(cached.keys(), refreshed.keys())
+        self.assertEqual(cached["record_kinds"], ["project_activity"])
+        self.assertEqual(cached["issuance_status"], "unavailable")
+        self.assertFalse(cached["attempted_in_publication"])
+        self.assertTrue(refreshed["attempted_in_publication"])
+        self.assertFalse(refreshed["verified_zero_issuance"])
+
+    def test_zero_current_distinguishes_failed_empty_and_qualified_scope(self):
+        checks = [
+            {"source": "Provo", "status": "degraded", "technical_status": "error", "cached_data_available": True},
+            {"source": "Ogden", "status": "no_data", "technical_status": "ok", "records_seen": 0},
+            {"source": "South Salt Lake", "status": "healthy", "technical_status": "ok",
+             "freshness_status": "fresh", "issued_records_seen": 10, "qualifying_records": 0},
+            {"source": "Orem", "status": "no_data", "technical_status": "ok", "verified_zero_issuance": True,
+             "verified_coverage_start": "2026-11-01", "verified_coverage_end": "2026-11-30"},
+        ]
+        rows = self.coverage(checks)
+        self.assertEqual(rows["Provo"]["current_count_status"], "failed_refresh")
+        self.assertEqual(rows["Ogden"]["current_count_status"], "no_collected_rows")
+        self.assertEqual(rows["South Salt Lake"]["current_count_status"], "no_qualifying_rows")
+        self.assertEqual(rows["Orem"]["current_count_status"], "verified_zero")
+        self.assertEqual(rows["Orem"]["issuance_coverage"], "verified_collection")
+        self.assertFalse(normalize_source_health({
+            **checks[-1], "technical_status": "error",
+        }, GENERATED_AT)["verified_zero_issuance"])
