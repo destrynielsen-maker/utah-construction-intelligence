@@ -1,10 +1,11 @@
 {
-  "generated_at": "2026-12-05T21:12:42+00:00",
+  "generated_at": "2026-12-05T21:21:02+00:00",
   "jurisdictions": [
     {
       "name": "Beaver County",
       "type": "county",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Beaver County"
       ],
@@ -12,13 +13,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Box Elder County",
       "type": "county",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Box Elder County"
       ],
@@ -26,13 +32,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 5,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Cache County",
       "type": "county",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Cache County"
       ],
@@ -40,13 +51,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 16,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Carbon County",
       "type": "county",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Carbon County"
       ],
@@ -54,13 +70,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 1,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Daggett County",
       "type": "county",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Daggett County"
       ],
@@ -68,13 +89,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Davis County",
       "type": "county",
       "source_status": "stale",
+      "coverage_status": "partial",
       "counties": [
         "Davis County"
       ],
@@ -82,13 +108,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 1,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": "Individual municipal sources are tracked separately. County issued-permit feed still needs verification."
     },
     {
       "name": "Duchesne County",
       "type": "county",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Duchesne County"
       ],
@@ -96,13 +127,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Emery County",
       "type": "county",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Emery County"
       ],
@@ -110,13 +146,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Garfield County",
       "type": "county",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Garfield County"
       ],
@@ -124,13 +165,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Grand County",
       "type": "county",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Grand County"
       ],
@@ -138,13 +184,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Iron County",
       "type": "county",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Iron County"
       ],
@@ -152,13 +203,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 2,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Juab County",
       "type": "county",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Juab County"
       ],
@@ -166,13 +222,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Kane County",
       "type": "county",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Kane County"
       ],
@@ -180,13 +241,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 2,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Millard County",
       "type": "county",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Millard County"
       ],
@@ -194,13 +260,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Morgan County",
       "type": "county",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Morgan County"
       ],
@@ -208,13 +279,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Piute County",
       "type": "county",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Piute County"
       ],
@@ -222,13 +298,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Rich County",
       "type": "county",
       "source_status": "stale",
+      "coverage_status": "partial",
       "counties": [
         "Rich County"
       ],
@@ -236,13 +317,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 1,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Salt Lake County",
       "type": "county",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Salt Lake County"
       ],
@@ -250,13 +336,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 1,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": "County planning coverage. Municipal permit offices issue their own records. The Greater Salt Lake MSD public GIS issue records end in June 2022."
     },
     {
       "name": "San Juan County",
       "type": "county",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "San Juan County"
       ],
@@ -264,13 +355,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Sanpete County",
       "type": "county",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Sanpete County"
       ],
@@ -278,13 +374,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 7,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Sevier County",
       "type": "county",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Sevier County"
       ],
@@ -292,27 +393,151 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Summit County",
       "type": "county",
       "source_status": "stale",
+      "coverage_status": "export_needed",
       "counties": [
         "Summit County"
       ],
-      "source_url": "https://www.summitcountyutah.gov/DocumentCenter/View/21667/2026-Permits-Issued?bidId=",
+      "source_url": "https://www.summitcountyutah.gov/558/Issued-Building-Permits",
       "issued_records": 139,
       "current_issued": 0,
       "planning_records": 9,
+      "issued_by_type": {
+        "SINGLE_FAMILY": 128,
+        "COMMERCIAL": 8,
+        "MULTIFAMILY": 3
+      },
+      "current_by_type": {},
+      "observed_permit_types": {
+        "Residential: Alteration(Exterior)": 295,
+        "Commercial: Wall": 16,
+        "Residential: Single Family Detached (New Construction) (IRC), Residential: Accessory Dwelling Unit": 7,
+        "Residential: Single Family Detached (New Construction) (IRC)": 111,
+        "Residential: Alteration(Interior)": 167,
+        "Residential: Addition(Living Space), Residential: Generator/Emergency Power": 2,
+        "Commercial: Tenant Improvement": 27,
+        "Residential: Addition(Living Space)": 34,
+        "Residential: Utility Replacement/Upgrade": 287,
+        "Residential: Addition(Non-Living), Residential: Alteration(Interior), Residential: Alteration(Exterior)SB": 4,
+        "Commercial: Cell Tower": 17,
+        "Residential: Temporary Power": 2,
+        "Commercial: Tenant Improvement, Commercial: Remodel": 3,
+        "Commercial: Exterior Cladding": 1,
+        "Residential: Private Pool or Hot Tub": 28,
+        "Residential: Alteration(Interior), Residential: Alteration(Exterior)": 28,
+        "Commercial: Other": 40,
+        "Residential: Alteration(Interior), Residential: Alteration(Exterior), Residential: New Utility": 4,
+        "Residential: Alternative Energy (Solar)": 35,
+        "Residential: New Utility": 42,
+        "Residential: Alternative Energy (Solar), Residential: Generator/Emergency Power": 6,
+        "Residential: Retaining Wall": 26,
+        "Residential: Addition(Non-Living)": 19,
+        "Commercial: Monument": 7,
+        "Commercial: Boiler": 2,
+        "Commercial: Retaining Wall": 4,
+        "Residential: Addition(Living Space), Residential: Alteration(Interior), Residential: Alteration(ExteriorS)B": 1,
+        "Residential: Generator/Emergency Power": 20,
+        "Commercial: Frame supported membrane structure": 19,
+        "Residential: ility Replacement/Upgrade": 27,
+        "Residential: New ility": 5,
+        "Residential: New ility, Residential: ility Replacement/Upgrade": 2,
+        "Residential: Temporary Tent or Structure": 2,
+        "Residential: Demolition": 25,
+        "Commercial: Partial Demolition": 2,
+        "Residential: Addition(Living Space), Residential: Addition(Non-Living)": 4,
+        "Residential: Accessory Dwelling Unit (IRC)(Detached)": 2,
+        "Residential: Alteration(Interior), Residential: Alteration(Exterior), Residential: New ility": 1,
+        "Residential: Accessory Structure (IRC)": 25,
+        "Residential: Addition(Non-Living), Residential: Alteration(Exterior)": 2,
+        "Commercial: Retaining Wall, Commercial: Tanks": 1,
+        "Residential: Pool or Hot Tub (Self-contained)": 1,
+        "Commercial: Concrete Retaining Wall": 1,
+        "Commercial: Roofing": 8,
+        "Residential: Addition(Living Space), Residential: Alteration(Exterior)": 2,
+        "Residential: Addition(Living Space), Residential: Alteration(Interior)": 6,
+        "Commercial: Temporary Power": 1,
+        "Residential: Addition(Living Space), Residential: Addition(Non-Living), Residential: Alteration(InterioSrB),": 1,
+        "Commercial: Service Upgrade": 3,
+        "Commercial: Other, Commercial: Remodel": 1,
+        "Commercial: Remodel": 6,
+        "Residential: Other": 1,
+        "Residential: New Single Family Detached (IRC)": 10,
+        "Commercial: Racking/High Pile Storage": 2,
+        "Commercial: Tanks, Commercial: Partial Demolition": 1,
+        "Residential: Alteration(Exterior), Residential: Generator/Emergency Power": 1,
+        "Commercial: Complete Demolition": 3,
+        "Commercial: Repair/Modify/Add Circuit": 7,
+        "Residential: Accessory Dwelling Unit (IRC)(Internal), Residential: Addition(Living Space)": 2,
+        "Residential: Addition(Non-Living), Residential: Generator/Emergency Power": 1,
+        "Residential: Accessory Dwelling Unit (IRC)(Internal), Residential: Alteration(Interior)": 1,
+        "Residential: New Utility, Residential: Utility Replacement/Upgrade": 1,
+        "Residential: Alteration(Interior), Residential: Utility Replacement/Upgrade": 2,
+        "Residential: Addition(Non-Living), Residential: Alteration(Interior)": 2,
+        "Residential: New Utility, Residential: Generator/Emergency Power": 1,
+        "Residential: Addition(Living Space), Residential: Addition(Non-Living), Residential: Alteration(InterioSrB)": 1,
+        "Residential: Addition(Living Space), Residential: Addition(Non-Living), Residential: Alteration(InterioSrS)": 1,
+        "Residential: Accessory Dwelling Unit (IRC)(Internal), Commercial: Tenant Improvement": 1,
+        "Commercial: Repair": 1,
+        "Commercial: Air Conditioning": 1,
+        "Commercial: Offices, Commercial: Other": 2,
+        "Commercial: Alteration": 1,
+        "Residential: Accessory Dwelling Unit (IRC)(Internal)": 2,
+        "Commercial: Generator/Emergency Power, Roof Mount Solar PV": 1,
+        "Residential: New Utility, Utility Replacement/Upgrade": 2,
+        "Residential: Addition(Living Space), Alteration(Exterior)": 1,
+        "Commercial: Other, Complete Demolition": 1,
+        "Commercial: Offices, Other": 1,
+        "Commercial: Exterior Cladding, Roofing": 1,
+        "Residential: Addition(Living Space), Addition(Non-Living)": 2,
+        "Residential: Addition(Living Space), Addition(Non-Living), Alteration(Interior)": 1,
+        "Commercial: Other, Roofing": 1,
+        "Residential: Alteration(Interior), Alteration(Exterior)": 15,
+        "Residential: Fence": 2,
+        "Commercial: Monument, Wall": 2,
+        "Commercial: Tenant Improvement, Remodel": 1,
+        "Commercial: Other, Other, Other, Agricultural Buildings, not accessory": 1,
+        "Residential: Addition(Living Space), Addition(Non-Living), Alteration(Interior), Alteration(Exterior), USStility": 1,
+        "Residential: Addition(Non-Living), Alteration(Exterior)": 1,
+        "Commercial: Agricultural Buildings, not accessory": 1,
+        "Commercial: Motor fuel-dispensing facilities": 1,
+        "Residential: Alternative Energy (Solar), Generator/Emergency Power": 3,
+        "Residential: Addition(Living Space), Alteration(Interior)": 1,
+        "Commercial: Tanks": 1,
+        "Commercial: Places of Religious Worship": 1,
+        "Commercial: Roof Mount Solar PV, Other": 1,
+        "Commercial: Roof Mount Solar PV": 3,
+        "Residential: Alteration(Interior), Alteration(Exterior), New Utility": 1,
+        "Residential: New Single Family Attached (Duplex) (IRC)": 2,
+        "Residential: Multi-Family (Apartments or Condominiums) (IBC)": 1,
+        "Commercial: Exterior Cladding, Windows": 1,
+        "Residential: Rock Retaining Wall": 1,
+        "Residential: Addition(Living Space), Alteration(Interior), Alteration(Exterior)": 1,
+        "Residential: Addition(Non-Living), Alteration(Interior)": 2,
+        "Commercial: Furnace": 1,
+        "Commercial: Shell, Offices, Clinic, outpatient, Retail or Wholesale Stores": 1,
+        "Residential: Addition(Non-Living), Alteration(Exterior),Private Pool or Hot Tub, Retaining Wall": 1,
+        "Commercial: Parking Garages, open or enclosed": 3,
+        "Commercial: Retaining Wall, Monument": 1
+      },
       "latest_issuance": "2026-10-31",
-      "gap": "A county permit report is collected. Park City is listed separately."
+      "last_issuance_success_at": "2026-12-05T21:21:02+00:00",
+      "gap": "The county publishes individual permits in a PDF. Request a regular export for missing periods and fields."
     },
     {
       "name": "Tooele County",
       "type": "county",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Tooele County"
       ],
@@ -320,13 +545,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 1,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": "Official planning and parcel-specific staff reports are tracked. A public issued-permit feed remains unverified."
     },
     {
       "name": "Uintah County",
       "type": "county",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Uintah County"
       ],
@@ -334,13 +564,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 8,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Utah County",
       "type": "county",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Utah County"
       ],
@@ -348,13 +583,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 1,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": "The county permit GIS was not available for anonymous collection. Municipal coverage is listed separately."
     },
     {
       "name": "Wasatch County",
       "type": "county",
       "source_status": "stale",
+      "coverage_status": "partial",
       "counties": [
         "Wasatch County"
       ],
@@ -362,13 +602,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 3,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Washington County",
       "type": "county",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Washington County"
       ],
@@ -376,13 +621,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 1,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": "County land-use notices are listed. A dated, individual issued-permit feed still needs verification."
     },
     {
       "name": "Wayne County",
       "type": "county",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Wayne County"
       ],
@@ -390,13 +640,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Weber County",
       "type": "county",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Weber County"
       ],
@@ -404,13 +659,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 2,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Alpine",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Utah County"
       ],
@@ -418,13 +678,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 1,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Alta",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Salt Lake County"
       ],
@@ -432,13 +697,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Altamont",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Duchesne County"
       ],
@@ -446,13 +716,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Alton",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Kane County"
       ],
@@ -460,13 +735,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Amalga",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Cache County"
       ],
@@ -474,13 +754,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "American Fork",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Utah County"
       ],
@@ -488,13 +773,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 2,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Annabella",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Sevier County"
       ],
@@ -502,13 +792,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Antimony",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Garfield County"
       ],
@@ -516,13 +811,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Apple Valley",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Washington County"
       ],
@@ -530,13 +830,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Aurora",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Sevier County"
       ],
@@ -544,13 +849,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Ballard",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Uintah County"
       ],
@@ -558,13 +868,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Bear River",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Box Elder County"
       ],
@@ -572,13 +887,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Beaver",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Beaver County"
       ],
@@ -586,13 +906,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Bicknell",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Wayne County"
       ],
@@ -600,13 +925,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Big Water",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Kane County"
       ],
@@ -614,13 +944,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Blanding",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "San Juan County"
       ],
@@ -628,13 +963,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Bluff",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "San Juan County"
       ],
@@ -642,13 +982,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Bluffdale",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Salt Lake County",
         "Utah County"
@@ -657,13 +1002,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Boulder",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Garfield County"
       ],
@@ -671,13 +1021,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Bountiful",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Davis County"
       ],
@@ -685,13 +1040,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Brian Head",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Iron County"
       ],
@@ -699,13 +1059,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Brigham City",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Box Elder County"
       ],
@@ -713,27 +1078,37 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Brighton",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "export_needed",
       "counties": [
         "Salt Lake County"
       ],
-      "source_url": null,
+      "source_url": "https://www.msd.utah.gov/205/Building-Services",
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "The MSD provides building permit services here. See Greater Salt Lake Municipal Services District for the issued-permit coverage gap."
     },
     {
       "name": "Bryce Canyon City",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Garfield County"
       ],
@@ -741,13 +1116,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Cannonville",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Garfield County"
       ],
@@ -755,13 +1135,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Castle Dale",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Emery County"
       ],
@@ -769,13 +1154,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Castle Valley",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Grand County"
       ],
@@ -783,13 +1173,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Cedar City",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Iron County"
       ],
@@ -797,13 +1192,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 2,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": "Official planning notices are available. A public issued-permit feed remains unverified."
     },
     {
       "name": "Cedar Fort",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Utah County"
       ],
@@ -811,25 +1211,35 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Cedar Highlands",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Cedar Hills",
       "type": "municipality",
       "source_status": "stale",
+      "coverage_status": "partial",
       "counties": [
         "Utah County"
       ],
@@ -837,13 +1247,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Centerfield",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Sanpete County"
       ],
@@ -851,13 +1266,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Centerville",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Davis County"
       ],
@@ -865,13 +1285,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 4,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Central Valley",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Sevier County"
       ],
@@ -879,13 +1304,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Charleston",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Wasatch County"
       ],
@@ -893,13 +1323,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Circleville",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Piute County"
       ],
@@ -907,13 +1342,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Clarkston",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Cache County"
       ],
@@ -921,13 +1361,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Clawson",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Emery County"
       ],
@@ -935,13 +1380,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Clearfield",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Davis County"
       ],
@@ -949,13 +1399,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 5,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Cleveland",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Emery County"
       ],
@@ -963,13 +1418,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Clinton",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Davis County"
       ],
@@ -977,13 +1437,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 3,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Coalville",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Summit County"
       ],
@@ -991,27 +1456,37 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 1,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Copperton",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "export_needed",
       "counties": [
         "Salt Lake County"
       ],
-      "source_url": null,
+      "source_url": "https://www.msd.utah.gov/205/Building-Services",
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "The MSD provides building permit services here. See Greater Salt Lake Municipal Services District for the issued-permit coverage gap."
     },
     {
       "name": "Corinne",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Box Elder County"
       ],
@@ -1019,13 +1494,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Cornish",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Cache County"
       ],
@@ -1033,13 +1513,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Cottonwood Heights",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Salt Lake County"
       ],
@@ -1047,13 +1532,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Daniel",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Wasatch County"
       ],
@@ -1061,13 +1551,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Delta",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Millard County"
       ],
@@ -1075,13 +1570,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Deweyville",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Box Elder County"
       ],
@@ -1089,13 +1589,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Draper",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Salt Lake County",
         "Utah County"
@@ -1104,13 +1609,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 25,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Duchesne City",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Duchesne County"
       ],
@@ -1118,13 +1628,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Dutch John",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Daggett County"
       ],
@@ -1132,13 +1647,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Eagle Mountain",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Utah County"
       ],
@@ -1146,13 +1666,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 2,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "East Carbon",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Carbon County"
       ],
@@ -1160,25 +1685,35 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Echo Canyon",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Elk Ridge",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Utah County"
       ],
@@ -1186,13 +1721,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Elmo",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Emery County"
       ],
@@ -1200,13 +1740,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Elsinore",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Sevier County"
       ],
@@ -1214,13 +1759,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Elwood",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Box Elder County"
       ],
@@ -1228,13 +1778,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Emery",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Emery County"
       ],
@@ -1242,27 +1797,37 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Emigration Canyon",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "export_needed",
       "counties": [
         "Salt Lake County"
       ],
-      "source_url": null,
+      "source_url": "https://www.msd.utah.gov/205/Building-Services",
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "The MSD provides building permit services here. See Greater Salt Lake Municipal Services District for the issued-permit coverage gap."
     },
     {
       "name": "Enoch",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Iron County"
       ],
@@ -1270,13 +1835,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Enterprise",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Washington County"
       ],
@@ -1284,13 +1854,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Ephraim",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Sanpete County"
       ],
@@ -1298,13 +1873,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Erda",
       "type": "municipality",
       "source_status": "stale",
+      "coverage_status": "partial",
       "counties": [
         "Tooele County"
       ],
@@ -1312,13 +1892,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 3,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Escalante",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Garfield County"
       ],
@@ -1326,13 +1911,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Eureka",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Juab County"
       ],
@@ -1340,13 +1930,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Fairfield",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Utah County"
       ],
@@ -1354,13 +1949,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Fairview",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Sanpete County"
       ],
@@ -1368,13 +1968,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Farmington",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Davis County"
       ],
@@ -1382,13 +1987,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 14,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Farr West",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Weber County"
       ],
@@ -1396,13 +2006,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 1,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Fayette",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Sanpete County"
       ],
@@ -1410,13 +2025,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Ferron",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Emery County"
       ],
@@ -1424,13 +2044,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Fielding",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Box Elder County"
       ],
@@ -1438,13 +2063,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Fillmore",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Millard County"
       ],
@@ -1452,13 +2082,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Fountain Green",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Sanpete County"
       ],
@@ -1466,13 +2101,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Francis",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Summit County"
       ],
@@ -1480,13 +2120,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Fruit Heights",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Davis County"
       ],
@@ -1494,13 +2139,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 3,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Garden City",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Rich County"
       ],
@@ -1508,13 +2158,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Garland",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Box Elder County"
       ],
@@ -1522,13 +2177,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Genola",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Utah County"
       ],
@@ -1536,13 +2196,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Glendale",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Kane County"
       ],
@@ -1550,13 +2215,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Glenwood",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Sevier County"
       ],
@@ -1564,13 +2234,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Goshen",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Utah County"
       ],
@@ -1578,13 +2253,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Grantsville",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Tooele County"
       ],
@@ -1592,13 +2272,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 5,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Green River",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Emery County"
       ],
@@ -1606,13 +2291,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Gunnison",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Sanpete County"
       ],
@@ -1620,13 +2310,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Hanksville",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Wayne County"
       ],
@@ -1634,13 +2329,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Harrisville",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Weber County"
       ],
@@ -1648,13 +2348,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 1,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Hatch",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Garfield County"
       ],
@@ -1662,13 +2367,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Heber City",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Wasatch County"
       ],
@@ -1676,13 +2386,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 2,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Helper",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Carbon County"
       ],
@@ -1690,13 +2405,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Henefer",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Summit County"
       ],
@@ -1704,13 +2424,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Henrieville",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Garfield County"
       ],
@@ -1718,13 +2443,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Herriman",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Salt Lake County"
       ],
@@ -1732,13 +2462,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 9,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Hideout",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Wasatch County"
       ],
@@ -1746,13 +2481,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Highland",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Utah County"
       ],
@@ -1760,13 +2500,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 1,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Hildale",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Washington County"
       ],
@@ -1774,13 +2519,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Hinckley",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Millard County"
       ],
@@ -1788,13 +2538,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Holden",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Millard County"
       ],
@@ -1802,13 +2557,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Holladay",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Salt Lake County"
       ],
@@ -1816,13 +2576,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 3,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Honeyville",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Box Elder County"
       ],
@@ -1830,13 +2595,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Hooper",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Weber County"
       ],
@@ -1844,13 +2614,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 2,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Howell",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Box Elder County"
       ],
@@ -1858,13 +2633,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Huntington",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Emery County"
       ],
@@ -1872,13 +2652,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Huntsville",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Weber County"
       ],
@@ -1886,13 +2671,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Hurricane",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Washington County"
       ],
@@ -1900,13 +2690,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 9,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Hyde Park",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Cache County"
       ],
@@ -1914,13 +2709,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Hyrum",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Cache County"
       ],
@@ -1928,13 +2728,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 2,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Interlaken Town",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Wasatch County"
       ],
@@ -1942,13 +2747,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Ivins",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Washington County"
       ],
@@ -1956,13 +2766,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Joseph",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Sevier County"
       ],
@@ -1970,13 +2785,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Junction",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Piute County"
       ],
@@ -1984,13 +2804,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Kamas",
       "type": "municipality",
       "source_status": "no_data",
+      "coverage_status": "partial",
       "counties": [
         "Summit County"
       ],
@@ -1998,13 +2823,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Kanab",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Kane County"
       ],
@@ -2012,13 +2842,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Kanarraville",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Iron County"
       ],
@@ -2026,13 +2861,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Kanosh",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Millard County"
       ],
@@ -2040,13 +2880,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Kaysville",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Davis County"
       ],
@@ -2054,27 +2899,37 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 6,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Kearns",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "export_needed",
       "counties": [
         "Salt Lake County"
       ],
-      "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1561.html",
+      "source_url": "https://www.msd.utah.gov/205/Building-Services",
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "The MSD provides building permit services here. See Greater Salt Lake Municipal Services District for the issued-permit coverage gap."
     },
     {
       "name": "Kingston",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Piute County"
       ],
@@ -2082,13 +2937,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Koosharem",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Sevier County"
       ],
@@ -2096,13 +2956,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "LaVerkin",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Washington County"
       ],
@@ -2110,13 +2975,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 2,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Lake Point",
       "type": "municipality",
       "source_status": "stale",
+      "coverage_status": "partial",
       "counties": [
         "Tooele County"
       ],
@@ -2124,13 +2994,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 1,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Laketown",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Rich County"
       ],
@@ -2138,13 +3013,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Layton",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Davis County"
       ],
@@ -2152,13 +3032,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 18,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Leamington",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Millard County"
       ],
@@ -2166,13 +3051,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Leeds",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Washington County"
       ],
@@ -2180,13 +3070,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Lehi",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Utah County"
       ],
@@ -2194,13 +3089,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 25,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Levan",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Juab County"
       ],
@@ -2208,13 +3108,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Lewiston",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Cache County"
       ],
@@ -2222,13 +3127,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Lindon",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Utah County"
       ],
@@ -2236,13 +3146,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 2,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Loa",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Wayne County"
       ],
@@ -2250,13 +3165,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Logan",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Cache County"
       ],
@@ -2264,13 +3184,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 11,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Lyman",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Wayne County"
       ],
@@ -2278,13 +3203,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Lynndyl",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Millard County"
       ],
@@ -2292,13 +3222,37 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
+    },
+    {
+      "name": "Magna",
+      "type": "municipality",
+      "source_status": null,
+      "coverage_status": "export_needed",
+      "counties": [
+        "Salt Lake County"
+      ],
+      "source_url": "https://www.msd.utah.gov/205/Building-Services",
+      "issued_records": 0,
+      "current_issued": 0,
+      "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
+      "latest_issuance": null,
+      "last_issuance_success_at": null,
+      "gap": "The MSD provides building permit services here. See Greater Salt Lake Municipal Services District for the issued-permit coverage gap."
     },
     {
       "name": "Magna City",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Salt Lake County"
       ],
@@ -2306,13 +3260,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Manila",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Daggett County"
       ],
@@ -2320,13 +3279,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Manti",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Sanpete County"
       ],
@@ -2334,13 +3298,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Mantua",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Box Elder County"
       ],
@@ -2348,13 +3317,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Mapleton",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Utah County"
       ],
@@ -2362,13 +3336,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 3,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Marriott-Slaterville",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Weber County"
       ],
@@ -2376,13 +3355,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Marysvale",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Piute County"
       ],
@@ -2390,13 +3374,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Mayfield",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Sanpete County"
       ],
@@ -2404,13 +3393,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Meadow",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Millard County"
       ],
@@ -2418,13 +3412,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Mendon",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Cache County"
       ],
@@ -2432,13 +3431,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Midvale",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Salt Lake County"
       ],
@@ -2446,13 +3450,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 1,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Midway",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Wasatch County"
       ],
@@ -2460,13 +3469,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 9,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Milford",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Beaver County"
       ],
@@ -2474,13 +3488,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Millcreek",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Salt Lake County"
       ],
@@ -2488,13 +3507,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 3,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Millville",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Cache County"
       ],
@@ -2502,13 +3526,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Minersville",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Beaver County"
       ],
@@ -2516,13 +3545,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Moab",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Grand County"
       ],
@@ -2530,13 +3564,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 1,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Mona",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Juab County"
       ],
@@ -2544,13 +3583,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Monroe",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Sevier County"
       ],
@@ -2558,13 +3602,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Monticello",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "San Juan County"
       ],
@@ -2572,13 +3621,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Morgan",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Morgan County"
       ],
@@ -2586,13 +3640,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Moroni",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Sanpete County"
       ],
@@ -2600,13 +3659,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Mount Pleasant",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Sanpete County"
       ],
@@ -2614,13 +3678,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Murray",
       "type": "municipality",
       "source_status": "no_data",
+      "coverage_status": "partial",
       "counties": [
         "Salt Lake County"
       ],
@@ -2628,13 +3697,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Myton",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Duchesne County"
       ],
@@ -2642,13 +3716,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Naples",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Uintah County"
       ],
@@ -2656,13 +3735,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Nephi",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Juab County"
       ],
@@ -2670,13 +3754,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "New Harmony",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Washington County"
       ],
@@ -2684,13 +3773,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Newton",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Cache County"
       ],
@@ -2698,13 +3792,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Nibley",
       "type": "municipality",
       "source_status": "stale",
+      "coverage_status": "partial",
       "counties": [
         "Cache County"
       ],
@@ -2712,13 +3811,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 1,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "North Logan",
       "type": "municipality",
       "source_status": "stale",
+      "coverage_status": "partial",
       "counties": [
         "Cache County"
       ],
@@ -2726,13 +3830,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 3,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "North Ogden",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Weber County"
       ],
@@ -2740,13 +3849,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 1,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "North Salt Lake",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Davis County"
       ],
@@ -2754,13 +3868,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 5,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Oak City",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Millard County"
       ],
@@ -2768,13 +3887,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Oakley",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Summit County"
       ],
@@ -2782,13 +3906,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Ogden",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "live",
       "counties": [
         "Weber County"
       ],
@@ -2796,13 +3925,30 @@
       "issued_records": 4,
       "current_issued": 4,
       "planning_records": 0,
+      "issued_by_type": {
+        "COMMERCIAL": 2,
+        "MULTIFAMILY": 2
+      },
+      "current_by_type": {
+        "COMMERCIAL": 2,
+        "MULTIFAMILY": 2
+      },
+      "observed_permit_types": {
+        "Land Use": 8,
+        "Fire": 17,
+        "Building Residential": 105,
+        "Building Commercial": 26,
+        "Demolition": 6
+      },
       "latest_issuance": "2026-10-30",
+      "last_issuance_success_at": null,
       "gap": "The City Recorder posts monthly public permit forms. The collector checks the latest edition every 48 hours."
     },
     {
       "name": "Ogden Valley City",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Weber County"
       ],
@@ -2810,25 +3956,35 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Ophir",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Orangeville",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Emery County"
       ],
@@ -2836,13 +3992,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Orderville",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Kane County"
       ],
@@ -2850,13 +4011,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Orem",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "live",
       "counties": [
         "Utah County"
       ],
@@ -2864,13 +4030,80 @@
       "issued_records": 90,
       "current_issued": 13,
       "planning_records": 10,
+      "issued_by_type": {
+        "COMMERCIAL": 6,
+        "SINGLE_FAMILY": 79,
+        "MULTIFAMILY": 5
+      },
+      "current_by_type": {
+        "COMMERCIAL": 2,
+        "SINGLE_FAMILY": 11
+      },
+      "observed_permit_types": {
+        "Electrical Only": 161,
+        "Mechanical Only": 344,
+        "Re-Roof": 158,
+        "Siding Only": 63,
+        "Solar/Wind PV System": 108,
+        "Accessory Apartment": 25,
+        "Signs": 72,
+        "Remodel (C)": 57,
+        "Addition": 25,
+        "Demolition": 13,
+        "Plumbing Only (C)": 2,
+        "Electrical Only (C)": 13,
+        "Remodel": 78,
+        "Racking (C)": 10,
+        "New Commercial Building": 2,
+        "Garage/Carport": 7,
+        "Mechanical/Plumbing": 1,
+        "Plumbing Only": 71,
+        "Basement Finish": 22,
+        "Electricle Vehicle Charge": 2,
+        "ReRoof (C)": 8,
+        "Repair (C)": 5,
+        "Interior Finish (C)": 13,
+        "Mechanical Only (C)": 7,
+        "Single Family Dwelling": 79,
+        "Cell Site/Tower": 4,
+        "New Commercial Build": 1,
+        "Deck/Covered Patio": 16,
+        "Addition (C)": 2,
+        "Accessory Buildings": 20,
+        "Electricle Charge": 1,
+        "Generator": 11,
+        "Retaining Wall": 11,
+        "ReRoof": 1,
+        "Walkout Basement": 4,
+        "Electricle Vehicle": 2,
+        "New Commercial Bldg": 4,
+        "Repair": 6,
+        "Walkout Basement Ent": 4,
+        "Fireworks (F)": 7,
+        "Mechanical": 5,
+        "Town Homes": 5,
+        "Sewer/Water Meter": 2,
+        "Pool/Spa": 10,
+        "Temporary Event Tent": 2,
+        "Mechanical and Plumbing": 5,
+        "Mobile/Modular": 6,
+        "Accessory Buildings (C)": 3,
+        "Solar/Wind PV System (C)": 1,
+        "Electricle Vehicle Charg": 2,
+        "Demolition (C)": 2,
+        "Remodel \u00a9": 1,
+        "Other (C)": 3,
+        "Interior Finish": 2
+      },
       "latest_issuance": "2026-11-30",
+      "last_issuance_success_at": "2026-12-05T21:21:02+00:00",
       "gap": null
     },
     {
       "name": "Panguitch",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Garfield County"
       ],
@@ -2878,13 +4111,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Paradise",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Cache County"
       ],
@@ -2892,13 +4130,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Paragonah",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Iron County"
       ],
@@ -2906,13 +4149,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Park City",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Summit County",
         "Wasatch County"
@@ -2921,13 +4169,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 9,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": "Official planning notices are tracked separately from Summit County permits. A public issued-permit feed remains unverified."
     },
     {
       "name": "Parowan",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Iron County"
       ],
@@ -2935,13 +4188,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Payson",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Utah County"
       ],
@@ -2949,13 +4207,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 1,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Perry",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Box Elder County"
       ],
@@ -2963,13 +4226,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 6,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Plain City",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Weber County"
       ],
@@ -2977,13 +4245,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Pleasant Grove",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Utah County"
       ],
@@ -2991,13 +4264,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 8,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Pleasant View",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Weber County"
       ],
@@ -3005,13 +4283,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Plymouth",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Box Elder County"
       ],
@@ -3019,13 +4302,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Portage",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Box Elder County"
       ],
@@ -3033,13 +4321,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Price",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Carbon County"
       ],
@@ -3047,13 +4340,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 2,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Providence",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Cache County"
       ],
@@ -3061,13 +4359,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Provo",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "live",
       "counties": [
         "Utah County"
       ],
@@ -3075,13 +4378,47 @@
       "issued_records": 392,
       "current_issued": 44,
       "planning_records": 0,
+      "issued_by_type": {
+        "SINGLE_FAMILY": 237,
+        "COMMERCIAL": 32,
+        "MULTIFAMILY": 123
+      },
+      "current_by_type": {
+        "SINGLE_FAMILY": 26,
+        "COMMERCIAL": 3,
+        "MULTIFAMILY": 15
+      },
+      "observed_permit_types": {
+        "Mechanical": 809,
+        "Electrical": 373,
+        "Sign": 119,
+        "Remodel": 548,
+        "Garage/Carport": 20,
+        "Demolition": 68,
+        "ReRoof": 251,
+        "Addition": 80,
+        "New Construction": 392,
+        "Plumbing": 98,
+        "Solar/Alternative Power": 138,
+        "Disaster Rebuild/Repair": 20,
+        "Accessory Building/Shed": 31,
+        "Fence Over 7 Feet": 6,
+        "Pool": 26,
+        "Deck": 45,
+        "Temporary Trailer": 1,
+        "Residential Accessory Dwelling Unit": 2,
+        "Mobile Home": 7,
+        "Parking Lot Only": 1
+      },
       "latest_issuance": "2026-12-03",
+      "last_issuance_success_at": "2026-12-05T21:21:02+00:00",
       "gap": null
     },
     {
       "name": "Randolph",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Rich County"
       ],
@@ -3089,13 +4426,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Redmond",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Sevier County"
       ],
@@ -3103,13 +4445,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Richfield",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Sevier County"
       ],
@@ -3117,13 +4464,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Richmond",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Cache County"
       ],
@@ -3131,13 +4483,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "River Heights",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Cache County"
       ],
@@ -3145,13 +4502,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Riverdale",
       "type": "municipality",
       "source_status": "stale",
+      "coverage_status": "partial",
       "counties": [
         "Weber County"
       ],
@@ -3159,13 +4521,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 1,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Riverton",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Salt Lake County"
       ],
@@ -3173,13 +4540,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 10,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Rockville",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Washington County"
       ],
@@ -3187,13 +4559,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Rocky Ridge",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Juab County"
       ],
@@ -3201,13 +4578,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Roosevelt",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Duchesne County"
       ],
@@ -3215,13 +4597,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Roy",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Weber County"
       ],
@@ -3229,13 +4616,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 2,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Rush Valley",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Tooele County"
       ],
@@ -3243,13 +4635,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Salem",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Utah County"
       ],
@@ -3257,13 +4654,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Salina",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Sevier County"
       ],
@@ -3271,27 +4673,45 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Salt Lake City",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "export_needed",
       "counties": [
         "Salt Lake County"
       ],
-      "source_url": "https://www.slc.gov/planning/public-meetings/open-houses/",
+      "source_url": "https://www.slc.gov/buildingservices/how-to-research-building-permits-online/",
       "issued_records": 6,
       "current_issued": 0,
       "planning_records": 15,
+      "issued_by_type": {
+        "MULTIFAMILY": 2,
+        "COMMERCIAL": 1,
+        "SINGLE_FAMILY": 3
+      },
+      "current_by_type": {},
+      "observed_permit_types": {
+        "New multifamily building": 2,
+        "New commercial building": 1,
+        "New single-family dwelling": 3
+      },
       "latest_issuance": "2024-12-20",
-      "gap": "Planning and six verified archival building permits. Current individual permits can be researched in Accela."
+      "last_issuance_success_at": null,
+      "gap": "Accela supports individual record research. Bulk date-range coverage could not be verified. The GIS archive ends February 21, 2025."
     },
     {
       "name": "Sandy",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Salt Lake County"
       ],
@@ -3299,13 +4719,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 2,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Santa Clara",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Washington County"
       ],
@@ -3313,13 +4738,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Santaquin",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Juab County",
         "Utah County"
@@ -3328,13 +4758,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 3,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Saratoga Springs",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Utah County"
       ],
@@ -3342,13 +4777,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Scipio",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Millard County"
       ],
@@ -3356,13 +4796,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Scofield",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Carbon County"
       ],
@@ -3370,13 +4815,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Sigurd",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Sevier County"
       ],
@@ -3384,13 +4834,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Smithfield",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Cache County"
       ],
@@ -3398,13 +4853,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Snowville",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Box Elder County"
       ],
@@ -3412,13 +4872,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "South Jordan",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Salt Lake County"
       ],
@@ -3426,13 +4891,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 13,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "South Ogden",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Weber County"
       ],
@@ -3440,13 +4910,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "South Salt Lake",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "live",
       "counties": [
         "Salt Lake County"
       ],
@@ -3454,13 +4929,30 @@
       "issued_records": 2,
       "current_issued": 1,
       "planning_records": 0,
+      "issued_by_type": {
+        "COMMERCIAL": 2
+      },
+      "current_by_type": {
+        "COMMERCIAL": 1
+      },
+      "observed_permit_types": {
+        "Sign Permit": 15,
+        "Commercial Tenant Improvement": 35,
+        "Residential Remodel": 13,
+        "Commercial Building Permit": 2,
+        "Residential Addition": 4,
+        "Interior Demolition": 1,
+        "Residential Building Permit": 8
+      },
       "latest_issuance": "2026-10-30",
+      "last_issuance_success_at": null,
       "gap": "The city publishes monthly issued-permit reports. The collector checks the three most recent editions daily."
     },
     {
       "name": "South Weber",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Davis County"
       ],
@@ -3468,13 +4960,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Spanish Fork",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Utah County"
       ],
@@ -3482,13 +4979,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 5,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Spring City",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Sanpete County"
       ],
@@ -3496,13 +4998,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Spring Lake",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Utah County"
       ],
@@ -3510,13 +5017,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Springdale",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Washington County"
       ],
@@ -3524,13 +5036,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Springville",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Utah County"
       ],
@@ -3538,13 +5055,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "St. George",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Washington County"
       ],
@@ -3552,13 +5074,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 5,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": "The city development tracker lists permit-release approvals. Individual issuance still needs a verified source."
     },
     {
       "name": "Sterling",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Sanpete County"
       ],
@@ -3566,13 +5093,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Stockton",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Tooele County"
       ],
@@ -3580,13 +5112,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Sunset",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Davis County"
       ],
@@ -3594,13 +5131,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Syracuse",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Davis County"
       ],
@@ -3608,13 +5150,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 8,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Tabiona",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Duchesne County"
       ],
@@ -3622,13 +5169,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Taylorsville",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Salt Lake County"
       ],
@@ -3636,13 +5188,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 5,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Tooele",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Tooele County"
       ],
@@ -3650,13 +5207,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 3,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Toquerville",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Washington County"
       ],
@@ -3664,13 +5226,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Torrey",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Wayne County"
       ],
@@ -3678,13 +5245,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Town of Independence",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Wasatch County"
       ],
@@ -3692,13 +5264,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Tremonton",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Box Elder County"
       ],
@@ -3706,13 +5283,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 2,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Trenton",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Cache County"
       ],
@@ -3720,13 +5302,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Tropic",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Garfield County"
       ],
@@ -3734,13 +5321,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Uintah",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Weber County"
       ],
@@ -3748,13 +5340,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Vernal",
       "type": "municipality",
       "source_status": "stale",
+      "coverage_status": "partial",
       "counties": [
         "Uintah County"
       ],
@@ -3762,13 +5359,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 2,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Vernon",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Tooele County"
       ],
@@ -3776,13 +5378,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Vineyard",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Utah County"
       ],
@@ -3790,13 +5397,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 2,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "Virgin",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Washington County"
       ],
@@ -3804,13 +5416,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Wales",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Sanpete County"
       ],
@@ -3818,13 +5435,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Wallsburg",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Wasatch County"
       ],
@@ -3832,13 +5454,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Washington City",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Washington County"
       ],
@@ -3846,13 +5473,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 5,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": "The Building Department lists an application portal. A public issued-permit feed remains unverified."
     },
     {
       "name": "Washington Terrace",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Weber County"
       ],
@@ -3860,13 +5492,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Wellington",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Carbon County"
       ],
@@ -3874,13 +5511,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Wellsville",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Cache County"
       ],
@@ -3888,13 +5530,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Wendover",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Tooele County"
       ],
@@ -3902,13 +5549,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "West Bountiful",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Davis County"
       ],
@@ -3916,13 +5568,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 3,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "West Haven City",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Weber County"
       ],
@@ -3930,13 +5587,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "West Jordan",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Salt Lake County"
       ],
@@ -3944,13 +5606,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 18,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "West Point",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Davis County"
       ],
@@ -3958,13 +5625,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 4,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
     },
     {
       "name": "West Valley City",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Salt Lake County"
       ],
@@ -3972,27 +5644,37 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 13,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": "Official planning records are tracked. Individual issued-permit feed still needs verification."
     },
     {
       "name": "White City",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "export_needed",
       "counties": [
         "Salt Lake County"
       ],
-      "source_url": null,
+      "source_url": "https://www.msd.utah.gov/205/Building-Services",
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "The MSD provides building permit services here. See Greater Salt Lake Municipal Services District for the issued-permit coverage gap."
     },
     {
       "name": "Willard",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Box Elder County"
       ],
@@ -4000,25 +5682,35 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Willow",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [],
       "source_url": null,
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Woodland Hills",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Utah County"
       ],
@@ -4026,13 +5718,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Woodruff",
       "type": "municipality",
       "source_status": null,
+      "coverage_status": "source_unavailable",
       "counties": [
         "Rich County"
       ],
@@ -4040,13 +5737,18 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
-      "gap": null
+      "last_issuance_success_at": null,
+      "gap": "A usable individual issued-permit source has yet to be verified."
     },
     {
       "name": "Woods Cross",
       "type": "municipality",
       "source_status": "healthy",
+      "coverage_status": "partial",
       "counties": [
         "Davis County"
       ],
@@ -4054,8 +5756,31 @@
       "issued_records": 0,
       "current_issued": 0,
       "planning_records": 17,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
       "latest_issuance": null,
+      "last_issuance_success_at": null,
       "gap": null
+    },
+    {
+      "name": "Greater Salt Lake Municipal Services District",
+      "type": "district",
+      "source_status": null,
+      "coverage_status": "export_needed",
+      "counties": [
+        "Salt Lake County"
+      ],
+      "source_url": "https://www.msd.utah.gov/205/Building-Services",
+      "issued_records": 0,
+      "current_issued": 0,
+      "planning_records": 0,
+      "issued_by_type": {},
+      "current_by_type": {},
+      "observed_permit_types": {},
+      "latest_issuance": null,
+      "last_issuance_success_at": null,
+      "gap": "The public BuildingPermits layer ends June 2, 2022. Request a current register for the MSD's service areas."
     }
   ]
 }
