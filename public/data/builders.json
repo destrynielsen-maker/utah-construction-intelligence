@@ -1,8 +1,16 @@
 {
-  "generated_at": "2026-12-05T22:47:12+00:00",
+  "contract_version": 1,
+  "generated_at": "2026-12-05T22:56:41+00:00",
+  "as_of_date": "2026-12-05",
+  "population": "Observed current issued records within collected issuer scopes",
+  "observed_current_issued": 62,
+  "issued_with_named_contractor": 61,
+  "issued_without_named_contractor": 1,
+  "retained_issuance": 0,
   "builders": [
     {
       "contractor": "Jacobsen Construction Company, Inc.",
+      "reported_roles": [],
       "permits_90d": 13,
       "retained_permits_90d": 0,
       "single_family": 0,
@@ -16,6 +24,7 @@
     },
     {
       "contractor": "Brighton Homes Utah II, LLC",
+      "reported_roles": [],
       "permits_90d": 8,
       "retained_permits_90d": 0,
       "single_family": 8,
@@ -29,6 +38,7 @@
     },
     {
       "contractor": "Alpine Homes LLC",
+      "reported_roles": [],
       "permits_90d": 5,
       "retained_permits_90d": 0,
       "single_family": 5,
@@ -42,6 +52,7 @@
     },
     {
       "contractor": "Lennar Homes of Utah, LLC",
+      "reported_roles": [],
       "permits_90d": 3,
       "retained_permits_90d": 0,
       "single_family": 3,
@@ -55,6 +66,9 @@
     },
     {
       "contractor": "DRM Construction",
+      "reported_roles": [
+        "General contractor"
+      ],
       "permits_90d": 2,
       "retained_permits_90d": 0,
       "single_family": 0,
@@ -68,6 +82,9 @@
     },
     {
       "contractor": "Pinnacle Builders",
+      "reported_roles": [
+        "Builder (city permit report)"
+      ],
       "permits_90d": 2,
       "retained_permits_90d": 0,
       "single_family": 2,
@@ -81,6 +98,7 @@
     },
     {
       "contractor": "Praus LLC",
+      "reported_roles": [],
       "permits_90d": 2,
       "retained_permits_90d": 0,
       "single_family": 0,
@@ -94,6 +112,9 @@
     },
     {
       "contractor": "Arive Homes",
+      "reported_roles": [
+        "Builder (city permit report)"
+      ],
       "permits_90d": 2,
       "retained_permits_90d": 0,
       "single_family": 2,
@@ -107,6 +128,9 @@
     },
     {
       "contractor": "Tri Pointe Homes",
+      "reported_roles": [
+        "Builder (city permit report)"
+      ],
       "permits_90d": 2,
       "retained_permits_90d": 0,
       "single_family": 2,
@@ -120,6 +144,7 @@
     },
     {
       "contractor": "IVORY HOMES",
+      "reported_roles": [],
       "permits_90d": 2,
       "retained_permits_90d": 0,
       "single_family": 2,
@@ -133,6 +158,9 @@
     },
     {
       "contractor": "Whitehaven Builders LLC",
+      "reported_roles": [
+        "Builder (city permit report)"
+      ],
       "permits_90d": 2,
       "retained_permits_90d": 0,
       "single_family": 2,
@@ -146,6 +174,7 @@
     },
     {
       "contractor": "RICHMOND AMERICAN HOMES OF UTAH, INC",
+      "reported_roles": [],
       "permits_90d": 2,
       "retained_permits_90d": 0,
       "single_family": 2,
@@ -159,6 +188,9 @@
     },
     {
       "contractor": "Layton Construction",
+      "reported_roles": [
+        "General contractor identified by the VA"
+      ],
       "permits_90d": 1,
       "retained_permits_90d": 0,
       "single_family": 0,
@@ -172,6 +204,7 @@
     },
     {
       "contractor": "Brett Heywood",
+      "reported_roles": [],
       "permits_90d": 1,
       "retained_permits_90d": 0,
       "single_family": 0,
@@ -185,6 +218,7 @@
     },
     {
       "contractor": "Tom Stuart Construction",
+      "reported_roles": [],
       "permits_90d": 1,
       "retained_permits_90d": 0,
       "single_family": 0,
@@ -198,6 +232,9 @@
     },
     {
       "contractor": "Hughes General Contractors",
+      "reported_roles": [
+        "Builder (city permit report)"
+      ],
       "permits_90d": 1,
       "retained_permits_90d": 0,
       "single_family": 0,
@@ -211,6 +248,9 @@
     },
     {
       "contractor": "PNE Construction",
+      "reported_roles": [
+        "Builder (city permit report)"
+      ],
       "permits_90d": 1,
       "retained_permits_90d": 0,
       "single_family": 0,
@@ -224,6 +264,7 @@
     },
     {
       "contractor": "Gordon Milar Construction LLC",
+      "reported_roles": [],
       "permits_90d": 1,
       "retained_permits_90d": 0,
       "single_family": 1,
@@ -237,6 +278,7 @@
     },
     {
       "contractor": "VELLINGA CUSTOM HOMES INC",
+      "reported_roles": [],
       "permits_90d": 1,
       "retained_permits_90d": 0,
       "single_family": 1,
@@ -250,6 +292,9 @@
     },
     {
       "contractor": "Superior Excavation & Construction LLC",
+      "reported_roles": [
+        "General contractor"
+      ],
       "permits_90d": 1,
       "retained_permits_90d": 0,
       "single_family": 0,
@@ -263,6 +308,9 @@
     },
     {
       "contractor": "Torchlight LLC",
+      "reported_roles": [
+        "Builder (city permit report)"
+      ],
       "permits_90d": 1,
       "retained_permits_90d": 0,
       "single_family": 1,
@@ -276,6 +324,9 @@
     },
     {
       "contractor": "Datwyler Construction LLC",
+      "reported_roles": [
+        "Builder (city permit report)"
+      ],
       "permits_90d": 1,
       "retained_permits_90d": 0,
       "single_family": 1,
@@ -289,6 +340,7 @@
     },
     {
       "contractor": "Kevin Jimenez",
+      "reported_roles": [],
       "permits_90d": 1,
       "retained_permits_90d": 0,
       "single_family": 1,
@@ -302,6 +354,9 @@
     },
     {
       "contractor": "Whitehaven Builders",
+      "reported_roles": [
+        "Builder (city permit report)"
+      ],
       "permits_90d": 1,
       "retained_permits_90d": 0,
       "single_family": 1,
@@ -315,6 +370,7 @@
     },
     {
       "contractor": "Butterfield Construction LLC",
+      "reported_roles": [],
       "permits_90d": 1,
       "retained_permits_90d": 0,
       "single_family": 0,
@@ -328,6 +384,7 @@
     },
     {
       "contractor": "Scott Hatch Homes, LLC",
+      "reported_roles": [],
       "permits_90d": 1,
       "retained_permits_90d": 0,
       "single_family": 1,
@@ -341,6 +398,7 @@
     },
     {
       "contractor": "Les Allen Construction Management",
+      "reported_roles": [],
       "permits_90d": 1,
       "retained_permits_90d": 0,
       "single_family": 1,
@@ -354,6 +412,7 @@
     },
     {
       "contractor": "Mountain View Homes Design Build, LLC",
+      "reported_roles": [],
       "permits_90d": 1,
       "retained_permits_90d": 0,
       "single_family": 1,
