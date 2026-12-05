@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T21:24:18+00:00",
+  "generated_at": "2026-12-05T21:29:38+00:00",
   "jurisdictions": [
     {
       "name": "Beaver County",
@@ -530,7 +530,7 @@
         "Commercial: Retaining Wall, Monument": 1
       },
       "latest_issuance": "2026-10-31",
-      "last_issuance_success_at": "2026-12-05T21:24:18+00:00",
+      "last_issuance_success_at": "2026-12-05T21:29:38+00:00",
       "gap": "The county publishes individual permits in a PDF. Request a regular export for missing periods and fields."
     },
     {
@@ -4096,7 +4096,7 @@
         "Interior Finish": 2
       },
       "latest_issuance": "2026-11-30",
-      "last_issuance_success_at": "2026-12-05T21:24:18+00:00",
+      "last_issuance_success_at": "2026-12-05T21:29:38+00:00",
       "gap": null
     },
     {
@@ -4411,7 +4411,7 @@
         "Parking Lot Only": 1
       },
       "latest_issuance": "2026-12-03",
-      "last_issuance_success_at": "2026-12-05T21:24:18+00:00",
+      "last_issuance_success_at": "2026-12-05T21:29:38+00:00",
       "gap": null
     },
     {
