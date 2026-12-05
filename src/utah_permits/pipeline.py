@@ -431,6 +431,21 @@ def _collect_exports(root, existing, previous_sources, generated_at, as_of):
         yield health, keys
 
 
+def _needs_scheduled_issuance_check(previous: dict, scheduled: bool) -> bool:
+    return (scheduled and not previous.get("last_scheduled_issuance_attempt_at")
+            and bool(previous.get("issued_records_seen") or previous.get("last_issuance_success_at")))
+
+
+def _record_scheduled_issuance_health(health: dict, previous: dict, scheduled: bool, generated_at: str) -> None:
+    for field in ("last_scheduled_issuance_attempt_at", "last_scheduled_issuance_success_at"):
+        if previous.get("scope_id") == health.get("scope_id") and previous.get(field):
+            health[field] = previous[field]
+    if scheduled and (health.get("issued_records_seen") or health.get("last_issuance_success_at")):
+        health["last_scheduled_issuance_attempt_at"] = generated_at
+        if health.get("issued_records_seen"):
+            health["last_scheduled_issuance_success_at"] = generated_at
+
+
 def run(root: Path) -> dict:
     now = datetime.now(timezone.utc).replace(microsecond=0)
     generated_at = now.isoformat()
@@ -442,11 +457,14 @@ def run(root: Path) -> dict:
     source_status: list[dict] = []
     total_collected = 0
     current_issued_keys = set()
+    scheduled = os.environ.get("GITHUB_EVENT_NAME") == "schedule"
 
     for collector in COLLECTORS:
         previous = previous_sources.get(collector.name)
         interval = getattr(collector, "interval_hours", None)
-        if interval and previous and previous.get("last_attempt_at") and previous.get("scope_id") == collector.SCOPE_ID:
+        if (interval and previous and previous.get("last_attempt_at")
+                and previous.get("scope_id") == collector.SCOPE_ID
+                and not _needs_scheduled_issuance_check(previous, scheduled)):
             previous_attempt = datetime.fromisoformat(previous["last_attempt_at"])
             if now - previous_attempt < timedelta(hours=interval):
                 health = dict(previous)
@@ -482,11 +500,12 @@ def run(root: Path) -> dict:
             current_issued_keys.update(source_leads)
             health["current_issued_leads"] = len(source_leads)
         except Exception as exc:
-            source_status.append(
-                _failed_source_status(collector, exc, previous, existing, generated_at, as_of)
-            )
+            health = _failed_source_status(collector, exc, previous, existing, generated_at, as_of)
+            source_status.append(health)
+        _record_scheduled_issuance_health(health, previous or {}, scheduled, generated_at)
 
     for health, keys in _collect_exports(root, existing, previous_sources, generated_at, as_of):
+        _record_scheduled_issuance_health(health, previous_sources.get(health["source"], {}), scheduled, generated_at)
         source_status.append(health)
         current_issued_keys.update(keys)
 

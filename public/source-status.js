@@ -54,6 +54,7 @@ async function loadSourceStatus() {
     const entries = [];
     if (source.newest_permit_date) entries.push(['Latest permit issue', displayDate(source.newest_permit_date)]);
     if (source.last_issuance_success_at) entries.push(['Last successful permit check', displayDate(source.last_issuance_success_at, true)]);
+    if (source.last_scheduled_issuance_success_at) entries.push(['Last successful scheduled permit check', displayDate(source.last_scheduled_issuance_success_at, true)]);
     if (source.source_observed_on) entries.push(['Agency export date', displayDate(source.source_observed_on)]);
     if (source.latest_project_date) entries.push(['Latest project or hearing date', displayDate(source.latest_project_date)]);
     if (source.latest_construction_date && source.latest_construction_date !== source.latest_project_date) {
