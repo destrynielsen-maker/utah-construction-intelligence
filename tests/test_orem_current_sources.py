@@ -1,12 +1,30 @@
 from __future__ import annotations
 
 import unittest
+from datetime import date
+from types import SimpleNamespace
+from unittest.mock import Mock
 
 from utah_permits.classify import classify_permit
 from utah_permits.collectors.orem import OremCollector
 
 
 class OremCurrentSourceTests(unittest.TestCase):
+    def test_previous_annual_report_remains_collectable_until_new_report_is_posted(self):
+        collector = OremCollector()
+        previous = "https://orem.gov/docs/Building-Permits-2026.pdf"
+        monthly = "https://orem.gov/docs/Building-Permits-Dec-2026.pdf"
+        current = "https://orem.gov/docs/Building-Permits-2027.pdf"
+        session = Mock()
+        session.get.return_value = SimpleNamespace(
+            raise_for_status=lambda: None,
+            text=f'<a href="{previous}">Building Permits 2026</a><a href="{monthly}">Monthly Building Permit Reports</a>',
+        )
+        first_week = date(2027, 1, 7)
+        self.assertEqual(collector.discover_report_urls(session, first_week), (previous, monthly))
+        session.get.return_value.text += f'<a href="{current}">Building Permits 2027</a>'
+        self.assertEqual(collector.discover_report_urls(session, first_week), (current, None))
+
     def test_active_projects_keeps_only_explicit_ground_up_noncompleted_rows(self):
         csv_text = "\n".join([
             'Name of Project,Address,Description | Late Update:,"August 19, 2026"',
