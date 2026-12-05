@@ -38,7 +38,8 @@ async function showCoverage() {
   }
 
   function link(cell, name, href) {
-    if (!href?.startsWith('https://') && !href?.startsWith('./?') && !href?.startsWith('planning.html?')) return;
+    if (!href?.startsWith('https://') && !href?.startsWith('./?') &&
+        !href?.startsWith('planning.html?') && !href?.startsWith('applications.html?')) return;
     const anchor = document.createElement('a');
     anchor.href = href;
     anchor.textContent = name;
@@ -103,6 +104,11 @@ async function showCoverage() {
         planning.textContent = row.planning_status === 'available'
           ? 'Project source available. No rows in the published view.'
           : projectLabels[row.planning_status] || 'Project availability unverified';
+      }
+      if (row.application_records) {
+        const entry = document.createElement('p');
+        link(entry, `${row.application_records} building applications`, 'applications.html?' + params);
+        planning.append(entry);
       }
       const links = tr.insertCell();
       if (row.issuance_source_url) link(links, row.access_method === 'lookup_only' ? 'Agency permit lookup' : 'Building records source', row.issuance_source_url);

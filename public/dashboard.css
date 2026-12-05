@@ -54,7 +54,8 @@
 .badge-retained { color: var(--warning-text); background: var(--warning-bg); }
 .mobile-sort { display: none; }
 #permit-results th { padding: .2rem; }
-#permit-results th:last-child { min-width: 9.25rem; }
+#permit-results th:has([data-sort="permit"]) { min-width: 9.25rem; }
+.score-explanation { margin-top: .5rem; }
 .sort-btn { border: 0; border-radius: 4px; width: 100%; text-align: left; color: var(--muted); white-space: nowrap; }
 .sort-btn:focus-visible { outline-offset: -3px; }
 #permit-results th[aria-sort] .sort-btn { color: var(--text); background: var(--selected); }

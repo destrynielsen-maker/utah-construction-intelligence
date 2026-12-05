@@ -49,6 +49,10 @@
     <p id="agency-help" hidden>Permit details may require sign-in or access from the issuing agency.</p>
     <dl id="fields" hidden></dl>
     <a id="source" target="_blank" rel="noopener noreferrer" hidden>View source evidence</a>
+    <details id="permit-events" hidden>
+      <summary>Recorded changes</summary>
+      <ul id="event-list" aria-live="polite"></ul>
+    </details>
   </article>
 </main>
 <script>
@@ -61,25 +65,72 @@ function httpsUrl(value){
   }
 }
 
+function showEventHistory(id) {
+  const history=document.getElementById('permit-events');
+  const list=document.getElementById('event-list');
+  history.hidden=false;
+  const item=text=>{
+    const row=document.createElement('li');
+    row.textContent=text;
+    list.append(row);
+    return row;
+  };
+  const readable=value=>value && typeof value==='object' ? value.status||value.stage?.replaceAll('_',' ')||JSON.stringify(value) : String(value??'Unknown');
+  history.addEventListener('toggle',async()=>{
+    if(!history.open || history.dataset.loaded) return;
+    history.dataset.loaded='true';
+    list.replaceChildren();
+    try {
+      const response=await fetch('data/permit_events.json',{cache:'no-cache'});
+      if(!response.ok) throw Error('Changes unavailable');
+      const {events}=await response.json();
+      const matching=events.filter(event=>event.permit_key===id);
+      if(!matching.length) item('No recorded changes for this record.');
+      for(const event of matching){
+        const observed=new Date(event.observed_at).toLocaleString('en-US',{timeZone:'America/Denver'});
+        const date=event.official_event_date ? `Official event date ${event.official_event_date}. ` : '';
+        const row=item(`${event.field.replaceAll('_',' ')} · ${readable(event.previous_value)} → ${readable(event.new_value)}. ${date}Observed ${observed} Mountain Time.`);
+        const evidence=httpsUrl(Object.values(event.evidence||{})[0]?.source_url);
+        if(evidence){
+          const link=document.createElement('a');
+          link.href=evidence.href;
+          link.textContent='Official evidence';
+          row.append(' ',link);
+        }
+      }
+    } catch {
+      item('Recorded changes could not be loaded.');
+      delete history.dataset.loaded;
+    }
+  });
+}
+
 async function showPermit(){
   const get=id=>document.getElementById(id);
   const parameters=new URLSearchParams(location.search);
   const id=parameters.get('id');
   const planning=parameters.get('view')==='planning';
-  const datasets=planning?['planning','permits']:['permits','planning'];
+  const datasets=planning?['planning','applications','permits']:['permits','applications','planning'];
   let record;
   for(const dataset of datasets){
     const response=await fetch('data/'+dataset+'.json',{cache:'no-cache'});
-    if(!response.ok) throw new Error('Data unavailable');
+    if(!response.ok) continue;
     const payload=await response.json();
-    const candidates=dataset==='planning'?[...payload.projects,...(payload.archived_applications||[])]:payload.permits;
+    const candidates=dataset==='planning'?[...payload.projects,...(payload.archived_applications||[])]
+      :dataset==='applications'?payload.applications:payload.permits;
     record=candidates.find(permit=>permit.key===id);
     if(record) break;
   }
   if(!record){ get('stage').textContent='This permit record was not found.'; return; }
   const project=record.record_stage==='project';
-  const projectStages={PLANNING:'Planning activity',APPLICATION:'Application filed',APPROVED:'Approved application',READY_TO_ISSUE:'Ready for issuance'};
-  get('stage').textContent=project?(projectStages[record.raw?.lead_stage]||'Construction activity'):record.record_stage==='completed'?'Completed record':record.record_stage==='inactive'?'Inactive permit':record.retained_issuance?'Current issued permit · stale source':record.current_collection?'Current issued permit':'Historical issued permit';
+  const applicationStages={application:'Building application',correction_required:'Building application · correction required',
+    review_approved:'Building application · review approved',under_review:'Building application · last reported under review',
+    ready_to_issue:'Building application · last reported ready for issuance'};
+  const applicationLabel=applicationStages[record.normalized_stage]||'Building application';
+  get('stage').textContent=project?(record.record_kind==='building_application'?applicationLabel:
+    record.record_kind==='planning'?'Planning activity':'Construction activity'):
+    record.record_stage==='completed'?'Completed record':record.record_stage==='inactive'?'Inactive permit':
+    record.retained_issuance?'Current issued permit · stale source':record.current_collection?'Current issued permit':'Historical issued permit';
   if(project) get('stage').classList.add('badge-review');
   else if(record.current_collection) get('stage').classList.add('badge-issued');
   get('heading').textContent=record.project_name||record.address||record.permit_number;
@@ -98,9 +149,12 @@ async function showPermit(){
   const activityDateLabel=record.activity_date_type ? record.activity_date_type.replaceAll('_',' ') : 'Activity date';
   const area=record.square_footage==null ? record.area : `${record.square_footage.toLocaleString()} sq ft`;
   const fields=[[project?'Project or case number':'Permit number',raw.agency_case_number||record.permit_number],['Jurisdiction',record.jurisdiction],['Site address',record.address],
+    ['Lifecycle stage',record.normalized_stage?.replaceAll('_',' ')],
     ['Work type',record.permit_type],['IBC construction type',record.construction_type,record.construction_type_source_url],
-    [project?activityDateLabel[0].toUpperCase()+activityDateLabel.slice(1):'Issue date',record.activity_date??record.issued_date],['Application entered',record.application_date??raw.application_recorded_date],
-    ['Inspection date',record.inspection_date??raw.inspection_date],['Finalized date',record.completion_date??raw.completion_date],['Agency status',record.status],['Reported contractor',record.contractor],
+    [project?activityDateLabel[0].toUpperCase()+activityDateLabel.slice(1):'Issue date',project?record.activity_date??record.issued_date:record.issue_date??record.issued_date],['Application entered',record.application_date??raw.application_recorded_date],
+    ['Review date',record.review_date],['Reported review result',record.review_result],
+    ['Inspection date',record.inspection_date??raw.inspection_date],['Inspection status',record.inspection_status==='unknown'?'Unknown':record.inspection_status],
+    ['Finalized date',record.completion_date??raw.completion_date],['Closure date',record.closure_date],['Agency status',record.official_status??record.status],['Reported contractor',record.contractor],
     ['Contractor role',record.contractor_role??raw.contractor_role],['Work classification',raw.work_classification],
     ['Units',record.units],['Valuation',valuation],['Building area',area],['Parcel',record.apn],
     ['Subdivision',raw.subdivision],['Lot',raw.lot],['Record check',verification],
@@ -127,6 +181,7 @@ async function showPermit(){
     group.append(term,detail);get('fields').append(group);
   }
   get('fields').hidden=false;
+  showEventHistory(record.key);
   const source=httpsUrl(record.source_url);
   if(source){
     get('source').href=source.href;

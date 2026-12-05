@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Utah building applications</title>
+  <meta name="color-scheme" content="light dark">
+  <script src="appearance.js"></script>
+  <link rel="stylesheet" href="appearance.css">
+  <link rel="stylesheet" href="coverage.css">
+  <script src="record-csv.js" defer></script>
+  <script src="planning.js" defer></script>
+</head>
+<body data-record-view="applications">
+<header class="site-header">
+  <div>
+    <h1>Building application history</h1>
+    <p class="muted">Search retained applications by permit number, project, or address. Stages show the latest status reported by the agency.</p>
+    <nav aria-label="Dashboard sections">
+      <a href="./">Utah permit dashboard</a>
+      <a href="applications.html" aria-current="page">Building applications</a>
+      <a href="planning.html">Planning and project activity</a>
+      <a href="coverage.html">Utah coverage</a>
+    </nav>
+  </div>
+  <div class="appearance-control" hidden>
+    <label for="appearance">Appearance</label>
+    <select id="appearance">
+      <option value="light">Soft Light</option>
+      <option value="dark">Slate Dark</option>
+      <option value="system" selected>Use System</option>
+    </select>
+  </div>
+</header>
+<main class="subpage">
+  <section class="panel" aria-label="Building application records">
+    <div class="filter">
+      <label>Permit number, project, or address <input id="project-search" type="search"></label>
+      <label>Jurisdiction <select id="project-city"><option value="">All jurisdictions</option></select></label>
+      <label>Stage <select id="project-stage"><option value="">All stages</option></select></label>
+      <label>Activity from <input id="project-from" type="date"></label>
+      <label>Activity through <input id="project-through" type="date"></label>
+      <button id="project-export" type="button" disabled>Export filtered CSV</button>
+    </div>
+    <p><a href="data/applications.csv" download>Download all application records</a></p>
+    <p id="count" class="muted" aria-live="polite">Loading building applications…</p>
+    <div class="table-wrap stacked-table" role="region" aria-label="Building applications" tabindex="0"><table role="table">
+      <thead><tr><th scope="col">Activity date</th><th scope="col">Jurisdiction</th><th scope="col">Application</th><th scope="col">Last reported stage</th><th scope="col">Site</th><th scope="col">Evidence</th></tr></thead>
+      <tbody id="projects" role="rowgroup"></tbody>
+    </table></div>
+  </section>
+</main>
+</body>
+</html>

@@ -68,7 +68,7 @@ class Permit:
     @property
     def is_inactive(self) -> bool:
         return (self.status or "").strip().lower() in {
-            "closed", "void", "cancelled", "canceled", "expired", "withdrawn", "revoked", "suspended", "returned for correction",
+            "closed", "void", "cancelled", "canceled", "expired", "withdrawn", "revoked", "suspended",
         }
 
     def to_dict(self) -> dict[str, Any]:
