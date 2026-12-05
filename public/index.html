@@ -13,7 +13,10 @@
 <body>
 <header class="site-header">
   <div>
-    <h1>Utah Construction Intelligence</h1>
+    <div class="universe-title-row">
+      <h1 class="universe-title"><span id="universe-title-text" class="universe-title-text">Kelley Salesman of the Universe UTAH PAGE!!</span></h1>
+      <button id="title-motion-toggle" class="title-motion-toggle" type="button" aria-controls="universe-title-text" hidden>Pause animation</button>
+    </div>
     <p>Single-family, multifamily and commercial permits and construction activity</p>
     <nav aria-label="Dashboard sections">
       <a href="planning.html">Planning and project activity</a>
@@ -119,6 +122,16 @@
     </div>
   </details>
 </main>
+<script>
+const animatedTitle = document.querySelector('#universe-title-text');
+const titleMotionButton = document.querySelector('#title-motion-toggle');
+titleMotionButton.hidden = false;
+animatedTitle.classList.add('is-spinning');
+titleMotionButton.addEventListener('click', () => {
+  const spinning = animatedTitle.classList.toggle('is-spinning');
+  titleMotionButton.textContent = spinning ? 'Pause animation' : 'Resume animation';
+});
+</script>
 <script src="source-status.js" defer></script>
 <script>
 const money = n => n == null ? '—' : new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
