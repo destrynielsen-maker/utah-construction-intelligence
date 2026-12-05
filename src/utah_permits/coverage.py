@@ -36,7 +36,7 @@ _LOOKUP_GAPS = {
 _ISSUANCE_SCOPES = {
     "Provo": "Rolling 730-day ArcGIS query",
     "Orem": "Latest annual report and matching monthly supplement when available",
-    "Ogden": "Latest City Recorder monthly issue report",
+    "Ogden": "Readable issued forms from linked City Recorder monthly PDFs intersecting the last 90 days",
     "South Salt Lake": "Three latest city monthly issue reports",
     "Summit County": "Latest county issued-permit PDF",
 }

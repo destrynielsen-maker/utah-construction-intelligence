@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 from calendar import month_abbr
-from datetime import date, datetime
+from collections import Counter
+from datetime import date, datetime, timedelta
 import re
 import subprocess
 from urllib.parse import urlencode, urljoin, urlsplit, urlunsplit
@@ -15,13 +16,15 @@ from ..models import Permit
 _MONTHS = {name.lower(): index for index, name in enumerate(month_abbr) if name}
 _NUMBER = re.compile(r"\bPermit No\.\s*([A-Z]+\d+-20\d{2})")
 _DATE = re.compile(r"\bIssue Date:\s*(\d{1,2}/\d{1,2}/20\d{2})")
+_EXPIRATION = re.compile(r"\bExpiration Date:\s*(\d{1,2}/\d{1,2}/20\d{2})")
 _STATUS = re.compile(r"\bPermit Status:\s*([^\r\n]+)")
+_ISSUED_STATUSES = {"issued", "completed", "finaled"}
 _FIELDS = {"Subdivision": "subdivision", "Lot #": "lot"}
 
 
 class OgdenCollector:
     name = "Ogden"
-    SCOPE_ID = "city-recorder-monthly-building-permits-v1"
+    SCOPE_ID = "city-recorder-linked-monthly-building-permits-90d-v2"
     interval_hours = 48
     landing_url = "https://www.ogdencity.gov/1944/Building-Permits?bidId="
 
@@ -30,7 +33,39 @@ class OgdenCollector:
         today = today or date.today()
         index = session.get(self.landing_url, timeout=18)
         index.raise_for_status()
-        month, url = self.latest_report(index.text, index.url, today)
+        reports, unlinked = self.recent_reports(index.text, index.url, today)
+        rows = {}
+        notes = []
+        conflicts = set()
+        for month, url in reports:
+            permits, counts = self.reconcile_report(self._read_report(session, url), url, month, today)
+            if not permits:
+                raise RuntimeError(f"Ogden's {month:%B %Y} report yielded no confirmed issued permits")
+            notes.append(
+                f"{month:%B %Y}: {counts['pages']} PDF pages, {counts['forms']} readable permit forms, "
+                f"{len(permits)} unique issued permits, {counts['nonissued']} nonissued forms excluded, "
+                f"{counts['out_of_period']} outside the report month or after the collection date, "
+                f"{counts['duplicates']} repeated forms, {counts['review']} held for review, "
+                f"{counts['continuations']} continuation or unclassified text pages, and "
+                f"{counts['image_only']} pages without extractable text."
+            )
+            for permit in permits:
+                previous = rows.setdefault(permit.key, permit)
+                if previous.issued_date != permit.issued_date:
+                    conflicts.add(permit.key)
+            if counts["review"]:
+                conflicts.add(month.isoformat())
+        if unlinked:
+            notes.append("Months without a linked edition: " + ", ".join(f"{month:%B %Y}" for month in unlinked) + ".")
+        notes.append("Coverage is limited to readable forms in the linked editions. Publication dates and an independent monthly permit total are unavailable.")
+        return CollectionResult(
+            self.name, list(rows.values()), self.landing_url, " ".join(notes),
+            scope_id=self.SCOPE_ID,
+            issuance_error=("Ogden report forms need review: " + ", ".join(sorted(conflicts))) if conflicts else None,
+        )
+
+    @staticmethod
+    def _read_report(session, url: str) -> str:
         with session.get(url, timeout=(10, 35), stream=True) as report:
             report.raise_for_status()
             pdf = bytearray()
@@ -40,20 +75,29 @@ class OgdenCollector:
                     raise RuntimeError("Ogden monthly report exceeds the 65 MB download limit")
         if not pdf.startswith(b"%PDF"):
             raise RuntimeError("Ogden monthly report did not return a PDF")
-        text = subprocess.run(
+        return subprocess.run(
             ["pdftotext", "-layout", "-", "-"], input=bytes(pdf), capture_output=True, check=True, timeout=45,
         ).stdout.decode("utf-8")
-        rows = self.parse_report(text, url, month, today)
-        if not rows:
-            raise RuntimeError("Ogden monthly report yielded no confirmed issued permits")
-        return CollectionResult(
-            self.name, rows, self.landing_url,
-            f"City Recorder permit forms for {month:%B %Y}. Issued and completed records only.",
-            scope_id=self.SCOPE_ID,
-        )
 
     @classmethod
     def latest_report(cls, html: str, base_url: str, today: date) -> tuple[date, str]:
+        return max(cls._linked_reports(html, base_url, today))
+
+    @classmethod
+    def recent_reports(cls, html: str, base_url: str, today: date) -> tuple[list[tuple[date, str]], list[date]]:
+        month = (today - timedelta(days=90)).replace(day=1)
+        expected = set()
+        while month <= today:
+            expected.add(month)
+            month = (month.replace(day=28) + timedelta(days=4)).replace(day=1)
+        reports = sorted({(month, url) for month, url in cls._linked_reports(html, base_url, today) if month in expected})
+        reported_months = {month for month, _ in reports}
+        if not reports or len(reported_months) != len(reports):
+            raise RuntimeError("Ogden City Recorder page did not identify an unambiguous recent permit report")
+        return reports, sorted(expected - reported_months)
+
+    @staticmethod
+    def _linked_reports(html: str, base_url: str, today: date) -> list[tuple[date, str]]:
         reports = []
         for anchor in BeautifulSoup(html, "html.parser").select("a[href]"):
             month = _MONTHS.get(anchor.get_text(" ", strip=True).lower())
@@ -65,17 +109,41 @@ class OgdenCollector:
                     reports.append((report_month, urlunsplit(url._replace(query=url.query or urlencode({"bidId": ""}), fragment=""))))
         if not reports:
             raise RuntimeError("Ogden City Recorder page did not list a dated monthly permit report")
-        return max(reports)
+        return reports
 
     @classmethod
     def parse_report(cls, text: str, url: str, month: date, today: date) -> list[Permit]:
+        return cls.reconcile_report(text, url, month, today)[0]
+
+    @classmethod
+    def reconcile_report(cls, text: str, url: str, month: date, today: date) -> tuple[list[Permit], Counter]:
         rows = {}
-        for page_number, page in enumerate(text.split("\f"), 1):
+        ambiguous = set()
+        # pdftotext ends each page, including the last one, with a form feed.
+        pages = text.removesuffix("\f").split("\f")
+        counts = Counter(pages=len(pages))
+        for page_number, page in enumerate(pages, 1):
             number, issued, status = _NUMBER.search(page), _DATE.search(page), _STATUS.search(page)
-            if not number or not issued or not status or status[1].strip().lower() not in {"issued", "completed", "finaled"}:
+            if not number:
+                if issued or status:
+                    counts["review"] += 1
+                else:
+                    counts["continuations" if page.strip() else "image_only"] += 1
                 continue
-            issue = datetime.strptime(issued[1], "%m/%d/%Y").date()
+            counts["forms"] += 1
+            if status and status[1].strip().lower() not in _ISSUED_STATUSES:
+                counts["nonissued"] += 1
+                continue
+            if not status or not issued:
+                counts["review"] += 1
+                continue
+            try:
+                issue = datetime.strptime(issued[1], "%m/%d/%Y").date()
+            except ValueError:
+                counts["review"] += 1
+                continue
             if issue.replace(day=1) != month or issue > today:
+                counts["out_of_period"] += 1
                 continue
             fields = {}
             for label, key in _FIELDS.items():
@@ -91,6 +159,13 @@ class OgdenCollector:
             contractor = cls._general_contractor(page)
             square_feet = cls._amount(page, "Total Sq Feet")
             construction_type = cls._line_value(page, "Construction Type")
+            expiration = _EXPIRATION.search(page)
+            expiration_date = None
+            if expiration:
+                try:
+                    expiration_date = datetime.strptime(expiration[1], "%m/%d/%Y").date().isoformat()
+                except ValueError:
+                    pass
             permit = Permit(
                 "UT", cls.name, number[1], issue.isoformat(), kind or "Building permit",
                 location[0].replace(" ,", ",") if location else "", "Ogden City Recorder",
@@ -102,10 +177,15 @@ class OgdenCollector:
                      "work_classification": work, "description": description,
                      "agency_report_month": month.isoformat(), "construction_type": construction_type,
                      "contractor_role": "General contractor" if contractor else None,
-                     "square_feet": square_feet, **fields},
+                     "square_feet": square_feet, "expiration_date": expiration_date, **fields},
             )
-            rows.setdefault(permit.key, permit)
-        return list(rows.values())
+            previous = rows.setdefault(permit.key, permit)
+            if previous is not permit:
+                counts["duplicates"] += 1
+                if (previous.issued_date, previous.address, previous.status) != (permit.issued_date, permit.address, permit.status):
+                    ambiguous.add(permit.key)
+        counts["review"] += len(ambiguous)
+        return [permit for key, permit in rows.items() if key not in ambiguous], counts
 
     @staticmethod
     def _line_value(page: str, label: str) -> str | None:
