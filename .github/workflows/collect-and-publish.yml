@@ -29,6 +29,24 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Check whether this push needs a data refresh
+        id: refresh
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          refresh=true
+          if [[ "$GITHUB_EVENT_NAME" == push && "$BEFORE_SHA" =~ ^[a-f0-9]{40}$ && -s public/data/permits.json && -s public/data/sources.json ]] &&
+            git fetch --no-tags --depth=1 origin "$BEFORE_SHA" &&
+            git diff --quiet "$BEFORE_SHA" "$GITHUB_SHA" -- . \
+              ':(exclude,glob)public/**/*.html' \
+              ':(exclude,glob)public/**/*.css' \
+              ':(exclude,glob)public/**/*.js' \
+              ':(exclude).github/workflows/collect-and-publish.yml'; then
+            refresh=false
+            echo "Publishing the existing data for a presentation-only update."
+          fi
+          echo "required=$refresh" >> "$GITHUB_OUTPUT"
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -39,6 +57,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Ensure PDF text extraction is available
+        if: steps.refresh.outputs.required == 'true'
         run: |
           if ! command -v pdftotext >/dev/null; then
             sudo apt-get update
@@ -51,11 +70,13 @@ jobs:
         run: python -m unittest discover -s tests -v
 
       - name: Collect and generate dashboard/RSS
+        if: steps.refresh.outputs.required == 'true'
         env:
           PYTHONPATH: src
         run: python -m utah_permits.main
 
       - name: Save updated permit history
+        if: steps.refresh.outputs.required == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
