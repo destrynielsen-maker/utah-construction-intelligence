@@ -148,7 +148,7 @@ async function showPermit(){
   const verification=project?'Screened official project source':'Screened official permit source';
   const activityDateLabel=record.activity_date_type ? record.activity_date_type.replaceAll('_',' ') : 'Activity date';
   const area=record.square_footage==null ? record.area : `${record.square_footage.toLocaleString()} sq ft`;
-  const fields=[[project?'Project or case number':'Permit number',raw.agency_case_number||record.permit_number],['Jurisdiction',record.jurisdiction],['Site address',record.address],
+  const fields=[[project?'Project or case number':'Permit number',raw.agency_case_number||record.permit_number],['Jurisdiction',record.jurisdiction],['District service area',record.district_service_area],['Site address',record.address],
     ['Lifecycle stage',record.normalized_stage?.replaceAll('_',' ')],
     ['Work type',record.permit_type],['IBC construction type',record.construction_type,record.construction_type_source_url],
     [project?activityDateLabel[0].toUpperCase()+activityDateLabel.slice(1):'Issue date',project?record.activity_date??record.issued_date:record.issue_date??record.issued_date],['Application entered',record.application_date??raw.application_recorded_date],
@@ -173,6 +173,7 @@ async function showPermit(){
   if(record.square_footage_source_url) fields.push(['Area evidence',record.square_footage_scope||'View official area source',record.square_footage_source_url]);
   const supportingSource=raw.corroborating_source_url||raw.agency_export_url||raw.corroborating_url;
   if(supportingSource) fields.push(['Supporting agency record','View supporting record',supportingSource]);
+  if(raw.district_dashboard_url) fields.push(['District public search','Open the district’s permit dashboard',raw.district_dashboard_url]);
   for(const [label,value,evidence] of fields){
     const group=document.createElement('div');
     if(label==='Official agenda description'||label==='Work description') group.className='agenda-description';

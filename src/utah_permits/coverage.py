@@ -11,12 +11,15 @@ from .public_contract import CONTRACT_VERSION, COVERAGE_METADATA_FIELDS, mountai
 
 
 _INVENTORY = json.loads(Path(__file__).with_name("utah_jurisdictions.json").read_text(encoding="utf-8"))
-_MSD_SERVICE_AREAS = {"Brighton", "Copperton", "Emigration Canyon", "Kearns", "Magna", "White City"}
+_MSD_SERVICE_AREAS = {
+    "Brighton": "Brighton", "Copperton": "Copperton", "Emigration Canyon": "Emigration Canyon",
+    "Kearns": "Kearns", "Magna": "Magna", "Magna City": "Magna", "White City": "White City",
+}
 _MSD_BUILDING = "https://www.msd.utah.gov/205/Building-Services"
 _EXPORT_GAPS = {
     DISTRICT: (
-        "The public BuildingPermits layer ends June 2, 2022. Current individual issuance is unverified.",
-        "Obtain and reconcile a current BuildingPermits register for the district's service areas.",
+        "The legacy e360 archive ends June 2, 2022. The district has a separate Cityworks issuance register.",
+        "Use the district register for the published period and confirm older or missing records against a dated agency export.",
         _MSD_BUILDING,
     ),
     "Salt Lake City": (
@@ -43,6 +46,7 @@ _LOOKUP_GAPS = {
 }
 _ISSUANCE_SCOPES = {
     "Provo": "Rolling 730-day ArcGIS query",
+    "Greater Salt Lake MSD Cityworks": "District Cityworks Building register",
     "Orem": "Latest annual report and matching monthly supplement when available",
     "Ogden": "Readable issued forms from linked City Recorder monthly PDFs intersecting the last 90 days",
     "South Salt Lake": "Three latest city monthly issue reports",
@@ -57,6 +61,7 @@ _ISSUANCE_LABELS = {
     "lookup_only": "Individual permit lookup only",
     "source_unverified": "Issued-permit source unverified",
     "not_researched": "Issued-permit source research pending",
+    "district_service": "District-issued building permits",
 }
 
 
@@ -131,7 +136,7 @@ def _issuance_coverage(name: str, issuance: dict, retained: int, candidate: bool
             return "partial", "The latest check has no individual issued rows to show for the checked source."
         return "partial", "The current set of individual issued permits is only partly verified."
     if name in _MSD_SERVICE_AREAS:
-        return "source_unverified", "The district provides building permit services here. Current district issuance is unverified."
+        return "district_service", "The district issues building permits for this area."
     if name in _EXPORT_GAPS:
         return "historical_snapshot", _EXPORT_GAPS[name][0]
     if name in _LOOKUP_GAPS:
@@ -144,6 +149,8 @@ def _issuance_coverage(name: str, issuance: dict, retained: int, candidate: bool
 
 
 def _current_count_status(coverage: str, issuance: dict, current: int) -> str:
+    if coverage == "district_service":
+        return "district_service"
     if coverage == "failed":
         return "failed_refresh"
     if issuance.get("issuance_status") == "incomplete":
@@ -175,8 +182,8 @@ def _coverage_details(name: str, statuses: list[dict], retained: int, current: i
                                          or (None, None, None))
     if name in _HISTORICAL_SOURCES and not issuance:
         gap = gap_note
-    if name in _MSD_SERVICE_AREAS:
-        next_step = f"Check the current district register and service area under {DISTRICT}."
+    if scope == "district_service":
+        next_step = "Check the district's service-area records and source freshness."
         issuance_url = _MSD_BUILDING
     if scope == "verified_collection":
         gap = issuance.get("coverage_scope_note") or _INVENTORY["notes"].get(name) or gap
@@ -204,7 +211,8 @@ def _coverage_details(name: str, statuses: list[dict], retained: int, current: i
     technical = next(iter(checks)) if len(checks) == 1 else "partial" if checks else "not_configured"
     acquisition = (
         "verified_collection" if scope == "verified_collection" else
-        "export_needed" if name in _EXPORT_GAPS or name in _MSD_SERVICE_AREAS
+        "district_service" if scope == "district_service" else
+        "export_needed" if (name in _EXPORT_GAPS and (not issuance or name != DISTRICT))
         or any(s["source_kind"] == "agency_permit_export" for s in issuance_sources) else
         scope if scope in {"lookup_only", "not_researched"} else
         "source_unverified" if not issuance else scope
@@ -239,7 +247,7 @@ def _coverage_details(name: str, statuses: list[dict], retained: int, current: i
 
 
 def known_authorities() -> set[str]:
-    return set(_INVENTORY["county"]) | set(_INVENTORY["municipality"]) | _MSD_SERVICE_AREAS | {DISTRICT}
+    return set(_INVENTORY["county"]) | set(_INVENTORY["municipality"]) | _MSD_SERVICE_AREAS.keys() | {DISTRICT}
 
 
 def canonical_issuer_id(name: str) -> str:
@@ -284,7 +292,7 @@ def write_coverage(data_dir: Path, source_status: list[dict], permits: list[Perm
     rows = []
     authorities = {
         "county": set(_INVENTORY["county"]) | {p for p in health if p.endswith(" County")},
-        "municipality": set(_INVENTORY["municipality"]) | _MSD_SERVICE_AREAS |
+        "municipality": set(_INVENTORY["municipality"]) | _MSD_SERVICE_AREAS.keys() |
                         {p for p in health if p != DISTRICT and not p.endswith(" County")},
         "district": {DISTRICT},
     }
@@ -294,12 +302,13 @@ def write_coverage(data_dir: Path, source_status: list[dict], permits: list[Perm
             details = _coverage_details(name, statuses, issued[name], current[name], activity[name])
             historical = details["issuance_coverage"] == "historical_snapshot"
             counties = [name] if authority_type == "county" else (
-                ["Salt Lake County"] if name == DISTRICT or name in _MSD_SERVICE_AREAS | {"Magna City"}
+                ["Salt Lake County"] if name == DISTRICT or name in _MSD_SERVICE_AREAS
                 else _INVENTORY["municipal_counties"].get(name, [])
             )
             rows.append({
                 "name": name, "canonical_issuer_id": canonical_issuer_id(name), "type": authority_type, "counties": counties,
-                "service_provider": DISTRICT if name in _MSD_SERVICE_AREAS | {"Magna City"} else None,
+                "service_provider": DISTRICT if name in _MSD_SERVICE_AREAS else None,
+                "service_area": _MSD_SERVICE_AREAS.get(name),
                 "issued_records": issued[name], "current_issued": current[name],
                 "retained_current_issued": retained[name], "planning_records": activity[name],
                 "application_records": application_counts[name],

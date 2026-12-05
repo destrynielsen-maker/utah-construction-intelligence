@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 
 from .agency_exports import EXPORT_KIND
+from .collectors.msd_cityworks import SOURCE_KIND as MSD_CITYWORKS_KIND
 from .collectors.riverton_issued import SOURCE_KIND as RIVERTON_ISSUED_KIND
 from .collectors.saratoga_springs_building import SOURCE_KIND as SARATOGA_BUILDING_KIND
 from .models import Permit
@@ -45,9 +46,9 @@ def _source_specific_classification(p: Permit) -> tuple[str, bool, str] | None:
         if p.has_issue_date and category in {"SINGLE_FAMILY", "MULTIFAMILY", "COMMERCIAL"}:
             return category, True, "HIGH"
         return "OTHER", False, "HIGH"
-    if p.raw.get("source_kind") == RIVERTON_ISSUED_KIND:
+    if p.raw.get("source_kind") in {RIVERTON_ISSUED_KIND, MSD_CITYWORKS_KIND}:
         category = p.raw.get("new_building_category")
-        if p.has_issue_date and category in {"SINGLE_FAMILY", "MULTIFAMILY"}:
+        if p.has_issue_date and category in {"SINGLE_FAMILY", "MULTIFAMILY", "COMMERCIAL"}:
             return category, True, "HIGH"
         return "OTHER", False, "HIGH"
     if p.raw.get("source_kind") == EXPORT_KIND:
