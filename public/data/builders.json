@@ -1,10 +1,10 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-05T23:08:35+00:00",
+  "generated_at": "2026-12-05T23:13:06+00:00",
   "as_of_date": "2026-12-05",
   "population": "Observed current issued records within collected issuer scopes",
-  "observed_current_issued": 205,
-  "issued_with_named_contractor": 64,
+  "observed_current_issued": 213,
+  "issued_with_named_contractor": 72,
   "issued_without_named_contractor": 141,
   "retained_issuance": 0,
   "builders": [
@@ -35,6 +35,22 @@
         "Provo"
       ],
       "top_score": 20
+    },
+    {
+      "contractor": "Edge Construction LLC",
+      "reported_roles": [
+        "Primary Contractor"
+      ],
+      "permits_90d": 7,
+      "retained_permits_90d": 0,
+      "single_family": 3,
+      "multifamily": 4,
+      "commercial": 0,
+      "combined_valuation": 6454748.0,
+      "jurisdictions": [
+        "Riverton"
+      ],
+      "top_score": 52
     },
     {
       "contractor": "Alpine Homes LLC",
@@ -469,6 +485,22 @@
       "combined_valuation": 5925.0,
       "jurisdictions": [
         "Provo"
+      ],
+      "top_score": 20
+    },
+    {
+      "contractor": "Moore Homes, LLC",
+      "reported_roles": [
+        "Primary Contractor"
+      ],
+      "permits_90d": 1,
+      "retained_permits_90d": 0,
+      "single_family": 1,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 0,
+      "jurisdictions": [
+        "Riverton"
       ],
       "top_score": 20
     }
