@@ -74,6 +74,8 @@ async function showCoverage() {
         detail(issuance, `Verified period ${row.verified_coverage_start} through ${row.verified_coverage_end}`);
       } else if (row.observed_issuance_start && row.observed_issuance_end) {
         detail(issuance, `Observed issue dates ${row.observed_issuance_start} through ${row.observed_issuance_end}`);
+      } else if (row.retained_issuance_start && row.retained_issuance_end) {
+        detail(issuance, `Retained issue dates ${row.retained_issuance_start} through ${row.retained_issuance_end}`);
       } else if (row.latest_issuance) {
         detail(issuance, `Latest retained issue date ${row.latest_issuance}`);
       }
