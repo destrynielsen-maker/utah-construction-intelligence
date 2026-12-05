@@ -1,0 +1,32 @@
+{
+  "exports": [
+    {
+      "authority": "Salt Lake City",
+      "file": "salt-lake-city-permits.example.csv",
+      "source_url": "https://www.slc.gov/buildingservices/how-to-research-building-permits-online/",
+      "observed_on": "2026-12-05",
+      "issued_only": false,
+      "columns": {
+        "issuing_authority": "Issuing Authority",
+        "permit_number": "Permit Number",
+        "permit_type": "Permit Type",
+        "work_description": "Work Description",
+        "project_name": "Project Name",
+        "address": "Site Address",
+        "status": "Official Status",
+        "issued_date": "Official Issue Date",
+        "application_date": "Application Date",
+        "completion_date": "Completion Date",
+        "inspection_date": "Inspection Date",
+        "building_use": "Building Use",
+        "construction_type": "Construction Type",
+        "valuation": "Reported Valuation",
+        "square_footage": "Reported Building Square Feet",
+        "units": "Dwelling Units",
+        "contractor": "Reported Contractor",
+        "contractor_role": "Contractor Role",
+        "record_url": "Public Permit Record URL"
+      }
+    }
+  ]
+}

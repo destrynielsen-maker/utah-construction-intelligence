@@ -1,0 +1,41 @@
+# Salt Lake City building issuance acquisition
+
+## Coverage and official routes
+
+Salt Lake City Building Services issues building permits within Salt Lake City. A mailing address in Salt Lake City can fall outside that service area. Permit records for South Salt Lake, the Greater Salt Lake Municipal Services District and other separate issuers belong to their issuing authorities.
+
+On December 5, 2026, the city's online permit research instructions and monthly reports index both loaded. Anonymous requests from the collection workspace to both the city-linked Accela landing page and the Accela Building search page returned HTTP 403 with a Cloudflare block response. The check stopped at that response. Query limits, date-filter meanings, pagination and completeness for a closed month remain unverified. The city instructions describe individual searches by address or permit number. [Official research guide](https://www.slc.gov/buildingservices/how-to-research-building-permits-online/) · [Accela landing page](https://aca-prod.accela.com/SLCREF/Welcome.aspx) · [Accela Building search](https://aca-prod.accela.com/SLCREF/Cap/CapHome.aspx?TabName=HOME&module=Building)
+
+The newest listing on the official monthly index during this check was October 2026. The report gives 846 permits across all permit types and projects that account for 59 housing units. The separate building-permit lines show 65 commercial and 161 residential issuances. Those lines include building work beyond new construction, and the report separately lists quick-turnaround and mechanical, electrical and plumbing categories. It supplies no individual permits. Use totals only after aligning definitions, departments, permit types and dates with an official register. [Monthly index](https://www.slc.gov/buildingservices/home/building-services-monthly-reports/) · [October report, page 1](https://www.slcdocs.com/building/October_Report_2026.pdf#page=1)
+
+The city GIS archive's latest known row is residential addition `BLD2023-07278`, issued February 21, 2025. The public query returned zero rows with `PermitIssuance` on or after March 1, 2025, and zero for October 2026. The monthly report's positive counts show that those GIS results reflect a collection gap. The dashboard's six retained qualifying city permits were issued in 2024. The planning page independently tracks city planning notices. **Verified current issued-permit period from Accela or an agency register: none.** [City GIS permit layer](https://maps.slc.gov/server/rest/services/Accela/Accela_Permits_v2/MapServer/1) · [Utah coverage](https://destrynielsen-maker.github.io/utah-construction-intelligence/coverage.html)
+
+## Draft records request for review
+
+**Subject — Salt Lake City Building Services permit issuance register, January 1, 2025 onward**
+
+Please provide the existing electronic Accela Building Services permit issuance register for permits issued by Salt Lake City on or after January 1, 2025 through the latest complete reporting date. Please include existing records for all building permit work types so that categories can be reconciled before filtering for new construction. A CSV or XLSX export is preferred.
+
+For the first sample, please provide the entire closed period from October 1 through October 31, 2026, based on the official permit issue date. Please identify the categories and departments the register includes and excludes. If available, please include the official unfiltered counts by permit type and work scope or describe how the October monthly report counts relate to this export. Please give the extract date and reporting period.
+
+Please provide the following existing public fields where available. Include the official permit number as text, issuing authority, permit type, work type or description, project name, site address, official issue date and permit status, application and inspection dates, completion date, building use and explicitly identified construction type, permit valuation, building area and its measurement scope, authorized dwelling units, reported contractor and role, and a public record-specific link. If an existing permit table has child rows for addresses or units, please identify the parent permit key and whether quantities apply to an individual child or the full permit.
+
+Please include any existing guidance on status values, the difference between application, issue and export dates, cancellation or correction handling, and whether a recurring export or approved public API already exists. Please omit sensitive application materials and private contact information. If any fee or reuse conditions apply, please provide them and a sample of the data before any billable work.
+
+[City public records portal](https://saltlakecityut.justfoia.com/publicportal/home/newrequest)
+
+## Preview the requested format
+
+The proposed CSV contains only a header row. The example manifest lives under documentation and uses a placeholder extract date and official guide link. Preview in a separate folder from production data.
+
+```sh
+preview_dir=$(mktemp -d)
+mkdir -p "$preview_dir/data/agency-exports"
+cp docs/examples/salt-lake-city/agency-exports.example.json "$preview_dir/data/agency-exports.json"
+cp docs/examples/salt-lake-city/salt-lake-city-permits.example.csv "$preview_dir/data/agency-exports/"
+PYTHONPATH=src python -m utah_permits.agency_exports --root "$preview_dir" "Salt Lake City"
+```
+
+The example preview should report zero accepted rows and zero new IDs. For a supplied register, replace the example file, map each field to its actual unambiguous header, and use the actual published or received date and official export link. Preserve numbers as text, align ISO or US-format date-only fields with agency definitions, and quarantine conflicts. Leave unavailable optional columns unmapped. Treat status, official issue date and independently identified building work as separate evidence. Map contractor names only from verified contractor fields. Use a record link only when it opens the specific permit.
+
+Before enabling an export, reconcile October's raw and unique counts by work type and official issue date against agency totals for the same scope. Record exclusions, duplicate or child rows, unresolved conflicts and exact bounds. Verify sample records in the city's official interface or against supporting evidence the city supplies. Preserve existing keys across overlaps. Report historical backfills and the newest verified issued period separately. Then validate in a distinct hosted run before a production publication. [Importer documentation](AGENCY_PERMIT_REGISTERS.md)
