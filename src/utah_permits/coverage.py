@@ -14,18 +14,205 @@ _MSD_SERVICE_AREAS = {"Brighton", "Copperton", "Emigration Canyon", "Kearns", "M
 _MSD_BUILDING = "https://www.msd.utah.gov/205/Building-Services"
 _EXPORT_GAPS = {
     DISTRICT: (
-        "The public BuildingPermits layer ends June 2, 2022. Request a current register for the MSD's service areas.",
+        "The public BuildingPermits layer ends June 2, 2022. Current individual issuance is unverified.",
+        "Obtain and reconcile a current BuildingPermits register for the district's service areas.",
         _MSD_BUILDING,
     ),
     "Salt Lake City": (
-        "Accela supports individual record research. Bulk date-range coverage could not be verified. The GIS archive ends February 21, 2025.",
+        "Current building issuance is unverified. Accela offers individual lookups, and the public GIS archive ends February 21, 2025.",
+        "Verify complete Accela date-range retrieval or validate an official city permit register.",
         "https://www.slc.gov/buildingservices/how-to-research-building-permits-online/",
     ),
     "Summit County": (
-        "The county publishes individual permits in a PDF. Request a regular export for missing periods and fields.",
+        "The county PDF supplies individual permits for the dates observed below. Current coverage depends on newer editions.",
+        "Find the next county report or obtain an official export for the missing period.",
         "https://www.summitcountyutah.gov/558/Issued-Building-Permits",
     ),
 }
+_LOOKUP_GAPS = {
+    "Lehi": "The city's building-permit portal supports individual lookups. Bulk issuance is unverified.",
+}
+_ISSUANCE_SCOPES = {
+    "Provo": "Rolling 730-day ArcGIS query",
+    "Orem": "Latest annual report and matching monthly supplement when available",
+    "Ogden": "Latest City Recorder monthly issue report",
+    "South Salt Lake": "Three latest city monthly issue reports",
+    "Summit County": "Latest county issued-permit PDF",
+}
+_ISSUANCE_LABELS = {
+    "verified_collection": "Issuance source checked",
+    "partial": "Limited issuance collection",
+    "stale": "Issuance report overdue",
+    "failed": "Issuance check failed",
+    "historical_snapshot": "Historical issuance only",
+    "lookup_only": "Individual permit lookup only",
+    "source_unverified": "Issued-permit source unverified",
+    "not_researched": "Issued-permit source research pending",
+}
+
+
+def normalize_source_health(entry: dict, generated_at: str) -> dict:
+    """Expose a stable health schema on both refreshed and older cached entries."""
+    source = entry["source"]
+    issued = entry.get("issued_records_seen") or 0
+    project = entry.get("project_records_seen") or 0
+    technical = entry.get("technical_status") or ("error" if entry.get("status") == "error" else "unknown")
+    period_start = entry.get("verified_coverage_start")
+    period_end = entry.get("verified_coverage_end")
+    verified_zero = bool(entry.get("verified_zero_issuance") and period_start and period_end and period_start <= period_end
+                         and technical == "ok" and not issued and entry.get("issuance_status") != "error")
+    issuance = "ok" if verified_zero else entry.get("issuance_status") or (
+        "error" if technical == "error" and entry.get("newest_permit_date") else "ok" if issued else "unavailable"
+    )
+    issues_permits = bool(
+        source in _ISSUANCE_SCOPES or entry.get("source_kind") == "agency_permit_export" or issued
+        or entry.get("newest_permit_date") or issuance in {"ok", "error"}
+    )
+    project_source = bool(
+        project or entry.get("latest_project_date") or entry.get("project_snapshot_date") or not issues_permits
+    )
+    kinds = []
+    if issues_permits:
+        kinds.append("issued_permits")
+    if project_source:
+        kinds.append("building_applications" if source == "Provo" else "project_activity")
+    attempted = entry.get("last_attempt_at") == generated_at
+    last_issuance_success = entry.get("last_issuance_success_at") or (
+        entry.get("last_success_at") if issuance == "ok" else None
+    )
+    defaults = dict.fromkeys((
+        "scope_id", "source_kind", "source_observed_on", "source_url", "oldest_permit_date", "newest_permit_date",
+        "latest_project_date", "latest_construction_date", "project_snapshot_date", "last_attempt_at",
+        "last_success_at", "last_scheduled_issuance_attempt_at", "last_scheduled_issuance_success_at",
+        "days_since_newest_permit", "freshness_threshold_days", "previous_records_seen", "record_count_change_pct",
+        "cached_records", "cached_qualifying_records", "review_count", "file_sha256",
+    ))
+    scope = entry.get("report_scope") or (
+        "Agency permit register" if entry.get("source_kind") == "agency_permit_export" else _ISSUANCE_SCOPES.get(source)
+    )
+    return {
+        **defaults, "issuing_authority": source, "status": "unknown", "freshness_status": "unknown", "volume_status": "unknown",
+        "records_seen": 0, "qualifying_records": 0, "current_issued_leads": 0,
+        "cached_data_available": False, "note": "", **entry,
+        "technical_status": technical, "issued_records_seen": issued, "project_records_seen": project,
+        "issuance_status": issuance, "last_issuance_success_at": last_issuance_success,
+        "record_kinds": kinds, "attempted_in_publication": attempted, "verified_zero_issuance": verified_zero,
+        "verified_coverage_start": period_start, "verified_coverage_end": period_end, "report_scope": scope,
+    }
+
+
+def _issuance_coverage(name: str, issuance: dict, retained: int, candidate: bool) -> tuple[str, str]:
+    if issuance:
+        if issuance["technical_status"] == "error" or issuance["issuance_status"] == "error":
+            return "failed", "The latest issued-permit check failed. Previously verified records remain available where collected."
+        if issuance["freshness_status"] == "stale":
+            return "stale", "The latest observed issue date is outside this source's freshness window."
+        if issuance["verified_zero_issuance"] or (
+            issuance["status"] == "healthy" and issuance["issued_records_seen"] and issuance["freshness_status"] == "fresh"
+        ):
+            return "verified_collection", "Individual issuance has been checked for this source's stated scope."
+        if not issuance["issued_records_seen"]:
+            return "partial", "The latest check has no individual issued rows to show for the checked source."
+        return "partial", "The current set of individual issued permits is only partly verified."
+    if name in _MSD_SERVICE_AREAS:
+        return "source_unverified", "The district provides building permit services here. Current district issuance is unverified."
+    if name in _EXPORT_GAPS:
+        return "historical_snapshot", _EXPORT_GAPS[name][0]
+    if name in _LOOKUP_GAPS:
+        return "lookup_only", _LOOKUP_GAPS[name]
+    if retained:
+        return "historical_snapshot", "Retained permits are searchable. Current individual issued-permit collection is unverified."
+    if candidate:
+        return "source_unverified", "An agency source is identified. Its current individual issued-permit coverage is unverified."
+    return "not_researched", "An official source for current individual issued permits has yet to be identified."
+
+
+def _current_count_status(coverage: str, issuance: dict, current: int) -> str:
+    if coverage == "failed":
+        return "failed_refresh"
+    if coverage == "stale":
+        return "stale"
+    if current:
+        return "observed"
+    if issuance.get("verified_zero_issuance"):
+        return "verified_zero"
+    if issuance.get("issued_records_seen"):
+        return "no_qualifying_rows"
+    if issuance:
+        return "no_collected_rows"
+    return "unverified"
+
+
+def _coverage_details(name: str, statuses: list[dict], retained: int, current: int, projects: int) -> dict:
+    sources = _INVENTORY["candidate_sources"]
+    issuance_sources = [s for s in statuses if "issued_permits" in s["record_kinds"]]
+    issuance = max(issuance_sources, key=lambda s: (
+        s["technical_status"] == "ok" and s["issuance_status"] == "ok" and s["freshness_status"] == "fresh",
+        bool(s["current_issued_leads"]), s["last_issuance_success_at"] or "",
+    ), default={})
+    project_sources = [s for s in statuses if set(s["record_kinds"]) & {"project_activity", "building_applications"}]
+    project_source = next((s for s in project_sources if s["technical_status"] == "ok"), None)
+    scope, gap = _issuance_coverage(name, issuance, retained, bool(sources.get(name) or statuses))
+    gap_note, next_step, issuance_url = _EXPORT_GAPS.get(name, (None, None, None))
+    if name in _MSD_SERVICE_AREAS:
+        next_step = f"Check the current district register and service area under {DISTRICT}."
+        issuance_url = _MSD_BUILDING
+    if scope == "verified_collection":
+        gap = _INVENTORY["notes"].get(name) or gap
+        next_step = None
+    elif next_step is None:
+        if scope == "failed":
+            next_step = "Restore access and validate the next official issued-permit refresh."
+        elif scope == "stale":
+            next_step = "Verify the next dated official report for the missing period."
+        elif issuance:
+            next_step = "Reconcile the checked source with an official report for the same dates and permit types."
+        elif scope == "lookup_only":
+            next_step = "Test bounded retrieval or obtain a dated issued-permit register from the building department."
+        else:
+            next_step = "Identify the responsible building office and verify an official register with dated individual permits."
+    if scope != "verified_collection":
+        local_note = _INVENTORY["notes"].get(name) if not gap_note and (name not in _MSD_SERVICE_AREAS) else None
+        supplement = gap_note if gap_note and scope != "historical_snapshot" else local_note
+        gap = f"{gap} {supplement}" if supplement else gap
+        if project_sources and not issuance:
+            gap = f"{gap} The configured source provides planning or project activity."
+    checks = {s["technical_status"] for s in statuses}
+    technical = next(iter(checks)) if len(checks) == 1 else "partial" if checks else "not_configured"
+    acquisition = (
+        "verified_collection" if scope == "verified_collection" else
+        "export_needed" if name in _EXPORT_GAPS or name in _MSD_SERVICE_AREAS
+        or any(s["source_kind"] == "agency_permit_export" for s in issuance_sources) else
+        scope if scope in {"lookup_only", "not_researched"} else
+        "source_unverified" if not issuance else scope
+    )
+    legacy_status = ("live" if scope == "verified_collection" else "export_needed" if acquisition == "export_needed"
+                     else "partial" if statuses or retained else "source_unavailable")
+    planning_status = (
+        "check_failed" if project_sources and not project_source and any(s["technical_status"] == "error" for s in project_sources)
+        else "available" if projects or any(s["project_records_seen"] for s in project_sources)
+        else "no_records" if project_source else "not_collected"
+    )
+    return {
+        "coverage_status": legacy_status,
+        "source_status": (issuance or project_source or next(iter(statuses), {})).get("status"),
+        "issuance_coverage": scope, "issuance_label": _ISSUANCE_LABELS[scope],
+        "acquisition_status": acquisition, "technical_status": technical, "planning_status": planning_status,
+        "issuance_technical_status": issuance.get("technical_status", "not_configured"),
+        "current_count_status": _current_count_status(scope, issuance, current),
+        "issuance_source_url": issuance.get("source_url") or issuance_url,
+        "planning_source_url": (project_source or next(iter(project_sources), {})).get("source_url"),
+        "access_method": "lookup_only" if name in _LOOKUP_GAPS or name == "Salt Lake City" else None,
+        "report_scope": issuance.get("report_scope"),
+        "observed_issuance_start": issuance.get("oldest_permit_date"),
+        "observed_issuance_end": issuance.get("newest_permit_date"),
+        "verified_coverage_start": issuance.get("verified_coverage_start"),
+        "verified_coverage_end": issuance.get("verified_coverage_end"),
+        "last_issuance_success_at": max(filter(None, (s["last_issuance_success_at"] for s in issuance_sources)), default=None),
+        "last_success_at": max(filter(None, (s["last_success_at"] for s in statuses)), default=None),
+        "gap": gap, "next_step": next_step,
+        "source_url": issuance.get("source_url") or issuance_url or (project_source or {}).get("source_url") or sources.get(name),
+    }
 
 
 def known_authorities() -> set[str]:
@@ -41,7 +228,8 @@ def write_coverage(data_dir: Path, source_status: list[dict], permits: list[Perm
                    current_keys: set[str], generated_at: str) -> None:
     health = defaultdict(list)
     for entry in source_status:
-        health[entry.get("issuing_authority", entry["source"])].append(entry)
+        normalized = normalize_source_health(entry, generated_at)
+        health[normalized["issuing_authority"]].append(normalized)
     issued = Counter()
     issued_by_type = defaultdict(Counter)
     current_by_type = defaultdict(Counter)
@@ -69,36 +257,17 @@ def write_coverage(data_dir: Path, source_status: list[dict], permits: list[Perm
     for authority_type, names in authorities.items():
         for name in sorted(names):
             statuses = health[name]
-            success = next((s for s in statuses if s.get("issued_records_seen") and s.get("freshness_status") == "fresh"
-                            and s["status"] in {"healthy", "warning"}), None)
-            status = success or next((s for s in statuses if s.get("newest_permit_date")), None) or next(iter(statuses), {})
-            gap, agency_url = _EXPORT_GAPS.get(name, (_INVENTORY["notes"].get(name), None))
-            if name in _MSD_SERVICE_AREAS and not success:
-                gap = f"The MSD provides building permit services here. See {DISTRICT} for the issued-permit coverage gap."
-                agency_url = _MSD_BUILDING
-            if success:
-                coverage_status = "live"
-            elif name in _EXPORT_GAPS or name in _MSD_SERVICE_AREAS or any(s.get("source_kind") == "agency_permit_export" for s in statuses):
-                coverage_status = "export_needed"
-            elif statuses or issued[name]:
-                coverage_status = "partial"
-            else:
-                coverage_status = "source_unavailable"
-                gap = gap or "A usable individual issued-permit source has yet to be verified."
             counties = [name] if authority_type == "county" else (
                 ["Salt Lake County"] if name == DISTRICT or name in _MSD_SERVICE_AREAS else _INVENTORY["municipal_counties"].get(name, [])
             )
             rows.append({
-                "name": name, "type": authority_type, "source_status": status.get("status"),
-                "coverage_status": coverage_status, "counties": counties,
-                "source_url": agency_url or status.get("source_url") or _INVENTORY["candidate_sources"].get(name),
+                "name": name, "type": authority_type, "counties": counties,
                 "issued_records": issued[name], "current_issued": current[name], "planning_records": activity[name],
                 "issued_by_type": dict(issued_by_type[name]), "current_by_type": dict(current_by_type[name]),
                 "observed_permit_types": dict(agency_permit_types[name]),
                 "latest_issuance": max(filter(None, [latest.get(name), *(s.get("newest_permit_date") for s in statuses)]), default=None),
-                "last_issuance_success_at": max(filter(None, (s.get("last_issuance_success_at") for s in statuses)), default=None),
-                "gap": gap,
+                **_coverage_details(name, statuses, issued[name], current[name], activity[name]),
             })
     (data_dir / "coverage.json").write_text(
-        json.dumps({"generated_at": generated_at, "jurisdictions": rows}, indent=2), encoding="utf-8",
+        json.dumps({"schema_version": 2, "generated_at": generated_at, "jurisdictions": rows}, indent=2), encoding="utf-8",
     )

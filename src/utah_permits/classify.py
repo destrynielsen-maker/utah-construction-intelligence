@@ -10,6 +10,18 @@ MULTIFAMILY_CODES = {"MFR", "COT", "TFR"}
 COMMERCIAL_CODES = {"COM", "IND", "INS", "MED"}
 SINGLE_FAMILY_CODES = {"SFR"}
 
+_PROVO_NEW_BUILD = re.compile(
+    r"\b(?:new (?:construction|build(?:ing)?|commercial|industrial|institutional|residential|"
+    r"single[- ]family|multi[- ]?family|apartments?|condominiums?|town[- ]?homes?|townhouses?|"
+    r"duplex|triplex|fourplex|house|home|residence|dwelling|shell)|ground[- ]up|"
+    r"(?:commercial|building) shell|shell building)\b"
+)
+_PROVO_OTHER_WORK = re.compile(
+    r"\b(?:remodel\w*|renovat\w*|alterations?|additions?|tenants?|repairs?|(?:re[- ]?)?roof(?:ing)?|solar|"
+    r"siding|electrical|mechanical|plumbing|signs?|demolition|accessory|retaining|pools?|decks?|racking|"
+    r"cell tower|generator|utility|service upgrade|interior finish)\b"
+)
+
 
 def _norm(value: str | None) -> str:
     return re.sub(r"\s+", " ", (value or "").strip()).lower()
@@ -123,31 +135,25 @@ def _source_specific_classification(p: Permit) -> tuple[str, bool, str] | None:
         return "OTHER", False, "HIGH"
 
     if source == "provo":
+        p.raw.pop("classification_review", None)
         if not p.has_issue_date:
             return "OTHER", False, "HIGH"
-        negative = (
-            "remodel", "alteration", "addition", "tenant", "repair", "roof", "solar",
-            "siding", "electrical", "mechanical", "plumbing", "sign", "demolition",
-            "accessory", "retaining", "pool", "deck", "racking", "cell tower",
-            "generator", "utility", "service upgrade", "interior finish",
+        # The building-use code establishes occupancy. The permit type must
+        # independently corroborate a new build before the row qualifies.
+        explicit_new = bool(_PROVO_NEW_BUILD.search(permit_type)) or (
+            permit_type == "shell" and building_use in COMMERCIAL_CODES
         )
-        explicit_new = any(
-            phrase in permit_type
-            for phrase in (
-                "new construction", "new commercial", "new building", "new residential",
-                "single family dwelling", "single family detached", "town home", "townhome",
-                "duplex", "multi-family", "multifamily", "apartment", "condominium", "shell",
-            )
-        )
-        if not explicit_new and any(term in permit_type for term in negative):
+        if _PROVO_OTHER_WORK.search(permit_type):
+            if explicit_new:
+                p.raw["classification_review"] = "Permit type reports both new-building and other work."
+                return "OTHER", False, "LOW"
             return "OTHER", False, "HIGH"
         if building_use in MULTIFAMILY_CODES:
             return "MULTIFAMILY", explicit_new, "HIGH" if explicit_new else "LOW"
         if building_use in SINGLE_FAMILY_CODES:
             return "SINGLE_FAMILY", explicit_new, "HIGH" if explicit_new else "LOW"
         if building_use in COMMERCIAL_CODES:
-            commercial_new = explicit_new or "shell" in permit_type
-            return "COMMERCIAL", commercial_new, "HIGH" if commercial_new else "LOW"
+            return "COMMERCIAL", explicit_new, "HIGH" if explicit_new else "LOW"
         return "OTHER", False, "LOW"
 
     return None

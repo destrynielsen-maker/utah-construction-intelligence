@@ -95,17 +95,20 @@ async function showPermit(){
   const raw=record.raw||{};
   const valuation=record.valuation==null?null:new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(record.valuation);
   const verification=project?'Screened official project source':'Screened official permit source';
+  const activityDateLabel=record.activity_date_type ? record.activity_date_type.replaceAll('_',' ') : 'Activity date';
+  const area=record.square_footage==null ? record.area : `${record.square_footage.toLocaleString()} sq ft`;
   const fields=[[project?'Project or case number':'Permit number',raw.agency_case_number||record.permit_number],['Jurisdiction',record.jurisdiction],['Site address',record.address],
     ['Work type',record.permit_type],['IBC construction type',record.construction_type,record.construction_type_source_url],
-    [project?'Activity date':'Issue date',record.issued_date],['Application entered',raw.application_recorded_date],
-    ['Inspection date',raw.inspection_date],['Finalized date',raw.completion_date],['Agency status',record.status],['Reported contractor',record.contractor],
-    ['Contractor role',raw.contractor_role],['Work classification',raw.work_classification],
-    ['Units',record.units],['Valuation',valuation],['Building area',raw.square_footage?raw.square_footage.toLocaleString()+' sq ft':record.area],['Parcel',record.apn],
+    [project?activityDateLabel[0].toUpperCase()+activityDateLabel.slice(1):'Issue date',record.activity_date??record.issued_date],['Application entered',record.application_date??raw.application_recorded_date],
+    ['Inspection date',record.inspection_date??raw.inspection_date],['Finalized date',record.completion_date??raw.completion_date],['Agency status',record.status],['Reported contractor',record.contractor],
+    ['Contractor role',record.contractor_role??raw.contractor_role],['Work classification',raw.work_classification],
+    ['Units',record.units],['Valuation',valuation],['Building area',area],['Parcel',record.apn],
     ['Subdivision',raw.subdivision],['Lot',raw.lot],['Record check',verification],
     ['Source observation date',record.source_observed_at?.slice(0,10)||record.last_seen_at?.slice(0,10)],['Opportunity score',record.current_collection?record.score:null]];
   if(project&&raw.agenda_item) fields.unshift(['Official agenda description',raw.agenda_item]);
   if(raw.description) fields.unshift(['Work description',raw.description]);
   if(project&&raw.approximate_location) fields.push(['Approximate location',raw.approximate_location]);
+  if(record.square_footage_source_url) fields.push(['Area evidence',record.square_footage_scope||'View official area source',record.square_footage_source_url]);
   const supportingSource=raw.corroborating_source_url||raw.agency_export_url||raw.corroborating_url;
   if(supportingSource) fields.push(['Supporting agency record','View supporting record',supportingSource]);
   for(const [label,value,evidence] of fields){
