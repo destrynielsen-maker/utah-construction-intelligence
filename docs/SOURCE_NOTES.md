@@ -2,6 +2,16 @@
 
 The MVP intentionally uses public, official government sources and does not automate logins, solve CAPTCHAs, or bypass access controls.
 
+## Statewide expansion
+
+The coverage page lists the 29 county governments and municipalities in the [Utah Public Notice directory](https://www.utah.gov/pmn/), alongside live collection status. County sources generally cover the county government's own permits or land-use decisions. City issuance is tracked separately.
+
+The [Ogden City Recorder archive](https://www.ogdencity.gov/1944/Building-Permits?bidId=) exposes individual monthly permit forms. The collector checks the newest published edition every 48 hours, uses the printed issue date, accepts issued or completed status, and links directly to the page for each permit. The October records checked include Ogden Metals (`BLDC003679-2026`), BDO-315 (`BLDC003741-2026`), and two seven-unit residential buildings (`BLDR016031-2026` and `BLDR016032-2026`). The source gives September and October reports and had no linked November edition at the December 5 check.
+
+[South Salt Lake](https://sslc.gov/Archive.aspx?AMID=44) publishes individual permit rows in monthly reports. The collector checks the three latest reports daily and reconciles the printed totals and dates. The October report lists the VA clinic at 3711 S State Street (`CBP26-414`, $41,966,061.11). The [Department of Veterans Affairs project announcement](https://www.va.gov/salt-lake-city-health-care/news-releases/va-salt-lake-city-breaks-ground-on-new-south-salt-lake-clinic/) identifies Layton Construction as general contractor.
+
+Official planning agendas are checked daily in jurisdictions where the state directory and recent project records were verified. The planning page keeps hearing dates, case numbers, parcels, street addresses, and explicitly approximate locations as listed. A future hearing is shown as scheduled. Hearing items stay out of issued-permit leads, builder rankings, permit valuation totals, and RSS. A source awaiting usable evidence remains identified as a gap on the coverage page.
+
 ## Provo
 
 **Primary source:** Provo City public ArcGIS `DevServ/CurrentProjects/MapServer/1` (Building Permits).

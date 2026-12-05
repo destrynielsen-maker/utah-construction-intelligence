@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Utah planning and project activity</title>
+  <link rel="stylesheet" href="coverage.css">
+  <script src="planning.js" defer></script>
+</head>
+<body><main>
+  <nav><a href="./">Utah permit dashboard</a> · <a href="coverage.html">Utah coverage</a></nav>
+  <h1>Planning and project activity</h1>
+  <p class="muted">Official hearings, site plans, subdivision reviews, and reported development activity. Look up issuance on the permit dashboard.</p>
+  <div class="filter">
+    <label>Project, case, address, or parcel <input id="project-search" type="search"></label>
+    <label>Jurisdiction <select id="project-city"><option value="">All jurisdictions</option></select></label>
+  </div>
+  <p id="count" class="muted" aria-live="polite">Loading project activity…</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Activity date</th><th>Jurisdiction</th><th>Project</th><th>Site</th><th>Evidence</th></tr></thead>
+    <tbody id="projects"></tbody>
+  </table></div>
+</main></body>
+</html>

@@ -18,6 +18,33 @@ def _source_specific_classification(p: Permit) -> tuple[str, bool, str] | None:
     source = _norm(p.jurisdiction)
     permit_type = _norm(p.permit_type)
     building_use = (p.building_use or "").strip().upper()
+    if p.raw.get("source_kind") == "official_planning_agenda":
+        return "OTHER", False, "HIGH"
+
+    if source == "ogden":
+        if p.raw.get("work_classification") != "New Build" or not p.has_issue_date:
+            return "OTHER", False, "HIGH"
+        description = _norm(p.raw.get("description"))
+        if any(token in description for token in ("apartments", "apartment", "townhome", "duplex", "multi-family")) or re.search(r"\b\d+\s*[- ]\s*plex\b", description):
+            return "MULTIFAMILY", True, "HIGH"
+        if permit_type == "building commercial":
+            return "COMMERCIAL", True, "HIGH"
+        if permit_type == "building residential" and re.search(r"\bsingle[- ]family\b|\bnew (?:home|residence|house)\b", description):
+            return "SINGLE_FAMILY", True, "HIGH"
+        return "OTHER", False, "HIGH"
+
+    if source == "south salt lake":
+        description = _norm(p.raw.get("description"))
+        if p.raw.get("work_classification") == "New medical clinic":
+            return "COMMERCIAL", True, "HIGH"
+        if permit_type == "commercial building permit" and re.search(r"\bnew (?:commercial|industrial) building\b", description):
+            return "COMMERCIAL", True, "HIGH"
+        if permit_type == "residential building permit":
+            if re.search(r"\bnew (?:multifamily|multi-family|apartment building|duplex|townhome|townhouse)\b", description):
+                return "MULTIFAMILY", True, "HIGH"
+            if re.search(r"\bnew (?:single[- ]family (?:home|house|dwelling|residence)|home|residence)\b", description):
+                return "SINGLE_FAMILY", True, "HIGH"
+        return "OTHER", False, "HIGH"
 
     if source in {"lehi", "saratoga springs", "eagle mountain", "spanish fork", "springville", "pleasant grove", "vineyard", "payson", "mapleton", "salem", "santaquin", "highland", "alpine", "cedar hills", "lindon", "draper", "sandy", "south jordan", "herriman", "riverton", "west jordan", "salt lake city", "layton", "farmington", "kaysville", "centerville", "bountiful", "woods cross", "north salt lake", "west bountiful", "fruit heights", "clinton", "syracuse"}:
         # These jurisdictions are currently early-stage planning/development sources only.

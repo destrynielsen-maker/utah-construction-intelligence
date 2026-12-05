@@ -24,6 +24,7 @@ from .collectors.lehi import LehiCollector
 from .collectors.lindon import LindonCollector
 from .collectors.mapleton import MapletonCollector
 from .collectors.north_salt_lake import NorthSaltLakeCollector
+from .collectors.ogden import OgdenCollector
 from .collectors.orem import OremCollector
 from .collectors.payson import PaysonCollector
 from .collectors.pleasant_grove import PleasantGroveCollector
@@ -35,6 +36,7 @@ from .collectors.sandy import SandyCollector
 from .collectors.santaquin import SantaquinCollector
 from .collectors.saratoga_springs import SaratogaSpringsCollector
 from .collectors.south_jordan import SouthJordanCollector
+from .collectors.south_salt_lake import SouthSaltLakeCollector
 from .collectors.spanish_fork import SpanishForkCollector
 from .collectors.springville import SpringvilleCollector
 from .collectors.summit_county import SummitCountyCollector
@@ -44,6 +46,7 @@ from .collectors.west_bountiful import WestBountifulCollector
 from .collectors.west_jordan import WestJordanCollector
 from .collectors.woods_cross import WoodsCrossCollector
 from .construction_type import collect_construction_type
+from .coverage import planning_collectors
 from .dashboard import write_public_data
 from .feeds import write_all_feeds
 from .models import Permit
@@ -54,6 +57,8 @@ COLLECTORS = [
     ProvoCollector(),
     OremCollector(),
     SummitCountyCollector(),
+    SouthSaltLakeCollector(),
+    OgdenCollector(),
     LehiCollector(),
     SaratogaSpringsCollector(),
     EagleMountainCollector(),
@@ -88,12 +93,15 @@ COLLECTORS = [
     WoodsCrossCollector(),
     NorthSaltLakeCollector(),
     WestBountifulCollector(),
+    *planning_collectors(),
 ]
 
 SOURCE_FRESHNESS_DAYS = {
     "Provo": 10,
     "Orem": 40,
     "Summit County": 21,
+    "Ogden": 50,
+    "South Salt Lake": 50,
     "Lehi": 21,
     "Saratoga Springs": 45,
     "Eagle Mountain": 30,
@@ -180,6 +188,15 @@ def _freshness(source: str, newest_date: str | None, as_of: date) -> tuple[str, 
         return "unknown", None, threshold
     age = (as_of - date.fromisoformat(newest_date)).days
     return ("fresh" if age <= threshold else "stale"), age, threshold
+
+
+def _current_source_keys(permits, health: dict, as_of: date) -> set[str]:
+    if health["freshness_status"] != "fresh" or health["status"] not in {"healthy", "warning"}:
+        return set()
+    earliest = (as_of - timedelta(days=90)).isoformat()
+    return {permit.key for permit in permits if permit.qualifies and permit.has_issue_date
+            and permit.address.strip() and not (permit.is_completed or permit.is_inactive)
+            and earliest <= permit.issued_date <= as_of.isoformat()}
 
 
 def _volume_health(records_seen: int, previous_records_seen: int | None) -> tuple[str, float | None]:
@@ -358,6 +375,25 @@ def run(root: Path) -> dict:
 
     for collector in COLLECTORS:
         previous = previous_sources.get(collector.name)
+        interval = getattr(collector, "interval_hours", None)
+        if interval and previous and previous.get("last_attempt_at") and previous.get("scope_id") == collector.SCOPE_ID:
+            previous_attempt = datetime.fromisoformat(previous["last_attempt_at"])
+            if now - previous_attempt < timedelta(hours=interval):
+                health = dict(previous)
+                newest = health.get("newest_permit_date")
+                if newest:
+                    freshness, age, _ = _freshness(collector.name, newest, as_of)
+                    health.update(freshness_status=freshness, days_since_newest_permit=age)
+                    if freshness == "stale" and health["technical_status"] == "ok":
+                        health["status"] = "stale"
+                    last_success = health.get("last_success_at")
+                    latest_rows = (p for p in existing.values()
+                                   if p.jurisdiction == collector.name and p.last_seen_at == last_success)
+                    keys = _current_source_keys(latest_rows, health, as_of)
+                    health["current_issued_leads"] = len(keys)
+                    current_issued_keys.update(keys)
+                source_status.append(health)
+                continue
         try:
             result = collector.collect()
             total_collected += len(result.permits)
@@ -372,14 +408,9 @@ def run(root: Path) -> dict:
                 existing[permit.key] = permit
             health = _successful_source_status(result, qualified_count, previous, generated_at, as_of)
             source_status.append(health)
-            if health["freshness_status"] == "fresh" and health["status"] in {"healthy", "warning"}:
-                earliest = (as_of - timedelta(days=90)).isoformat()
-                source_leads = {permit.key for permit in result.permits if permit.qualifies
-                                and permit.has_issue_date and permit.address.strip()
-                                and not (permit.is_completed or permit.is_inactive)
-                                and earliest <= permit.issued_date <= as_of.isoformat()}
-                current_issued_keys.update(source_leads)
-                health["current_issued_leads"] = len(source_leads)
+            source_leads = _current_source_keys(result.permits, health, as_of)
+            current_issued_keys.update(source_leads)
+            health["current_issued_leads"] = len(source_leads)
         except Exception as exc:
             source_status.append(
                 _failed_source_status(collector, exc, previous, existing, generated_at, as_of)

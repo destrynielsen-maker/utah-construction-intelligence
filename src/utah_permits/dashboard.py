@@ -6,6 +6,14 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from .models import Permit
+from .coverage import write_coverage
+
+
+def _dashboard_row(permit: Permit, current_issued_keys: set[str]) -> dict:
+    stage = ("completed" if permit.is_completed else "inactive" if permit.is_inactive
+             else "issued" if permit.has_issue_date else "project")
+    return {**permit.to_dict(), "record_stage": stage, "agency_permit_url": permit.agency_permit_url,
+            "current_collection": permit.key in current_issued_keys}
 
 
 def write_public_data(public_dir: Path, permits: list[Permit], source_status: list[dict], generated_at: str,
@@ -15,10 +23,7 @@ def write_public_data(public_dir: Path, permits: list[Permit], source_status: li
     data_dir.mkdir(parents=True, exist_ok=True)
     (data_dir / "permits.json").write_text(
         json.dumps({"generated_at": generated_at, "permits": [
-            {**p.to_dict(), "record_stage": ("completed" if p.is_completed else "inactive" if p.is_inactive
-                                            else "issued" if p.has_issue_date else "project"),
-             "agency_permit_url": p.agency_permit_url,
-             "current_collection": p.key in current_issued_keys}
+            _dashboard_row(p, current_issued_keys)
             for p in qualified
         ]}, indent=2),
         encoding="utf-8",
@@ -32,6 +37,20 @@ def write_public_data(public_dir: Path, permits: list[Permit], source_status: li
                     "builders": builder_rollups([p for p in qualified if p.key in current_issued_keys])}, indent=2),
         encoding="utf-8",
     )
+    as_of = date.fromisoformat(generated_at[:10])
+    cutoff = (as_of - timedelta(days=150)).isoformat()
+    upper = (as_of + timedelta(days=45)).isoformat()
+    projects = [
+        p for p in permits if not p.has_issue_date and not p.is_inactive and not p.is_completed
+        and cutoff <= p.issued_date <= upper and (p.address.strip() or p.apn or p.raw.get("approximate_location"))
+        and p.raw.get("date_semantics") != "source_snapshot_date"
+    ]
+    projects.sort(key=lambda p: (p.issued_date, p.jurisdiction, p.permit_number), reverse=True)
+    (data_dir / "planning.json").write_text(
+        json.dumps({"generated_at": generated_at, "projects": [_dashboard_row(p, set()) for p in projects]}, indent=2),
+        encoding="utf-8",
+    )
+    write_coverage(data_dir, source_status, permits, projects, current_issued_keys, generated_at)
 
 
 def builder_rollups(permits: list[Permit]) -> list[dict]:

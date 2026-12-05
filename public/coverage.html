@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Utah jurisdiction coverage</title>
+  <link rel="stylesheet" href="coverage.css">
+  <script src="coverage.js" defer></script>
+</head>
+<body><main>
+  <nav><a href="./">Utah permit dashboard</a> · <a href="planning.html">Planning and project activity</a></nav>
+  <h1>Utah jurisdiction coverage</h1>
+  <p class="muted">County and municipal agencies reported separately. County coverage can be limited to unincorporated areas.</p>
+  <div class="filter">
+    <label>Jurisdiction <input id="name" type="search" placeholder="Search city or county"></label>
+    <label>Agency type <select id="type"><option value="">All agencies</option><option value="county">Counties</option><option value="municipality">Municipalities</option></select></label>
+    <label>Coverage <select id="scope"><option value="">All coverage</option><option value="current">Current issued permits</option><option value="history">Issued permit history</option><option value="planning">Planning activity</option><option value="gap">No current issued leads</option><option value="none">No active source</option></select></label>
+  </div>
+  <p id="count" class="muted" aria-live="polite">Loading coverage…</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Agency</th><th>Coverage</th><th>Current issued leads</th><th>Planning records</th><th>Official source</th></tr></thead>
+    <tbody id="coverage"></tbody>
+  </table></div>
+</main></body>
+</html>

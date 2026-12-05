@@ -45,13 +45,16 @@ function httpsUrl(value){
 
 async function showPermit(){
   const get=id=>document.getElementById(id);
-  const id=new URLSearchParams(location.search).get('id');
-  const response=await fetch('data/permits.json',{cache:'no-cache'});
+  const parameters=new URLSearchParams(location.search);
+  const id=parameters.get('id');
+  const planning=parameters.get('view')==='planning';
+  const response=await fetch(planning?'data/planning.json':'data/permits.json',{cache:'no-cache'});
   if(!response.ok) throw new Error('Data unavailable');
-  const record=(await response.json()).permits.find(permit=>permit.key===id);
+  const payload=await response.json();
+  const record=(planning?payload.projects:payload.permits).find(permit=>permit.key===id);
   if(!record){ get('stage').textContent='This permit record was not found.'; return; }
   const project=record.record_stage==='project';
-  get('stage').textContent=project?'Construction activity':record.record_stage==='completed'?'Completed record':record.record_stage==='inactive'?'Inactive permit':record.current_collection?'Current issued permit':'Historical issued permit';
+  get('stage').textContent=project?(record.raw?.lead_stage==='PLANNING'?'Planning activity':'Construction activity'):record.record_stage==='completed'?'Completed record':record.record_stage==='inactive'?'Inactive permit':record.current_collection?'Current issued permit':'Historical issued permit';
   get('heading').textContent=record.project_name||record.address||record.permit_number;
   get('heading').hidden=false;
   document.title=`${record.permit_number} · Utah Construction Intelligence`;
@@ -64,12 +67,17 @@ async function showPermit(){
   const raw=record.raw||{};
   const valuation=record.valuation==null?null:new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(record.valuation);
   const verification=project?'Screened official project source':'Screened official permit source';
-  const fields=[['Permit number',record.permit_number],['Jurisdiction',record.jurisdiction],['Site address',record.address],
+  const fields=[[project?'Project or case number':'Permit number',raw.agency_case_number||record.permit_number],['Jurisdiction',record.jurisdiction],['Site address',record.address],
     ['Work type',record.permit_type],['IBC construction type',record.construction_type,record.construction_type_source_url],
     [project?'Activity date':'Issue date',record.issued_date],['Application entered',raw.application_recorded_date],
     ['Finalized date',raw.completion_date],['Agency status',record.status],['Reported contractor',record.contractor],
-    ['Units',record.units],['Valuation',valuation],['Parcel',record.apn],['Record check',verification],
+    ['Contractor role',raw.contractor_role],['Work classification',raw.work_classification],
+    ['Units',record.units],['Valuation',valuation],['Building area',record.area],['Parcel',record.apn],
+    ['Subdivision',raw.subdivision],['Lot',raw.lot],['Record check',verification],
     ['Last seen in source',record.last_seen_at?.slice(0,10)],['Opportunity score',record.current_collection?record.score:null]];
+  if(project&&raw.agenda_item) fields.unshift(['Official agenda description',raw.agenda_item]);
+  if(project&&raw.approximate_location) fields.push(['Approximate location',raw.approximate_location]);
+  if(raw.corroborating_url) fields.push(['Supporting agency record','View supporting record',raw.corroborating_url]);
   for(const [label,value,evidence] of fields){
     const group=document.createElement('div');
     const term=document.createElement('dt');term.textContent=label;
@@ -78,7 +86,8 @@ async function showPermit(){
     if(evidenceUrl){
       const link=document.createElement('a');
       link.href=evidenceUrl.href;link.target='_blank';link.rel='noopener noreferrer';
-      link.textContent='View construction type source';
+      link.textContent=label==='IBC construction type'?'View construction type source':value;
+      if(label!=='IBC construction type') detail.textContent='';
       detail.append(document.createElement('br'),link);
     }
     group.append(term,detail);get('fields').append(group);
