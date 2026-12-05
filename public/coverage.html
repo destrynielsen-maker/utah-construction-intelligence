@@ -10,9 +10,10 @@
 <body><main>
   <nav><a href="./">Utah permit dashboard</a> · <a href="planning.html">Planning and project activity</a></nav>
   <h1>Utah jurisdiction coverage</h1>
-  <p class="muted">County and municipal agencies reported separately. County coverage can be limited to unincorporated areas.</p>
+  <p class="muted">Filter by county to see its county and municipal agencies. Each agency’s coverage is shown separately.</p>
   <div class="filter">
     <label>Jurisdiction <input id="name" type="search" placeholder="Search city or county"></label>
+    <label>County <select id="county"><option value="">All counties</option></select></label>
     <label>Agency type <select id="type"><option value="">All agencies</option><option value="county">Counties</option><option value="municipality">Municipalities</option></select></label>
     <label>Coverage <select id="scope"><option value="">All coverage</option><option value="current">Current issued permits</option><option value="history">Issued permit history</option><option value="planning">Planning activity</option><option value="gap">No current issued leads</option><option value="none">No active source</option></select></label>
   </div>

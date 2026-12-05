@@ -8,6 +8,8 @@ async function showPlanning() {
   for (const name of [...new Set(projects.map(project => project.jurisdiction))].sort()) {
     agency.add(new Option(name, name));
   }
+  const requested = new URLSearchParams(location.search).get('jurisdiction');
+  if ([...agency.options].some(option => option.value === requested)) agency.value = requested;
   const render = () => {
     const query = search.value.trim().toLowerCase();
     const matching = projects.filter(project => {

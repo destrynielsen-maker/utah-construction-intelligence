@@ -34,6 +34,7 @@ def write_coverage(data_dir: Path, source_status: list[dict], permits: list[Perm
             status = health.get(name, {})
             rows.append({
                 "name": name, "type": authority_type, "source_status": status.get("status"),
+                "counties": [name] if authority_type == "county" else _INVENTORY["municipal_counties"].get(name, []),
                 "source_url": status.get("source_url") or _INVENTORY["candidate_sources"].get(name),
                 "issued_records": issued[name], "current_issued": current[name], "planning_records": activity[name],
                 "latest_issuance": status.get("newest_permit_date") or latest.get(name),

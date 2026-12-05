@@ -3,12 +3,17 @@ async function showCoverage() {
   if (!response.ok) throw Error('Coverage unavailable');
   const {jurisdictions} = await response.json();
   const search = document.querySelector('#name');
+  const county = document.querySelector('#county');
   const type = document.querySelector('#type');
   const scope = document.querySelector('#scope');
+  for (const row of jurisdictions.filter(row => row.type === 'county')) {
+    county.add(new Option(row.name, row.name));
+  }
   const render = () => {
     const query = search.value.trim().toLowerCase();
     const rows = jurisdictions.filter(row => {
       if ((type.value && type.value !== row.type) || !row.name.toLowerCase().includes(query)) return false;
+      if (county.value && !row.counties?.includes(county.value)) return false;
       switch (scope.value) {
         case 'current': return row.current_issued > 0;
         case 'history': return row.issued_records > 0;
@@ -23,8 +28,20 @@ async function showCoverage() {
       const tr = document.createElement('tr');
       const status = row.current_issued ? 'Current issued permits' : row.issued_records ? 'Issued permit history' :
         row.planning_records ? 'Planning activity' : row.source_status ? 'Source monitored' : 'No active source';
-      for (const value of [row.name, status, row.current_issued, row.planning_records]) {
-        tr.insertCell().textContent = value;
+      tr.insertCell().textContent = row.name;
+      tr.insertCell().textContent = status;
+      for (const [count, path] of [[row.current_issued, './'], [row.planning_records, 'planning.html']]) {
+        const cell = tr.insertCell();
+        if (count) {
+          const link = document.createElement('a');
+          const parameters = new URLSearchParams({jurisdiction: row.name});
+          if (path === './') parameters.set('scope', 'current');
+          link.href = path + '?' + parameters;
+          link.textContent = count;
+          cell.append(link);
+        } else {
+          cell.textContent = '0';
+        }
       }
       if (row.latest_issuance) {
         const date = document.createElement('small');
@@ -49,6 +66,7 @@ async function showCoverage() {
     document.querySelector('#coverage').replaceChildren(...rendered);
   };
   search.addEventListener('input', render);
+  county.addEventListener('change', render);
   type.addEventListener('change', render);
   scope.addEventListener('change', render);
   render();

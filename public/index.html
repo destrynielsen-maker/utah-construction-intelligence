@@ -258,6 +258,10 @@ async function boot(){
   document.querySelector('#valuation').textContent=money(permits.reduce((s,p)=>s+(p.valuation||0),0));
   document.querySelector('#updated').textContent=generatedAt ? `Data generated ${new Date(generatedAt).toLocaleString()}` : '';
   [...new Set(permits.map(p=>p.jurisdiction))].sort().forEach(j=>document.querySelector('#jurisdiction').insertAdjacentHTML('beforeend',`<option>${esc(j)}</option>`));
+  const query=new URLSearchParams(location.search);
+  const agency=document.querySelector('#jurisdiction');
+  if([...agency.options].some(option=>option.value===query.get('jurisdiction'))) agency.value=query.get('jurisdiction');
+  if(query.get('scope')==='current') document.querySelector('#recordScope').value='current';
   ['search','issuedFrom','issuedTo','maxScore','minUnits','minValuation','maxValuation'].forEach(id=>document.querySelector('#'+id).addEventListener('input',render));
   ['classification','jurisdiction','recordScope','days','minScore'].forEach(id=>document.querySelector('#'+id).addEventListener('change',render));
   document.querySelector('#resetFilters').addEventListener('click',resetFilters);

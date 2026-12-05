@@ -111,6 +111,783 @@
     "Wayne County",
     "Weber County"
   ],
+  "municipal_counties": {
+    "Alpine": [
+      "Utah County"
+    ],
+    "Alta": [
+      "Salt Lake County"
+    ],
+    "Altamont": [
+      "Duchesne County"
+    ],
+    "Alton": [
+      "Kane County"
+    ],
+    "Amalga": [
+      "Cache County"
+    ],
+    "American Fork": [
+      "Utah County"
+    ],
+    "Annabella": [
+      "Sevier County"
+    ],
+    "Antimony": [
+      "Garfield County"
+    ],
+    "Apple Valley": [
+      "Washington County"
+    ],
+    "Aurora": [
+      "Sevier County"
+    ],
+    "Ballard": [
+      "Uintah County"
+    ],
+    "Bear River": [
+      "Box Elder County"
+    ],
+    "Beaver": [
+      "Beaver County"
+    ],
+    "Bicknell": [
+      "Wayne County"
+    ],
+    "Big Water": [
+      "Kane County"
+    ],
+    "Blanding": [
+      "San Juan County"
+    ],
+    "Bluff": [
+      "San Juan County"
+    ],
+    "Bluffdale": [
+      "Salt Lake County",
+      "Utah County"
+    ],
+    "Boulder": [
+      "Garfield County"
+    ],
+    "Bountiful": [
+      "Davis County"
+    ],
+    "Brian Head": [
+      "Iron County"
+    ],
+    "Brigham City": [
+      "Box Elder County"
+    ],
+    "Brighton": [
+      "Salt Lake County"
+    ],
+    "Bryce Canyon City": [
+      "Garfield County"
+    ],
+    "Cannonville": [
+      "Garfield County"
+    ],
+    "Castle Dale": [
+      "Emery County"
+    ],
+    "Castle Valley": [
+      "Grand County"
+    ],
+    "Cedar City": [
+      "Iron County"
+    ],
+    "Cedar Fort": [
+      "Utah County"
+    ],
+    "Cedar Hills": [
+      "Utah County"
+    ],
+    "Centerfield": [
+      "Sanpete County"
+    ],
+    "Centerville": [
+      "Davis County"
+    ],
+    "Central Valley": [
+      "Sevier County"
+    ],
+    "Charleston": [
+      "Wasatch County"
+    ],
+    "Circleville": [
+      "Piute County"
+    ],
+    "Clarkston": [
+      "Cache County"
+    ],
+    "Clawson": [
+      "Emery County"
+    ],
+    "Clearfield": [
+      "Davis County"
+    ],
+    "Cleveland": [
+      "Emery County"
+    ],
+    "Clinton": [
+      "Davis County"
+    ],
+    "Coalville": [
+      "Summit County"
+    ],
+    "Copperton": [
+      "Salt Lake County"
+    ],
+    "Corinne": [
+      "Box Elder County"
+    ],
+    "Cornish": [
+      "Cache County"
+    ],
+    "Cottonwood Heights": [
+      "Salt Lake County"
+    ],
+    "Daniel": [
+      "Wasatch County"
+    ],
+    "Delta": [
+      "Millard County"
+    ],
+    "Deweyville": [
+      "Box Elder County"
+    ],
+    "Draper": [
+      "Salt Lake County",
+      "Utah County"
+    ],
+    "Duchesne City": [
+      "Duchesne County"
+    ],
+    "Dutch John": [
+      "Daggett County"
+    ],
+    "Eagle Mountain": [
+      "Utah County"
+    ],
+    "East Carbon": [
+      "Carbon County"
+    ],
+    "Elk Ridge": [
+      "Utah County"
+    ],
+    "Elmo": [
+      "Emery County"
+    ],
+    "Elsinore": [
+      "Sevier County"
+    ],
+    "Elwood": [
+      "Box Elder County"
+    ],
+    "Emery": [
+      "Emery County"
+    ],
+    "Emigration Canyon": [
+      "Salt Lake County"
+    ],
+    "Enoch": [
+      "Iron County"
+    ],
+    "Enterprise": [
+      "Washington County"
+    ],
+    "Ephraim": [
+      "Sanpete County"
+    ],
+    "Erda": [
+      "Tooele County"
+    ],
+    "Escalante": [
+      "Garfield County"
+    ],
+    "Eureka": [
+      "Juab County"
+    ],
+    "Fairfield": [
+      "Utah County"
+    ],
+    "Fairview": [
+      "Sanpete County"
+    ],
+    "Farmington": [
+      "Davis County"
+    ],
+    "Farr West": [
+      "Weber County"
+    ],
+    "Fayette": [
+      "Sanpete County"
+    ],
+    "Ferron": [
+      "Emery County"
+    ],
+    "Fielding": [
+      "Box Elder County"
+    ],
+    "Fillmore": [
+      "Millard County"
+    ],
+    "Fountain Green": [
+      "Sanpete County"
+    ],
+    "Francis": [
+      "Summit County"
+    ],
+    "Fruit Heights": [
+      "Davis County"
+    ],
+    "Garden City": [
+      "Rich County"
+    ],
+    "Garland": [
+      "Box Elder County"
+    ],
+    "Genola": [
+      "Utah County"
+    ],
+    "Glendale": [
+      "Kane County"
+    ],
+    "Glenwood": [
+      "Sevier County"
+    ],
+    "Goshen": [
+      "Utah County"
+    ],
+    "Grantsville": [
+      "Tooele County"
+    ],
+    "Green River": [
+      "Emery County"
+    ],
+    "Gunnison": [
+      "Sanpete County"
+    ],
+    "Hanksville": [
+      "Wayne County"
+    ],
+    "Harrisville": [
+      "Weber County"
+    ],
+    "Hatch": [
+      "Garfield County"
+    ],
+    "Heber City": [
+      "Wasatch County"
+    ],
+    "Helper": [
+      "Carbon County"
+    ],
+    "Henefer": [
+      "Summit County"
+    ],
+    "Henrieville": [
+      "Garfield County"
+    ],
+    "Herriman": [
+      "Salt Lake County"
+    ],
+    "Hideout": [
+      "Wasatch County"
+    ],
+    "Highland": [
+      "Utah County"
+    ],
+    "Hildale": [
+      "Washington County"
+    ],
+    "Hinckley": [
+      "Millard County"
+    ],
+    "Holden": [
+      "Millard County"
+    ],
+    "Holladay": [
+      "Salt Lake County"
+    ],
+    "Honeyville": [
+      "Box Elder County"
+    ],
+    "Hooper": [
+      "Weber County"
+    ],
+    "Howell": [
+      "Box Elder County"
+    ],
+    "Huntington": [
+      "Emery County"
+    ],
+    "Huntsville": [
+      "Weber County"
+    ],
+    "Hurricane": [
+      "Washington County"
+    ],
+    "Hyde Park": [
+      "Cache County"
+    ],
+    "Hyrum": [
+      "Cache County"
+    ],
+    "Interlaken Town": [
+      "Wasatch County"
+    ],
+    "Ivins": [
+      "Washington County"
+    ],
+    "Joseph": [
+      "Sevier County"
+    ],
+    "Junction": [
+      "Piute County"
+    ],
+    "Kamas": [
+      "Summit County"
+    ],
+    "Kanab": [
+      "Kane County"
+    ],
+    "Kanarraville": [
+      "Iron County"
+    ],
+    "Kanosh": [
+      "Millard County"
+    ],
+    "Kaysville": [
+      "Davis County"
+    ],
+    "Kearns": [
+      "Salt Lake County"
+    ],
+    "Kingston": [
+      "Piute County"
+    ],
+    "Koosharem": [
+      "Sevier County"
+    ],
+    "LaVerkin": [
+      "Washington County"
+    ],
+    "Lake Point": [
+      "Tooele County"
+    ],
+    "Laketown": [
+      "Rich County"
+    ],
+    "Layton": [
+      "Davis County"
+    ],
+    "Leamington": [
+      "Millard County"
+    ],
+    "Leeds": [
+      "Washington County"
+    ],
+    "Lehi": [
+      "Utah County"
+    ],
+    "Levan": [
+      "Juab County"
+    ],
+    "Lewiston": [
+      "Cache County"
+    ],
+    "Lindon": [
+      "Utah County"
+    ],
+    "Loa": [
+      "Wayne County"
+    ],
+    "Logan": [
+      "Cache County"
+    ],
+    "Lyman": [
+      "Wayne County"
+    ],
+    "Lynndyl": [
+      "Millard County"
+    ],
+    "Magna City": [
+      "Salt Lake County"
+    ],
+    "Manila": [
+      "Daggett County"
+    ],
+    "Manti": [
+      "Sanpete County"
+    ],
+    "Mantua": [
+      "Box Elder County"
+    ],
+    "Mapleton": [
+      "Utah County"
+    ],
+    "Marriott-Slaterville": [
+      "Weber County"
+    ],
+    "Marysvale": [
+      "Piute County"
+    ],
+    "Mayfield": [
+      "Sanpete County"
+    ],
+    "Meadow": [
+      "Millard County"
+    ],
+    "Mendon": [
+      "Cache County"
+    ],
+    "Midvale": [
+      "Salt Lake County"
+    ],
+    "Midway": [
+      "Wasatch County"
+    ],
+    "Milford": [
+      "Beaver County"
+    ],
+    "Millcreek": [
+      "Salt Lake County"
+    ],
+    "Millville": [
+      "Cache County"
+    ],
+    "Minersville": [
+      "Beaver County"
+    ],
+    "Moab": [
+      "Grand County"
+    ],
+    "Mona": [
+      "Juab County"
+    ],
+    "Monroe": [
+      "Sevier County"
+    ],
+    "Monticello": [
+      "San Juan County"
+    ],
+    "Morgan": [
+      "Morgan County"
+    ],
+    "Moroni": [
+      "Sanpete County"
+    ],
+    "Mount Pleasant": [
+      "Sanpete County"
+    ],
+    "Murray": [
+      "Salt Lake County"
+    ],
+    "Myton": [
+      "Duchesne County"
+    ],
+    "Naples": [
+      "Uintah County"
+    ],
+    "Nephi": [
+      "Juab County"
+    ],
+    "New Harmony": [
+      "Washington County"
+    ],
+    "Newton": [
+      "Cache County"
+    ],
+    "Nibley": [
+      "Cache County"
+    ],
+    "North Logan": [
+      "Cache County"
+    ],
+    "North Ogden": [
+      "Weber County"
+    ],
+    "North Salt Lake": [
+      "Davis County"
+    ],
+    "Oak City": [
+      "Millard County"
+    ],
+    "Oakley": [
+      "Summit County"
+    ],
+    "Ogden": [
+      "Weber County"
+    ],
+    "Ogden Valley City": [
+      "Weber County"
+    ],
+    "Orangeville": [
+      "Emery County"
+    ],
+    "Orderville": [
+      "Kane County"
+    ],
+    "Orem": [
+      "Utah County"
+    ],
+    "Panguitch": [
+      "Garfield County"
+    ],
+    "Paradise": [
+      "Cache County"
+    ],
+    "Paragonah": [
+      "Iron County"
+    ],
+    "Park City": [
+      "Summit County",
+      "Wasatch County"
+    ],
+    "Parowan": [
+      "Iron County"
+    ],
+    "Payson": [
+      "Utah County"
+    ],
+    "Perry": [
+      "Box Elder County"
+    ],
+    "Plain City": [
+      "Weber County"
+    ],
+    "Pleasant Grove": [
+      "Utah County"
+    ],
+    "Pleasant View": [
+      "Weber County"
+    ],
+    "Plymouth": [
+      "Box Elder County"
+    ],
+    "Portage": [
+      "Box Elder County"
+    ],
+    "Price": [
+      "Carbon County"
+    ],
+    "Providence": [
+      "Cache County"
+    ],
+    "Provo": [
+      "Utah County"
+    ],
+    "Randolph": [
+      "Rich County"
+    ],
+    "Redmond": [
+      "Sevier County"
+    ],
+    "Richfield": [
+      "Sevier County"
+    ],
+    "Richmond": [
+      "Cache County"
+    ],
+    "River Heights": [
+      "Cache County"
+    ],
+    "Riverdale": [
+      "Weber County"
+    ],
+    "Riverton": [
+      "Salt Lake County"
+    ],
+    "Rockville": [
+      "Washington County"
+    ],
+    "Rocky Ridge": [
+      "Juab County"
+    ],
+    "Roosevelt": [
+      "Duchesne County"
+    ],
+    "Roy": [
+      "Weber County"
+    ],
+    "Rush Valley": [
+      "Tooele County"
+    ],
+    "Salem": [
+      "Utah County"
+    ],
+    "Salina": [
+      "Sevier County"
+    ],
+    "Salt Lake City": [
+      "Salt Lake County"
+    ],
+    "Sandy": [
+      "Salt Lake County"
+    ],
+    "Santa Clara": [
+      "Washington County"
+    ],
+    "Santaquin": [
+      "Juab County",
+      "Utah County"
+    ],
+    "Saratoga Springs": [
+      "Utah County"
+    ],
+    "Scipio": [
+      "Millard County"
+    ],
+    "Scofield": [
+      "Carbon County"
+    ],
+    "Sigurd": [
+      "Sevier County"
+    ],
+    "Smithfield": [
+      "Cache County"
+    ],
+    "Snowville": [
+      "Box Elder County"
+    ],
+    "South Jordan": [
+      "Salt Lake County"
+    ],
+    "South Ogden": [
+      "Weber County"
+    ],
+    "South Salt Lake": [
+      "Salt Lake County"
+    ],
+    "South Weber": [
+      "Davis County"
+    ],
+    "Spanish Fork": [
+      "Utah County"
+    ],
+    "Spring City": [
+      "Sanpete County"
+    ],
+    "Spring Lake": [
+      "Utah County"
+    ],
+    "Springdale": [
+      "Washington County"
+    ],
+    "Springville": [
+      "Utah County"
+    ],
+    "St. George": [
+      "Washington County"
+    ],
+    "Sterling": [
+      "Sanpete County"
+    ],
+    "Stockton": [
+      "Tooele County"
+    ],
+    "Sunset": [
+      "Davis County"
+    ],
+    "Syracuse": [
+      "Davis County"
+    ],
+    "Tabiona": [
+      "Duchesne County"
+    ],
+    "Taylorsville": [
+      "Salt Lake County"
+    ],
+    "Tooele": [
+      "Tooele County"
+    ],
+    "Toquerville": [
+      "Washington County"
+    ],
+    "Torrey": [
+      "Wayne County"
+    ],
+    "Town of Independence": [
+      "Wasatch County"
+    ],
+    "Tremonton": [
+      "Box Elder County"
+    ],
+    "Trenton": [
+      "Cache County"
+    ],
+    "Tropic": [
+      "Garfield County"
+    ],
+    "Uintah": [
+      "Weber County"
+    ],
+    "Vernal": [
+      "Uintah County"
+    ],
+    "Vernon": [
+      "Tooele County"
+    ],
+    "Vineyard": [
+      "Utah County"
+    ],
+    "Virgin": [
+      "Washington County"
+    ],
+    "Wales": [
+      "Sanpete County"
+    ],
+    "Wallsburg": [
+      "Wasatch County"
+    ],
+    "Washington City": [
+      "Washington County"
+    ],
+    "Washington Terrace": [
+      "Weber County"
+    ],
+    "Wellington": [
+      "Carbon County"
+    ],
+    "Wellsville": [
+      "Cache County"
+    ],
+    "Wendover": [
+      "Tooele County"
+    ],
+    "West Bountiful": [
+      "Davis County"
+    ],
+    "West Haven City": [
+      "Weber County"
+    ],
+    "West Jordan": [
+      "Salt Lake County"
+    ],
+    "West Point": [
+      "Davis County"
+    ],
+    "West Valley City": [
+      "Salt Lake County"
+    ],
+    "White City": [
+      "Salt Lake County"
+    ],
+    "Willard": [
+      "Box Elder County"
+    ],
+    "Woodland Hills": [
+      "Utah County"
+    ],
+    "Woodruff": [
+      "Rich County"
+    ],
+    "Woods Cross": [
+      "Davis County"
+    ]
+  },
   "municipality": [
     "Alpine",
     "Alta",
