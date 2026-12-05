@@ -32,6 +32,7 @@ from .collectors.payson import PaysonCollector
 from .collectors.pleasant_grove import PleasantGroveCollector
 from .collectors.provo import ProvoCollector
 from .collectors.riverton import RivertonCollector
+from .collectors.riverton_issued import RivertonIssuedCollector
 from .collectors.salem import SalemCollector
 from .collectors.salt_lake_city import SaltLakeCityCollector
 from .collectors.sandy import SandyCollector
@@ -87,6 +88,7 @@ COLLECTORS = [
     SouthJordanCollector(),
     HerrimanCollector(),
     RivertonCollector(),
+    RivertonIssuedCollector(),
     WestJordanCollector(),
     SaltLakeCityCollector(),
     LaytonCollector(),
@@ -131,6 +133,7 @@ SOURCE_FRESHNESS_DAYS = {
     "South Jordan": 30,
     "Herriman": 30,
     "Riverton": 30,
+    "Riverton issued permits": 50,
     "West Jordan": 30,
     "Salt Lake City": 30,
     "Layton": 30,

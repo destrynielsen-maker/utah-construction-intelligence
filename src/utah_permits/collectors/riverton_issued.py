@@ -5,7 +5,7 @@ import re
 from calendar import month_name, monthrange
 from collections import Counter, defaultdict
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from decimal import Decimal
 from io import BytesIO
 from urllib.parse import urljoin, urlsplit
@@ -16,6 +16,7 @@ from bs4 import BeautifulSoup
 from openpyxl import load_workbook
 
 from ..models import Permit
+from ..public_contract import mountain_date
 from .base import CollectionResult, new_session
 
 
@@ -101,14 +102,16 @@ class RivertonIssuedCollector:
     name = "Riverton issued permits"
     issuing_authority = "Riverton"
     SCOPE_ID = "riverton-three-closed-months-xlsx-pdf-v1"
+    interval_hours = 48
     report_url = "https://www.rivertonutah.gov/building/permits-report.php"
+    landing_url = report_url
 
     def collect(self, session: requests.Session | None = None, *, as_of: date | None = None) -> CollectionResult:
         session = session or new_session()
         index = session.get(self.report_url, timeout=35)
         index.raise_for_status()
         reports: list[MonthlyRegister] = []
-        for period, urls in self.discover_reports(index.text, as_of or date.today()):
+        for period, urls in self.discover_reports(index.text, as_of or mountain_date(datetime.now(timezone.utc))):
             sheet = session.get(urls["xlsx"], timeout=45)
             sheet.raise_for_status()
             pdf = session.get(urls["pdf"], timeout=45)
@@ -128,7 +131,27 @@ class RivertonIssuedCollector:
         )
         if latest:
             note += f" Latest verified qualifying issuance: {latest}."
-        return CollectionResult(self.name, permits, self.report_url, note, scope_id=self.SCOPE_ID)
+        return CollectionResult(
+            self.name, permits, self.report_url, note, scope_id=self.SCOPE_ID,
+            coverage_metadata={
+                "report_scope": "Three closed monthly issued permit report pairs",
+                "requested_coverage_start": reports[0].period.isoformat(),
+                "requested_coverage_end": reports[-1].period.replace(
+                    day=monthrange(reports[-1].period.year, reports[-1].period.month)[1]
+                ).isoformat(),
+                "coverage_is_partial": bool(missing_identity or missing_date or outside_period),
+                "coverage_scope_note": (
+                    "The published tables were checked. Some report rows lack an issue date, a stable permit number, "
+                    "or support within the reporting window."
+                ),
+                "coverage_next_step": "Obtain recurring monthly reports with official permit numbers and dates.",
+                "raw_source_rows": sum(len(report.rows) for report in reports),
+                "source_review_count": missing_identity + missing_date + outside_period,
+                "report_periods": [{"month": report.period.isoformat(), "rows": len(report.rows),
+                                    "source_url": report.pdf_url, "pdf_sha256": report.pdf_hash,
+                                    "spreadsheet_sha256": report.spreadsheet_hash} for report in reports],
+            },
+        )
 
     @classmethod
     def discover_reports(cls, html: str, as_of: date) -> list[tuple[date, dict[str, str]]]:
@@ -317,6 +340,8 @@ class RivertonIssuedCollector:
                 "square_footage_source_url": corroboration["pdf_url"] if corroboration and month_row.square_feet else None,
                 "new_building_category": id_row.new_building_category, "official_report_evidence": evidence,
                 "corroborating_report_evidence": corroboration,
+                "corroborating_source_url": corroboration["pdf_url"] if corroboration else None,
+                "source_file_sha256": evidence["pdf_sha256"], "source_edition": evidence["report_month"],
             }
             permits.append(Permit(
                 state="UT", jurisdiction=cls.issuing_authority, permit_number=id_row.number,
