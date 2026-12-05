@@ -40,17 +40,6 @@
   </section>
 
   <section class="panel">
-    <strong>RSS feeds</strong>
-    <div class="feeds">
-      <a href="feeds/new-construction.xml">All new construction</a>
-      <a href="feeds/multifamily.xml">Multifamily</a>
-      <a href="feeds/single-family.xml">Single family</a>
-      <a href="feeds/commercial.xml">Commercial</a>
-      <a href="feeds/top-opportunities.xml">Top opportunities</a>
-    </div>
-  </section>
-
-  <section class="panel">
     <div class="filters">
       <input id="search" type="search" aria-label="Search construction records" placeholder="Search projects or permits…">
       <select id="classification" aria-label="Project category"><option value="">All categories</option><option value="MULTIFAMILY">Multifamily</option><option value="SINGLE_FAMILY">Single family</option><option value="COMMERCIAL">Commercial</option></select>
@@ -116,6 +105,18 @@
     <p class="muted" id="sourceChecked" aria-live="polite">Loading source status…</p>
     <div id="sourceGroups"></div>
   </section>
+
+  <details class="panel rss-feeds">
+    <summary>RSS feeds</summary>
+    <p class="muted">Add these links to an RSS reader to follow new permits.</p>
+    <div class="feeds">
+      <a href="feeds/new-construction.xml">All new construction</a>
+      <a href="feeds/multifamily.xml">Multifamily</a>
+      <a href="feeds/single-family.xml">Single family</a>
+      <a href="feeds/commercial.xml">Commercial</a>
+      <a href="feeds/top-opportunities.xml">Top opportunities</a>
+    </div>
+  </details>
 </main>
 <script src="source-status.js" defer></script>
 <script>

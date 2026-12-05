@@ -8,7 +8,9 @@
 .advanced-filters { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: end; gap: 10px; margin-top: .5rem; }
 .advanced-filters label { min-width: 0; font-size: .875rem; font-weight: 600; }
 .advanced-filters input { display: block; margin-top: .25rem; }
-.feeds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: .625rem; }
+.rss-feeds > summary { cursor: pointer; font-weight: 700; }
+.rss-feeds > p { margin: .625rem 0; }
+.feeds { display: flex; flex-wrap: wrap; gap: 8px; }
 .feeds a { display: inline-flex; align-items: center; min-height: 44px; border: 1px solid var(--control-edge); border-radius: 999px; padding: .375rem .75rem; }
 .feeds a:hover { background: var(--hover); }
 .results-header, .mobile-sort {
