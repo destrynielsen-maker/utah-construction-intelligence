@@ -10,10 +10,17 @@ from .coverage import write_coverage
 
 
 def _dashboard_row(permit: Permit, current_issued_keys: set[str]) -> dict:
-    stage = ("completed" if permit.is_completed else "inactive" if permit.is_inactive
-             else "issued" if permit.has_issue_date else "project")
+    stage = ("project" if not permit.has_issue_date else "completed" if permit.is_completed
+             else "inactive" if permit.is_inactive else "issued")
     return {**permit.to_dict(), "record_stage": stage, "agency_permit_url": permit.agency_permit_url,
-            "current_collection": permit.key in current_issued_keys}
+            "current_collection": permit.key in current_issued_keys,
+            "issue_date": permit.issued_date if permit.has_issue_date else None,
+            "work_description": permit.raw.get("description"),
+            "application_date": permit.raw.get("application_recorded_date"),
+            "inspection_date": permit.raw.get("inspection_date"),
+            "completion_date": permit.raw.get("completion_date"),
+            "square_footage": permit.raw.get("square_footage"),
+            "source_observed_at": permit.raw.get("source_observed_on") or permit.last_seen_at}
 
 
 def write_public_data(public_dir: Path, permits: list[Permit], source_status: list[dict], generated_at: str,
@@ -46,8 +53,14 @@ def write_public_data(public_dir: Path, permits: list[Permit], source_status: li
         and p.raw.get("date_semantics") != "source_snapshot_date"
     ]
     projects.sort(key=lambda p: (p.issued_date, p.jurisdiction, p.permit_number), reverse=True)
+    visible_project_keys = {p.key for p in projects}
+    archived_applications = [
+        p for p in permits if p.raw.get("date_semantics") == "application_recorded_date"
+        and p.key not in visible_project_keys and not p.qualifies
+    ]
     (data_dir / "planning.json").write_text(
-        json.dumps({"generated_at": generated_at, "projects": [_dashboard_row(p, set()) for p in projects]}, indent=2),
+        json.dumps({"generated_at": generated_at, "projects": [_dashboard_row(p, set()) for p in projects],
+                    "archived_applications": [_dashboard_row(p, set()) for p in archived_applications]}, indent=2),
         encoding="utf-8",
     )
     write_coverage(data_dir, source_status, permits, projects, current_issued_keys, generated_at)

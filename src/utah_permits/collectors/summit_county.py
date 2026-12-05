@@ -35,6 +35,7 @@ class SummitCountyCollector:
         successful_sources = 0
         primary_url = self.pdf_url
         has_issued_report = False
+        issuance_error = None
 
         try:
             response = session.get(self.pdf_url, timeout=60)
@@ -49,7 +50,8 @@ class SummitCountyCollector:
             notes.append(f"issued-permit report: {len(issued)} rows through {latest}")
             successful_sources += 1
         except Exception as exc:
-            notes.append(f"issued-permit report unavailable ({type(exc).__name__}: {exc})")
+            issuance_error = f"Issued-permit report unavailable ({type(exc).__name__}: {exc})."
+            notes.append(issuance_error)
 
         try:
             index = session.get(self.public_body_url, timeout=25)
@@ -91,6 +93,7 @@ class SummitCountyCollector:
             primary_url,
             "; ".join(notes),
             scope_id=self.SCOPE_ID,
+            issuance_error=issuance_error,
         )
 
     @classmethod

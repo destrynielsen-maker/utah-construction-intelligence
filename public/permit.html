@@ -66,13 +66,20 @@ async function showPermit(){
   const parameters=new URLSearchParams(location.search);
   const id=parameters.get('id');
   const planning=parameters.get('view')==='planning';
-  const response=await fetch(planning?'data/planning.json':'data/permits.json',{cache:'no-cache'});
-  if(!response.ok) throw new Error('Data unavailable');
-  const payload=await response.json();
-  const record=(planning?payload.projects:payload.permits).find(permit=>permit.key===id);
+  const datasets=planning?['planning','permits']:['permits','planning'];
+  let record;
+  for(const dataset of datasets){
+    const response=await fetch('data/'+dataset+'.json',{cache:'no-cache'});
+    if(!response.ok) throw new Error('Data unavailable');
+    const payload=await response.json();
+    const candidates=dataset==='planning'?[...payload.projects,...(payload.archived_applications||[])]:payload.permits;
+    record=candidates.find(permit=>permit.key===id);
+    if(record) break;
+  }
   if(!record){ get('stage').textContent='This permit record was not found.'; return; }
   const project=record.record_stage==='project';
-  get('stage').textContent=project?(record.raw?.lead_stage==='PLANNING'?'Planning activity':'Construction activity'):record.record_stage==='completed'?'Completed record':record.record_stage==='inactive'?'Inactive permit':record.current_collection?'Current issued permit':'Historical issued permit';
+  const projectStages={PLANNING:'Planning activity',APPLICATION:'Application filed',APPROVED:'Approved application',READY_TO_ISSUE:'Ready for issuance'};
+  get('stage').textContent=project?(projectStages[record.raw?.lead_stage]||'Construction activity'):record.record_stage==='completed'?'Completed record':record.record_stage==='inactive'?'Inactive permit':record.current_collection?'Current issued permit':'Historical issued permit';
   if(project) get('stage').classList.add('badge-review');
   else if(record.current_collection) get('stage').classList.add('badge-issued');
   get('heading').textContent=record.project_name||record.address||record.permit_number;
@@ -81,8 +88,9 @@ async function showPermit(){
   const agency=httpsUrl(record.agency_permit_url);
   if(agency){
     get('agency').href=agency.href;
+    if(record.raw?.record_url) get('agency').textContent='Open official permit record';
     get('agency').hidden=false;
-    get('agency-help').hidden=false;
+    get('agency-help').hidden=Boolean(record.raw?.record_url);
   }
   const raw=record.raw||{};
   const valuation=record.valuation==null?null:new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(record.valuation);
@@ -90,17 +98,19 @@ async function showPermit(){
   const fields=[[project?'Project or case number':'Permit number',raw.agency_case_number||record.permit_number],['Jurisdiction',record.jurisdiction],['Site address',record.address],
     ['Work type',record.permit_type],['IBC construction type',record.construction_type,record.construction_type_source_url],
     [project?'Activity date':'Issue date',record.issued_date],['Application entered',raw.application_recorded_date],
-    ['Finalized date',raw.completion_date],['Agency status',record.status],['Reported contractor',record.contractor],
+    ['Inspection date',raw.inspection_date],['Finalized date',raw.completion_date],['Agency status',record.status],['Reported contractor',record.contractor],
     ['Contractor role',raw.contractor_role],['Work classification',raw.work_classification],
-    ['Units',record.units],['Valuation',valuation],['Building area',record.area],['Parcel',record.apn],
+    ['Units',record.units],['Valuation',valuation],['Building area',raw.square_footage?raw.square_footage.toLocaleString()+' sq ft':record.area],['Parcel',record.apn],
     ['Subdivision',raw.subdivision],['Lot',raw.lot],['Record check',verification],
-    ['Last seen in source',record.last_seen_at?.slice(0,10)],['Opportunity score',record.current_collection?record.score:null]];
+    ['Source observation date',record.source_observed_at?.slice(0,10)||record.last_seen_at?.slice(0,10)],['Opportunity score',record.current_collection?record.score:null]];
   if(project&&raw.agenda_item) fields.unshift(['Official agenda description',raw.agenda_item]);
+  if(raw.description) fields.unshift(['Work description',raw.description]);
   if(project&&raw.approximate_location) fields.push(['Approximate location',raw.approximate_location]);
-  if(raw.corroborating_url) fields.push(['Supporting agency record','View supporting record',raw.corroborating_url]);
+  const supportingSource=raw.corroborating_source_url||raw.agency_export_url||raw.corroborating_url;
+  if(supportingSource) fields.push(['Supporting agency record','View supporting record',supportingSource]);
   for(const [label,value,evidence] of fields){
     const group=document.createElement('div');
-    if(label==='Official agenda description') group.className='agenda-description';
+    if(label==='Official agenda description'||label==='Work description') group.className='agenda-description';
     const term=document.createElement('dt');term.textContent=label;
     const detail=document.createElement('dd');detail.textContent=value||value===0?value:'Not reported';
     const evidenceUrl=value&&httpsUrl(evidence);

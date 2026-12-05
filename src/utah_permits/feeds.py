@@ -79,7 +79,7 @@ def write_feed(path: Path, permits: list[Permit], title: str, description: str, 
 
 
 def write_all_feeds(feed_dir: Path, permits: list[Permit], site_base_url: str) -> None:
-    qualified = [p for p in permits if p.qualifies]
+    qualified = [p for p in permits if p.qualifies and p.has_issue_date and not (p.is_completed or p.is_inactive)]
     feeds = {
         "new-construction.xml": (qualified, "Utah New Construction", "Qualifying new construction permits from supported Utah jurisdictions."),
         "multifamily.xml": ([p for p in qualified if p.classification == "MULTIFAMILY"], "Utah Multifamily Construction", "New multifamily, townhome, duplex, apartment and condominium permits."),

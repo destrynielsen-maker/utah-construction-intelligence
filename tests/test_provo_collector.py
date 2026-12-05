@@ -49,6 +49,26 @@ def attrs(collector: ProvoCollector, *, issued: date, number: str):
 
 
 class ProvoCollectorTests(unittest.TestCase):
+    def test_paginated_issue_results_keep_the_same_ids_and_separate_approvals(self):
+        collector = ProvoCollector()
+        issue_date = date.today() - timedelta(days=3)
+        approval = attrs(collector, issued=issue_date, number="APPROVED-1")
+        approval[collector.FIELD["status"]] = "Ready for Issuance"
+        approval[collector.FIELD["applied"]] = epoch_ms(issue_date)
+        pages = [
+            {"features": [{"attributes": attrs(collector, issued=issue_date, number="ISSUED-1")}],
+             "exceededTransferLimit": True},
+            {"features": [{"attributes": approval}]},
+        ]
+        session = FakeSession(pages)
+        issued, approved = collector.collect(session=session).permits
+        self.assertEqual([call["params"]["resultOffset"] for call in session.calls], [0, 1])
+        self.assertTrue(issued.has_issue_date)
+        self.assertFalse(approved.has_issue_date)
+        self.assertEqual(approved.raw["lead_stage"], "READY_TO_ISSUE")
+        self.assertEqual([p.key for p in collector.collect(session=FakeSession(pages)).permits],
+                         [issued.key, approved.key])
+
     def test_rolling_window_filters_old_records_and_uses_server_date_query(self):
         collector = ProvoCollector()
         today = date.today()

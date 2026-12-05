@@ -22,6 +22,9 @@ async function loadSourceStatus() {
       return ['blocked', 'Source unavailable', source.cached_records
         ? 'The latest check failed. Earlier records are kept.' : 'The latest check could not reach or read this source.'];
     }
+    if (source.issuance_status === 'error') {
+      return ['limited', 'Permit collection failed', 'The permit report could not be read. Earlier permits are kept and project activity can still update.'];
+    }
     if (source.status === 'no_data') {
       return ['limited', 'No matching activity', 'The source responded. The latest check found no qualifying entries for this source.'];
     }
@@ -50,6 +53,8 @@ async function loadSourceStatus() {
     const facts = element('dl', '', 'source-facts');
     const entries = [];
     if (source.newest_permit_date) entries.push(['Latest permit issue', displayDate(source.newest_permit_date)]);
+    if (source.last_issuance_success_at) entries.push(['Last successful permit check', displayDate(source.last_issuance_success_at, true)]);
+    if (source.source_observed_on) entries.push(['Agency export date', displayDate(source.source_observed_on)]);
     if (source.latest_project_date) entries.push(['Latest project or hearing date', displayDate(source.latest_project_date)]);
     if (source.latest_construction_date && source.latest_construction_date !== source.latest_project_date) {
       entries.push(['Latest construction update', displayDate(source.latest_construction_date)]);

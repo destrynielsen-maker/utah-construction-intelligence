@@ -4,7 +4,9 @@ import json
 import os
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from types import SimpleNamespace
 
+from .agency_exports import EXPORT_KIND, REGISTER_ERRORS, configured_exports, merge_register, read_register, register_name
 from .classify import classify_permit
 from .collectors.alpine import AlpineCollector
 from .collectors.american_fork import AmericanForkCollector
@@ -377,6 +379,58 @@ def _failed_source_status(
     }
 
 
+def _collect_exports(root, existing, previous_sources, generated_at, as_of):
+    exports = configured_exports(root)
+    for health in previous_sources.values():
+        if health.get("source_kind") == EXPORT_KIND:
+            exports.setdefault(health["issuing_authority"], None)
+
+    for authority, config in sorted(exports.items()):
+        source = register_name(authority)
+        previous = previous_sources.get(source) or {}
+        try:
+            if config is None:
+                raise FileNotFoundError("Export is absent from the agency register manifest")
+            register = read_register(root, config, as_of)
+            if not register.permits:
+                raise ValueError("No confirmed permit or application rows passed validation")
+            max_age = config.get("expected_refresh_days", 40)
+            if type(max_age) is not int or not 1 <= max_age <= 180:
+                raise ValueError("expected_refresh_days must be between 1 and 180")
+            unchanged = register.sha256 == previous.get("file_sha256")
+            observed_on = previous.get("source_observed_on") if unchanged else register.observed_on
+            observed_at = f"{observed_on}T00:00:00+00:00"
+            for permit in register.permits:
+                permit.raw["source_observed_on"] = observed_on
+            updated, clashes = merge_register(register.permits, existing, observed_at)
+            conflicting_numbers = {clash["permit_number"] for clash in clashes}
+            result = SimpleNamespace(
+                source=authority, permits=[p for p in register.permits
+                                          if p.permit_number not in conflicting_numbers],
+                source_url=config["source_url"], scope_id="agency-register-v1",
+                note=f"Agency file dated {observed_on}. {len(register.review) + len(clashes)} rows or matches held for review.",
+            )
+            qualified = sum(classify_permit(permit).qualifies for permit in result.permits)
+            health = _successful_source_status(result, qualified, previous, generated_at, as_of)
+            if unchanged:
+                health["last_success_at"] = previous.get("last_success_at")
+                health["last_issuance_success_at"] = previous.get("last_issuance_success_at")
+            if (as_of - date.fromisoformat(observed_on)).days > max_age:
+                health.update(status="stale", freshness_status="stale")
+                health["note"] += f" The expected {max_age}-day update is overdue."
+            health.update(file_sha256=register.sha256, source_observed_on=observed_on,
+                          review_count=len(register.review) + len(clashes))
+            keys = _current_source_keys(updated, health, as_of)
+        except REGISTER_ERRORS as exc:
+            collector = SimpleNamespace(name=authority, landing_url=(config or {}).get("source_url", previous.get("source_url", "")))
+            cached = {key: p for key, p in existing.items() if p.raw.get("source_kind") == EXPORT_KIND}
+            health = _failed_source_status(collector, exc, previous, cached, generated_at, as_of)
+            health.update(file_sha256=previous.get("file_sha256"), source_observed_on=previous.get("source_observed_on"))
+            keys = set()
+        health.update(source=source, issuing_authority=authority, source_kind=EXPORT_KIND, current_issued_leads=len(keys))
+        yield health, keys
+
+
 def run(root: Path) -> dict:
     now = datetime.now(timezone.utc).replace(microsecond=0)
     generated_at = now.isoformat()
@@ -431,6 +485,10 @@ def run(root: Path) -> dict:
             source_status.append(
                 _failed_source_status(collector, exc, previous, existing, generated_at, as_of)
             )
+
+    for health, keys in _collect_exports(root, existing, previous_sources, generated_at, as_of):
+        source_status.append(health)
+        current_issued_keys.update(keys)
 
     permits = list(existing.values())
     for permit in permits:

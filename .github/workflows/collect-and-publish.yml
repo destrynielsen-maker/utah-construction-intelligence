@@ -3,7 +3,7 @@ name: Collect Utah permits and publish
 on:
   workflow_dispatch: {}
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "37 3,9,15,21 * * *"
   push:
     branches:
       - main
@@ -25,6 +25,8 @@ jobs:
   collect:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      page_checksum: ${{ steps.checksum.outputs.page_checksum }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -82,7 +84,8 @@ jobs:
         env:
           PYTHONPATH: src
         run: |
-          python -m utah_permits.verify_publication "$RUNNER_TEMP/utah-permits-before.json" | tee "$RUNNER_TEMP/utah-publication-summary.json"
+          python -m utah_permits.verify_publication "$RUNNER_TEMP/utah-permits-before.json" > "$RUNNER_TEMP/utah-publication-summary.json"
+          cat "$RUNNER_TEMP/utah-publication-summary.json"
           cat "$RUNNER_TEMP/utah-publication-summary.json" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Save updated permit history
@@ -101,6 +104,13 @@ jobs:
       - name: Configure GitHub Pages
         if: github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v5
+
+      - name: Record dashboard data checksum
+        if: github.ref == 'refs/heads/main'
+        id: checksum
+        run: |
+          checksum=$(sha256sum public/data/permits.json | cut -d ' ' -f 1)
+          echo "page_checksum=$checksum" >> "$GITHUB_OUTPUT"
 
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/main'
@@ -129,3 +139,20 @@ jobs:
       - name: Deploy GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Verify the scheduled refresh on public Pages
+        if: github.event_name == 'schedule'
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          EXPECTED_CHECKSUM: ${{ needs.collect.outputs.page_checksum }}
+        run: |
+          for attempt in 1 2 3 4; do
+            if curl --fail --silent --show-error --max-time 25 "${PAGE_URL%/}/data/permits.json?build=$GITHUB_RUN_ID" -o "$RUNNER_TEMP/utah-live-permits.json" &&
+              echo "$EXPECTED_CHECKSUM  $RUNNER_TEMP/utah-live-permits.json" | sha256sum --check --status; then
+              echo "Verified the scheduled dashboard data on public Pages." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            if [[ $attempt -lt 4 ]]; then sleep 20; fi
+          done
+          echo "The live dashboard data did not match the scheduled build." >&2
+          exit 1

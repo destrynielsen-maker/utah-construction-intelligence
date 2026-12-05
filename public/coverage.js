@@ -6,6 +6,8 @@ async function showCoverage() {
   const county = document.querySelector('#county');
   const type = document.querySelector('#type');
   const scope = document.querySelector('#scope');
+  const statusLabels = {live: 'Live issuance', partial: 'Partial coverage', export_needed: 'Agency export needed', source_unavailable: 'Source unavailable'};
+  const typeLabels = {SINGLE_FAMILY: 'single family', MULTIFAMILY: 'multifamily', COMMERCIAL: 'commercial'};
   const labels = [...document.querySelectorAll('thead th')].map(cell => cell.textContent);
   for (const row of jurisdictions.filter(row => row.type === 'county')) {
     county.add(new Option(row.name, row.name));
@@ -16,20 +18,16 @@ async function showCoverage() {
       if ((type.value && type.value !== row.type) || !row.name.toLowerCase().includes(query)) return false;
       if (county.value && !row.counties?.includes(county.value)) return false;
       switch (scope.value) {
-        case 'current': return row.current_issued > 0;
         case 'history': return row.issued_records > 0;
         case 'planning': return row.planning_records > 0;
-        case 'gap': return row.current_issued === 0;
-        case 'none': return !row.source_status;
-        default: return true;
+        default: return !scope.value || row.coverage_status === scope.value;
       }
     });
     document.querySelector('#count').textContent = `${rows.length} of ${jurisdictions.length} jurisdictions`;
     const rendered = rows.map(row => {
       const tr = document.createElement('tr');
       tr.setAttribute('role', 'row');
-      const status = row.current_issued ? 'Current issued permits' : row.issued_records ? 'Issued permit history' :
-        row.planning_records ? 'Planning activity' : row.source_status ? 'Source monitored' : 'No active source';
+      const status = statusLabels[row.coverage_status] || (row.current_issued ? 'Live issuance' : 'Partial coverage');
       tr.insertCell().textContent = row.name;
       tr.insertCell().textContent = status;
       for (const [count, path] of [[row.current_issued, './'], [row.planning_records, 'planning.html']]) {
@@ -49,6 +47,12 @@ async function showCoverage() {
         const date = document.createElement('small');
         date.textContent = `Latest issue date ${row.latest_issuance}`;
         tr.cells[1].append(date);
+      }
+      if (row.issued_records) {
+        const counts = document.createElement('small');
+        const details = Object.entries(row.issued_by_type || {}).map(([kind, count]) => `${count} ${typeLabels[kind] || kind}`);
+        counts.textContent = `${row.issued_records} tracked issued permits${details.length ? ' · ' + details.join(', ') : ''}`;
+        tr.cells[1].append(counts);
       }
       if (row.gap) {
         const report = document.createElement('small');

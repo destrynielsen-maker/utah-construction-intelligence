@@ -235,13 +235,13 @@ function render(){
   updateSortIndicators();
 }
 function exportCsv(){
-  const fields=['permit_number','record_stage','current_collection','issued_date','jurisdiction','address','permit_type','classification','contractor','units','valuation','score','source_url','construction_type','construction_type_source_url','agency_permit_url'];
+  const fields=['permit_number','record_stage','current_collection','issued_date','jurisdiction','address','permit_type','classification','contractor','units','valuation','score','source_url','construction_type','construction_type_source_url','agency_permit_url','key','work_description','status','application_date','inspection_date','completion_date','square_footage','source_observed_at'];
   const quote=value=>{
     const field=String(value??'');
     const safe=typeof value!=='number'&&/^[\s]*[=+\-@]|^[\t\r\n]/.test(field)?"'"+field:field;
     return '"'+safe.replace(/"/g,'""')+'"';
   };
-  const contents=[fields.join(','),...matching.map(p=>fields.map(key=>quote(p[key])).join(','))].join('\r\n');
+  const contents=[fields.join(','),...matching.map(p=>fields.map(key=>quote(key==='issued_date'&&p.record_stage==='project'?'':p[key])).join(','))].join('\r\n');
   const objectUrl=URL.createObjectURL(new Blob([contents],{type:'text/csv;charset=utf-8'}));
   const link=document.createElement('a');
   link.href=objectUrl;
