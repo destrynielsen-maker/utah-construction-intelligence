@@ -39,6 +39,11 @@ def _source_specific_classification(p: Permit) -> tuple[str, bool, str] | None:
         if p.has_issue_date and case_class in {"SINGLE_FAMILY", "MULTIFAMILY"}:
             return case_class, True, "HIGH"
         return "OTHER", False, "HIGH"
+    if p.raw.get("source_kind") == "logan_building_permit_report":
+        category = p.raw.get("logan_new_building_category")
+        if p.has_issue_date and category in {"SINGLE_FAMILY", "MULTIFAMILY", "COMMERCIAL"}:
+            return category, True, "HIGH"
+        return "OTHER", False, "HIGH"
     if p.raw.get("source_kind") == EXPORT_KIND:
         if not p.has_issue_date:
             return "OTHER", False, "HIGH"
