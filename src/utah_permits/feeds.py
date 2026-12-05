@@ -28,7 +28,7 @@ def _title(p: Permit) -> str:
     return f"{label}: {descriptor}{units} — {p.jurisdiction}, UT"
 
 
-def _description(p: Permit) -> str:
+def _description(p: Permit, *, retained: bool = False) -> str:
     lines = [
         f"<strong>Permit:</strong> {escape(p.permit_number)}",
         f"<strong>Issued:</strong> {escape(p.issued_date)}",
@@ -40,6 +40,9 @@ def _description(p: Permit) -> str:
         f"<strong>Lead score:</strong> {p.score}",
         f"<strong>New-build confidence:</strong> {escape(p.new_construction_confidence)}",
     ]
+    if retained:
+        lines.insert(2, "<strong>Source status:</strong> Retained from the last accepted collection. "
+                         "The latest observation did not confirm its current status.")
     if p.construction_type:
         lines.insert(3, f"<strong>IBC construction type:</strong> {escape(p.construction_type)}")
     if p.agency_permit_url:
@@ -53,7 +56,7 @@ def _description(p: Permit) -> str:
 
 
 def write_feed(path: Path, permits: list[Permit], title: str, description: str, site_base_url: str,
-               *, by_score: bool = False) -> None:
+               *, by_score: bool = False, retained_issued_keys: set[str] | None = None) -> None:
     rss = ET.Element("rss", version="2.0")
     channel = ET.SubElement(rss, "channel")
     ET.SubElement(channel, "title").text = title
@@ -71,14 +74,17 @@ def write_feed(path: Path, permits: list[Permit], title: str, description: str, 
         guid = ET.SubElement(item, "guid", isPermaLink="false")
         guid.text = permit.key
         ET.SubElement(item, "pubDate").text = _pubdate(permit.issued_date)
-        ET.SubElement(item, "description").text = _description(permit)
+        ET.SubElement(item, "description").text = _description(
+            permit, retained=retained_issued_keys is not None and permit.key in retained_issued_keys,
+        )
         ET.SubElement(item, "category").text = permit.classification
 
     path.parent.mkdir(parents=True, exist_ok=True)
     ET.ElementTree(rss).write(path, encoding="utf-8", xml_declaration=True)
 
 
-def write_all_feeds(feed_dir: Path, permits: list[Permit], site_base_url: str) -> None:
+def write_all_feeds(feed_dir: Path, permits: list[Permit], site_base_url: str,
+                    *, retained_issued_keys: set[str] | None = None) -> None:
     qualified = [p for p in permits if p.qualifies and p.has_issue_date and not (p.is_completed or p.is_inactive)]
     feeds = {
         "new-construction.xml": (qualified, "Utah New Construction", "Qualifying new construction permits from supported Utah jurisdictions."),
@@ -89,4 +95,4 @@ def write_all_feeds(feed_dir: Path, permits: list[Permit], site_base_url: str) -
     }
     for filename, (rows, title, description) in feeds.items():
         write_feed(feed_dir / filename, rows, title, description, site_base_url,
-                   by_score=filename == "top-opportunities.xml")
+                   by_score=filename == "top-opportunities.xml", retained_issued_keys=retained_issued_keys)

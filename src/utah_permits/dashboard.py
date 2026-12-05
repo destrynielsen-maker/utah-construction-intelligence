@@ -10,7 +10,8 @@ from .models import Permit
 from .coverage import normalize_source_health, write_coverage
 
 
-def _dashboard_row(permit: Permit, current_issued_keys: set[str]) -> dict:
+def _dashboard_row(permit: Permit, current_issued_keys: set[str],
+                   retained_issued_keys: set[str] | None = None) -> dict:
     stage = ("project" if not permit.has_issue_date else "completed" if permit.is_completed
              else "inactive" if permit.is_inactive else "issued")
     raw = permit.raw
@@ -36,6 +37,7 @@ def _dashboard_row(permit: Permit, current_issued_keys: set[str]) -> dict:
     return {**permit.to_dict(), "record_stage": stage, "record_kind": kind,
             "agency_permit_url": permit.agency_permit_url,
             "current_collection": permit.key in current_issued_keys,
+            "retained_issuance": retained_issued_keys is not None and permit.key in retained_issued_keys,
             "issue_date": permit.issued_date if permit.has_issue_date else None,
             "activity_date": (permit.issued_date or None) if stage == "project" else None,
             "activity_date_type": date_type if stage == "project" else None,
@@ -51,14 +53,14 @@ def _dashboard_row(permit: Permit, current_issued_keys: set[str]) -> dict:
 
 
 def write_public_data(public_dir: Path, permits: list[Permit], source_status: list[dict], generated_at: str,
-                      current_issued_keys: set[str]) -> None:
+                      current_issued_keys: set[str], *, retained_issued_keys: set[str] | None = None) -> None:
     qualified = [p for p in permits if p.qualifies]
     source_status = [normalize_source_health(entry, generated_at) for entry in source_status]
     data_dir = public_dir / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
     (data_dir / "permits.json").write_text(
         json.dumps({"generated_at": generated_at, "permits": [
-            _dashboard_row(p, current_issued_keys)
+            _dashboard_row(p, current_issued_keys, retained_issued_keys)
             for p in qualified
         ]}, indent=2),
         encoding="utf-8",
@@ -69,7 +71,8 @@ def write_public_data(public_dir: Path, permits: list[Permit], source_status: li
     )
     (data_dir / "builders.json").write_text(
         json.dumps({"generated_at": generated_at,
-                    "builders": builder_rollups([p for p in qualified if p.key in current_issued_keys])}, indent=2),
+                    "builders": builder_rollups([p for p in qualified if p.key in current_issued_keys],
+                                                retained_issued_keys=retained_issued_keys)}, indent=2),
         encoding="utf-8",
     )
     as_of = date.fromisoformat(generated_at[:10])
@@ -94,7 +97,7 @@ def write_public_data(public_dir: Path, permits: list[Permit], source_status: li
     write_coverage(data_dir, source_status, permits, projects, current_issued_keys, generated_at)
 
 
-def builder_rollups(permits: list[Permit]) -> list[dict]:
+def builder_rollups(permits: list[Permit], *, retained_issued_keys: set[str] | None = None) -> list[dict]:
     cutoff = (date.today() - timedelta(days=90)).isoformat()
     groups: dict[str, list[Permit]] = defaultdict(list)
     for permit in permits:
@@ -105,6 +108,7 @@ def builder_rollups(permits: list[Permit]) -> list[dict]:
         rows.append({
             "contractor": contractor,
             "permits_90d": len(items),
+            "retained_permits_90d": sum(p.key in retained_issued_keys for p in items) if retained_issued_keys else 0,
             "single_family": sum(p.classification == "SINGLE_FAMILY" for p in items),
             "multifamily": sum(p.classification == "MULTIFAMILY" for p in items),
             "commercial": sum(p.classification == "COMMERCIAL" for p in items),

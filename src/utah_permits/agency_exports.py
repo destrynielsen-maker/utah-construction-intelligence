@@ -16,6 +16,7 @@ from xml.etree.ElementTree import ParseError
 
 from .construction_type import normalize_construction_type
 from .models import Permit
+from .reconcile import alternate_permit_ids, reconcile_permit
 
 
 DISTRICT = "Greater Salt Lake Municipal Services District"
@@ -224,58 +225,40 @@ def read_register(root: Path, config: dict, as_of: date) -> AgencyRegister:
             review.append({"row": row_number, "permit_number": _text(values["permit_number"]), "reason": str(exc)})
             blocked.add(f"UT:{authority}:{_text(values['permit_number'])}".upper())
     digest = hashlib.sha256(content).hexdigest()
-    return AgencyRegister([p for key, p in permits.items() if key not in blocked], review, digest, observed_on)
-
-
-def _address_key(address: str) -> str:
-    return " ".join(re.findall(r"[A-Z0-9]+", address.upper()))
-
-
-def _number_key(key: str) -> str:
-    authority, number = key.rsplit(":", 1)
-    return authority + ":" + re.sub(r"[^A-Z0-9]", "", number)
+    accepted = [p for key, p in permits.items() if key not in blocked]
+    for permit in accepted:
+        permit.raw["source_file_sha256"] = digest
+    return AgencyRegister(accepted, review, digest, observed_on)
 
 
 def merge_register(permits: list[Permit], existing: dict[str, Permit], observed_at: str) -> tuple[list[Permit], list[dict]]:
-    published = []
+    accepted = []
     review = []
-    alternate_ids: dict[str, set[str]] = {}
-    for key in [*existing, *(p.key for p in permits)]:
-        alternate_ids.setdefault(_number_key(key), set()).add(key)
+    alternate_ids = alternate_permit_ids([*existing.values(), *permits])
     for permit in permits:
+        review_evidence = {
+            "permit_number": permit.permit_number, "source_url": permit.source_url,
+            "file_sha256": permit.raw.get("source_file_sha256"), "observed_at": observed_at,
+        }
+        if permit.key in alternate_ids:
+            review.append({**review_evidence, "reason": "alternate official permit IDs need review"})
+            continue
         old = existing.get(permit.key)
-        disagreement = len(alternate_ids[_number_key(permit.key)]) > 1
-        if old:
-            disagreement |= bool(old.has_issue_date and permit.has_issue_date and old.issued_date != permit.issued_date)
-            disagreement |= bool(old.address and permit.address and _address_key(old.address) != _address_key(permit.address))
-            disagreement |= old.has_issue_date and not permit.has_issue_date
-        if disagreement:
-            review.append({"permit_number": permit.permit_number, "reason": "existing identity, dates or addresses need review"})
+        overlapping_live_record = bool(old and old.raw.get("source_kind") != EXPORT_KIND and old.has_issue_date)
+        construction = normalize_construction_type(permit.raw.get("construction_type"))
+        raw = dict(permit.raw)
+        if overlapping_live_record:
+            raw["agency_export_url"] = permit.source_url
+        incoming = replace(permit, raw=raw, construction_type=construction,
+                           construction_type_source_url=permit.source_url if construction else None)
+        merged, problem = reconcile_permit(incoming, old, observed_at, prefer_existing_fields=overlapping_live_record)
+        if merged is None:
+            review.append({**review_evidence, "reason": problem,
+                           "existing_source_url": old.source_url if old else None})
             continue
-        if old and old.raw.get("source_kind") != EXPORT_KIND and old.has_issue_date:
-            fields = ("contractor", "valuation", "units", "address", "project_name", "building_use", "status")
-            updates = {name: getattr(permit, name) for name in fields
-                       if getattr(old, name) in (None, "") and getattr(permit, name) is not None}
-            evidence = old.raw | {"agency_export_url": permit.source_url}
-            for field in ("record_url", "description", "application_recorded_date", "inspection_date",
-                          "completion_date", "square_footage"):
-                if not evidence.get(field) and permit.raw.get(field):
-                    evidence[field] = permit.raw[field]
-            if (not evidence.get("contractor_role") and permit.raw.get("contractor_role") and permit.contractor
-                    and (not old.contractor or old.contractor.casefold() == permit.contractor.casefold())):
-                evidence["contractor_role"] = permit.raw["contractor_role"]
-            construction = normalize_construction_type(permit.raw.get("construction_type"))
-            if construction and not old.construction_type:
-                updates.update(construction_type=construction, construction_type_source_url=permit.source_url)
-            existing[old.key] = replace(old, raw=evidence, **updates)
-            continue
-        if old and old.last_seen_at and old.last_seen_at > observed_at:
-            continue
-        permit.first_seen_at = (old.first_seen_at if old else None) or observed_at
-        permit.last_seen_at = observed_at
-        existing[permit.key] = permit
-        published.append(permit)
-    return published, review
+        existing[merged.key] = merged
+        accepted.append(merged)
+    return accepted, review
 
 
 def main() -> None:

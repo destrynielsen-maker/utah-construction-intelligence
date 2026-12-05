@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import tempfile
 import unittest
+from dataclasses import replace
 from datetime import date
 from pathlib import Path
 
@@ -72,8 +73,9 @@ class AgencyExportTests(unittest.TestCase):
         old.source_url = "https://www.slc.gov/another-official-source"
         existing = {old.key: old}
         updated, review = merge_register([row], existing, "2026-12-04T00:00:00+00:00")
-        self.assertFalse(updated or review)
+        self.assertFalse(review)
         result = existing[old.key]
+        self.assertEqual(updated, [result])
         self.assertEqual(result.first_seen_at, old.first_seen_at)
         self.assertEqual(result.source_url, old.source_url)
         self.assertEqual(result.raw["agency_export_url"], row.source_url)
@@ -81,6 +83,33 @@ class AgencyExportTests(unittest.TestCase):
         _, review = merge_register([row], existing, "2026-12-04T00:00:00+00:00")
         self.assertEqual(len(review), 1)
         self.assertEqual(existing[old.key].address, "100 Main")
+
+    def test_official_export_completion_updates_an_existing_live_observation(self):
+        self.write_register(self.valid)
+        row, = read_register(self.root, self.config, self.day).permits
+        old = replace(row, raw={"date_semantics": "permit_issued_date"},
+                      first_seen_at="2026-12-01T20:00:00+00:00",
+                      last_seen_at="2026-12-02T20:00:00+00:00",
+                      source_url="https://www.slc.gov/live-permit")
+        for completion in (None, "2026-12-03"):
+            with self.subTest(completion=completion):
+                incoming = replace(row, status="Completed" if completion is None else "Issued",
+                                   raw=row.raw | {"completion_date": completion})
+                store = {old.key: old}
+                accepted, review = merge_register([incoming], store, "2026-12-04T00:00:00+00:00")
+                self.assertFalse(review)
+                merged, = accepted
+                self.assertTrue(merged.is_completed)
+                self.assertEqual(merged.first_seen_at, old.first_seen_at)
+                self.assertEqual(merged.permit_number, old.permit_number)
+                self.assertEqual(merged.source_url, old.source_url)
+                self.assertEqual(merged.raw.get("completion_date"), completion)
+                evidence = merged.raw["field_evidence"]["completion_date" if completion else "status"]
+                self.assertEqual(evidence["source_url"], row.source_url)
+                self.assertEqual(evidence["file_sha256"], row.raw["source_file_sha256"])
+                repeated, review = merge_register([incoming], store, "2026-12-04T00:00:00+00:00")
+                self.assertEqual(repeated, [merged])
+                self.assertFalse(review)
 
     def test_same_file_and_failed_pull_preserve_observation_and_history(self):
         path = self.write_register(self.valid)
@@ -100,8 +129,28 @@ class AgencyExportTests(unittest.TestCase):
         path.unlink()
         failed, failed_keys = next(_collect_exports(self.root, stored, {same["source"]: same},
                                                     "2026-12-05T12:00:00+00:00", self.day))
-        self.assertFalse(failed_keys)
+        self.assertEqual(failed_keys, keys)
         self.assertEqual(failed["status"], "degraded")
+        self.assertEqual(failed["issued_observation_status"], "retained")
         self.assertEqual(failed["newest_permit_date"], "2026-12-01")
         self.assertEqual(failed["last_success_at"], first["last_success_at"])
         self.assertEqual(set(stored), keys)
+
+    def test_fresh_file_supports_the_same_permit_when_live_collection_fails(self):
+        self.write_register(self.valid)
+        row, = read_register(self.root, self.config, self.day).permits
+        stored_permit = replace(row, permit_type="New single-family dwelling",
+                                raw={"source_kind": "city_permit_archive", "date_semantics": "permit_issued_date"},
+                                source_url="https://www.slc.gov/individual-permit",
+                                first_seen_at="2026-12-01T20:00:00+00:00",
+                                last_seen_at="2026-12-02T20:00:00+00:00")
+        manifest = self.root / "data" / "agency-exports.json"
+        manifest.write_text(json.dumps({"exports": [self.config]}), encoding="utf-8")
+        prior = {"Salt Lake City": {"status": "error", "technical_status": "error"}}
+        store = {stored_permit.key: stored_permit}
+        health, keys = next(_collect_exports(self.root, store, prior, "2026-12-05T00:00:00+00:00", self.day))
+        self.assertEqual(keys, {stored_permit.key})
+        self.assertEqual(health["issued_observation_status"], "observed")
+        merged = store[stored_permit.key]
+        self.assertEqual(merged.source_url, stored_permit.source_url)
+        self.assertEqual(merged.raw["agency_export_url"], row.source_url)
