@@ -121,15 +121,15 @@ _UNVERIFIED_LOCAL_ISSUANCE = {
     ),
     "Utah County": (
         "The county building office serves unincorporated areas. The public-facing community development and assessor permit services require authorization.",
-        "https://www.utahcounty.gov/Dept/ComDev/Building/index.asp",
+        "https://codev.utahcounty.gov",
     ),
     "Payson": (
         "The city moved to GovWell on November 2. Its new permit portal requires an account, and the legacy lookup stopped at an access check.",
         "https://www.paysonutah.gov/334/Building-Permits-Inspections",
     ),
     "Park City": (
-        "CityInspect requires sign-in. The checked public driveway case provides separate district evidence and no building register.",
-        "https://www.parkcity.org/departments/building-department",
+        "CityInspect requires sign-in. The checked municipal case documents a driveway repair from 2025.",
+        "https://www.parkcity.gov/services/building/index.php",
     ),
     "Wasatch County": (
         "The county's CityInspect portal requires sign-in. The public parcel layer contains application geography and creation dates.",
@@ -166,6 +166,14 @@ _UNVERIFIED_LOCAL_ISSUANCE = {
     "Weber County": (
         "The county uses OpenGov for new applications and Frontier for earlier cases. The public GIS permit layer covers excavation.",
         "https://webercountyutah.gov/inspection/",
+    ),
+    "Ogden Valley City": (
+        "The newly incorporated city routes building applications to CityInspect. An issued register is needed to distinguish city permits from older county cases.",
+        "https://ogdenvalley.gov/planning/",
+    ),
+    "West Haven City": (
+        "The city routes building and excavation permits to CityInspect registration.",
+        "https://www.westhavenut.gov/departments/community_development/building_department.php",
     ),
     "North Ogden": (
         "The city-linked iWorQ portal denied anonymous collection.",

@@ -217,7 +217,7 @@ function stageBadge(p){
   if(p.record_stage==='project') return '<small class="badge badge-review">Project activity</small>';
   if(p.current_collection && p.retained_issuance) return '<small class="badge badge-retained">Issued · stale source</small>';
   if(p.current_collection) return '<small class="badge badge-issued">Issued · current</small>';
-  if(p.issued_month) return '<small class="badge">Issued · month verified</small>';
+  if(p.issued_month && p.record_stage==='issued') return '<small class="badge">Issued · month verified</small>';
   const label=p.record_stage==='completed'?'Issued · completed':p.record_stage==='inactive'?'Issued · inactive':'Issued · historical';
   return `<small class="badge">${label}</small>`;
 }
