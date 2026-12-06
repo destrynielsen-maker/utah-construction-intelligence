@@ -669,7 +669,7 @@ def run(root: Path) -> dict:
         previous = previous_sources.get(collector.name, {})
         legacy_current = legacy_by_source.get(collector.name)
         interval = getattr(collector, "interval_hours", None)
-        if (interval and previous and previous.get("last_attempt_at")
+        if (interval and previous.get("polling_interval_hours") == interval and previous.get("last_attempt_at")
                 and previous.get("scope_id") == collector.SCOPE_ID
                 and not _needs_coverage_metadata(collector, previous)
                 and not _needs_scheduled_issuance_check(previous, scheduled)):

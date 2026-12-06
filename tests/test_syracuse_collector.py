@@ -1,12 +1,60 @@
 from __future__ import annotations
 
 import unittest
+from unittest.mock import Mock
+
+from requests import Response
 
 from utah_permits.classify import classify_permit
 from utah_permits.collectors.syracuse import SyracuseCollector
 
 
 class SyracuseCollectorTests(unittest.TestCase):
+    def test_official_state_notices_recover_failed_city_index_with_same_identity(self):
+        collector = SyracuseCollector()
+        notice_path = "/pmn/sitemap/notice/1100041.html"
+        notice_url = f"https://www.utah.gov{notice_path}"
+        hearing = (
+            "The Syracuse Planning Commission will hold a Public Hearing to discuss the following matters: "
+            "Zoning Amendment - Request by RAKE, LLC for a rezone of a property located at app. 2207 W 1700 S."
+        )
+        session = Mock()
+        pages = {
+            collector.agenda_center_url: (404, ""),
+            collector.public_body_url: (200, f"""
+                <table><tr><td><a href="{notice_path}">Planning Commission Public Hearing</a></td></tr>
+                <tr><td><a href="/pmn/sitemap/notice/1114121.html">Planning Commission Canceled</a></td></tr></table>
+            """),
+            notice_url: (200, f"""
+                <dl><dt>Event Start Date &amp; Time</dt><dd>August 18, 2026 06:00 PM</dd>
+                <dt>Description/Agenda</dt><dd class="agenda">{hearing}</dd></dl>
+            """),
+        }
+
+        def get(url, **_kwargs):
+            status, html = pages[url]
+            response = Response()
+            response.url = url
+            response.status_code = status
+            response._content = html.encode()
+            return response
+
+        session.get.side_effect = get
+        result = collector.collect(session)
+        row, = result.permits
+        self.assertEqual("SYR-PLAN-894BDCE40662", row.permit_number)
+        self.assertEqual("2026-08-18", row.raw["activity_date"])
+        self.assertEqual(notice_url, row.source_url)
+        self.assertFalse(row.has_issue_date)
+        self.assertEqual(collector.SCOPE_ID, result.scope_id)
+        self.assertEqual(collector.public_body_url, result.source_url)
+        self.assertIn("404", result.note)
+        self.assertEqual(list(pages), [call.args[0] for call in session.get.call_args_list])
+
+        pages[notice_url] = (503, "")
+        with self.assertRaisesRegex(RuntimeError, r"City agendas:.*404.*Utah Public Notice:.*503"):
+            collector.collect(session)
+
     def test_discovery_keeps_planning_commission_and_skips_cancelled(self):
         html = """
         <a href="/AgendaCenter/ViewFile/Agenda/_09012026-791?html=true">Planning Commission Meeting/Public Hearing - Sept 1, 2026</a>

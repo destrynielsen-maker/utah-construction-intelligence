@@ -65,6 +65,18 @@ class SourcePreservationTests(unittest.TestCase):
         return {item.findtext("guid"): item.findtext("pubDate")
                 for item in ElementTree.parse(feed).findall("./channel/item")}
 
+    def test_new_polling_interval_refreshes_once_before_reusing_recent_health(self):
+        first = self.run_collection(self.batch[:1], date=datetime(2026, 12, 4, 16, tzinfo=timezone.utc))
+        self.assertIsNone(first["polling_interval_hours"])
+        with patch.object(DirectSource, "interval_hours", 24, create=True):
+            refreshed = self.run_collection(self.batch[:1], date=datetime(2026, 12, 4, 17, tzinfo=timezone.utc))
+            self.assertEqual(refreshed["last_attempt_at"], "2026-12-04T17:00:00+00:00")
+            self.assertEqual(refreshed["polling_interval_hours"], 24)
+            cached = self.run_collection(RuntimeError("unexpected live request"),
+                                         date=datetime(2026, 12, 4, 18, tzinfo=timezone.utc))
+            self.assertEqual(cached["last_attempt_at"], refreshed["last_attempt_at"])
+            self.assertEqual(cached["technical_status"], "ok")
+
     def test_fail_and_repeat_incomplete_reads_keep_last_complete_volume_and_rss(self):
         first = self.run_collection(self.batch)
         self.assertEqual(first["last_good_records_seen"], 100)

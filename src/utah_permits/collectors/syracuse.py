@@ -11,6 +11,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from .base import CollectionResult, new_session
+from .public_notices import notice_details, notice_links
 from ..models import Permit
 
 
@@ -46,14 +47,28 @@ LOW_VALUE_SIGNALS = (
 class SyracuseCollector:
     name = "Syracuse"
     SCOPE_ID = "civicplus-planning-hearings-v1"
-    agenda_center_url = "https://syracuseut.gov/AgendaCenter"
+    interval_hours = 24
+    agenda_center_url = "https://www.syracuseut.gov/AgendaCenter/Planning-Commission-3"
     notices_url = agenda_center_url
+    public_body_url = "https://www.utah.gov/pmn/sitemap/publicbody/361.html"
     MAX_AGENDA_DETAILS = 10
     MAX_PDF_PAGES = 1
     MAX_PDF_BYTES = 4_000_000
 
     def collect(self, session: requests.Session | None = None) -> CollectionResult:
         session = session or new_session()
+        try:
+            return self._collect_city_agendas(session)
+        except (requests.RequestException, RuntimeError) as city_error:
+            try:
+                return self._collect_state_notices(session, city_error)
+            except (requests.RequestException, RuntimeError) as state_error:
+                raise RuntimeError(
+                    f"Syracuse planning collection failed. City agendas: {city_error}. "
+                    f"Utah Public Notice: {state_error}"
+                ) from state_error
+
+    def _collect_city_agendas(self, session: requests.Session) -> CollectionResult:
         center = session.get(self.agenda_center_url, timeout=30)
         center.raise_for_status()
         agenda_urls = self.discover_agenda_urls(center.text, center.url)
@@ -107,6 +122,31 @@ class SyracuseCollector:
             note,
             scope_id=self.SCOPE_ID,
         )
+
+    def _collect_state_notices(self, session: requests.Session, city_error: Exception) -> CollectionResult:
+        index = session.get(self.public_body_url, timeout=30)
+        index.raise_for_status()
+        urls = notice_links(index.text, index.url, r"\bplanning commission\b")[: self.MAX_AGENDA_DETAILS]
+        permits: list[Permit] = []
+        for url in urls:
+            notice = session.get(url, timeout=30)
+            notice.raise_for_status()
+            event_date, description = notice_details(notice.text)
+            if not event_date or not description:
+                raise RuntimeError(f"Syracuse hearing notice has no readable date or description: {notice.url}")
+            permits.extend(self.parse_hearing_text(description, notice.url, event_date))
+
+        permits = self._dedupe(permits)
+        if not permits:
+            raise RuntimeError("Syracuse public notices returned no project-specific hearing items")
+
+        newest = max(permit.issued_date for permit in permits)
+        note = (
+            "Collected Syracuse Planning Commission hearings from the official Utah Public Notice site "
+            f"because city agendas could not supply usable records ({city_error}). Read {len(urls)} notices "
+            f"and found {len(permits)} project-specific planning items through {newest}."
+        )
+        return CollectionResult(self.name, permits, index.url, note, scope_id=self.SCOPE_ID)
 
     @classmethod
     def discover_agenda_urls(cls, html: str, source_url: str) -> list[str]:
