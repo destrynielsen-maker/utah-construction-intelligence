@@ -66,6 +66,14 @@ _UNVERIFIED_LOCAL_ISSUANCE = {
         "The building portal requires an account. The public eProcess 360 map supports address and parcel lookup.",
         "https://www.murray.utah.gov/167/Building-Division",
     ),
+    "Draper": (
+        "The city's linked Open Data portal lists dated individual permits. The hosted check was denied and reuse permission is unconfirmed.",
+        "https://draper.onlama.com/Dashboard.aspx?report=BLDPRMTS",
+    ),
+    "Herriman": (
+        "The city publishes dated individual permit reports. Its website terms require written permission for storing and redistributing the material.",
+        "https://www.herriman.gov/permit-reports",
+    ),
     "West Valley City": (
         "The building permit portal requires an account. The public engineering records cover stormwater permits.",
         "https://www.wvc-ut.gov/government/department_list/community_development/building_inspections/apply_for_a_building_permit.php",
@@ -98,6 +106,30 @@ _UNVERIFIED_LOCAL_ISSUANCE = {
         "The CivicReview page accepts applications. The published council comparison reports aggregate permit counts.",
         "https://www.syracuseut.gov/160/Building",
     ),
+    "Clearfield": (
+        "CivicReview accepts applications. The checked city GIS catalog has no matching issued-permit layer.",
+        "https://clearfield.city/business-development/",
+    ),
+    "Clinton": (
+        "CityInspect requires sign-in. The city's archive has no public issued-permit register.",
+        "https://www.clinton.utah.gov/2164/Building",
+    ),
+    "Centerville": (
+        "The city accepts applications by email. Its annual financial report gives aggregate building permit counts.",
+        "https://www.centervilleutah.gov/living-here/building-and-renovating/",
+    ),
+    "North Salt Lake": (
+        "CityInspect requires sign-in. The published council report gives an annual total with no individual issue dates.",
+        "https://www.nslcity.gov/153/Forms",
+    ),
+    "West Point": (
+        "CityInspect requires sign-in. The published planning packet counts permits by development with no individual issue dates.",
+        "https://www.westpointutah.gov/departments/building",
+    ),
+    "South Weber": (
+        "The city emails applicants project-specific status links. Its public packet describes monthly reporting without an issued register.",
+        "https://southwebercity.gov/forms/",
+    ),
     "Washington County": (
         "Civic Review accepts building applications. Building permit API access requires agency authorization.",
         "https://outpost.washco.utah.gov/community-development/",
@@ -122,6 +154,30 @@ _UNVERIFIED_LOCAL_ISSUANCE = {
         "The county building office serves unincorporated areas. The public-facing community development and assessor permit services require authorization.",
         "https://codev.utahcounty.gov",
     ),
+    "Spanish Fork": (
+        "The city GIS archive has dated building permits through June 2025, with street addresses on eight dated rows. The current permit portal was unavailable during the anonymous check.",
+        "https://www.spanishfork.gov/living-in-our-community/building/building-permits-inspections",
+    ),
+    "Salem": (
+        "The city council report gives totals by work type. The linked Cityworks applicant portal was unavailable during the anonymous check.",
+        "https://www.utah.gov/pmn/files/1436953.pdf#page=10",
+    ),
+    "Santaquin": (
+        "The city's building report shows aggregate counts. The linked Citizenserve search was unavailable during the anonymous check.",
+        "https://santaquin.gov/1476/Community-Development",
+    ),
+    "Mapleton": (
+        "The city uses MGO Connect accounts for building applications. The checked city maps show zoning and land use.",
+        "https://www.mapleton.org/departments/community_development/building/index.php",
+    ),
+    "Cedar Fort": (
+        "The town describes contracted review and inspections. The dated permit register and final issuer arrangement still need verification.",
+        "https://www.utah.gov/pmn/sitemap/notice/1075763.html",
+    ),
+    "Fairfield": (
+        "The town identifies its appointed building official and posts application forms. The individual issued-permit register still needs verification.",
+        "https://fairfieldtown-ut.gov/departments/building/",
+    ),
     "Payson": (
         "The city moved to GovWell on November 2. Its new permit portal requires an account, and the legacy lookup stopped at an access check.",
         "https://www.paysonutah.gov/334/Building-Permits-Inspections",
@@ -141,6 +197,14 @@ _UNVERIFIED_LOCAL_ISSUANCE = {
     "Midway": (
         "The city provides aggregate building permit counts and routes applications through CityInspect.",
         "https://www.midwaycityut.gov/live-work/building-permits-inspections/",
+    ),
+    "Daniel": (
+        "The town planner's report lists project and permit status. It gives no official permit numbers or issue dates.",
+        "https://www.utah.gov/pmn/files/1509411.pdf#page=4",
+    ),
+    "Levan": (
+        "The town issues building permits. Its council minutes summarize recent permits without official numbers or issue dates.",
+        "https://www.utah.gov/pmn/files/1487997.pdf#page=4",
     ),
     "Tooele": (
         "The city permit portal denied anonymous collection. The public maps have private, non-commercial use terms.",
@@ -193,6 +257,78 @@ _UNVERIFIED_LOCAL_ISSUANCE = {
     "Tremonton": (
         "City procurement documents an existing monthly permit report. That issuance register still needs to be obtained.",
         "https://tremontoncity.gov/records-request",
+    ),
+    "Morgan County": (
+        "County scans from 2025 show conflicting dates without field definitions. The county's published reports provide annual totals.",
+        "https://www.morgancountyutah.gov/reports",
+    ),
+    "Morgan": (
+        "The city issues permits separately from the county. Its published monthly council sheet provides totals and subdivisions.",
+        "https://www.morganutah.gov/AgendaCenter/ViewFile/Agenda/_11172025-34?packet=true#page=6",
+    ),
+    "Perry": (
+        "Perry's public permit map tracks inspections. The map has no original issue date or work type field.",
+        "https://www.perrycityut.gov/permits-and-inspections.htm",
+    ),
+    "Willard": (
+        "The city links the county's building application. The legal issuer and issue dates still need to be confirmed in a permit register.",
+        "https://www.willardcityut.gov/formsandpermits",
+    ),
+    "Garland": (
+        "The city routes applicants to a CityInspect account. The checked portal requests login for building and excavation permits.",
+        "https://www.garlandutah.gov/building-permits/",
+    ),
+    "Bear River": (
+        "The city publishes its application rules. The city and county roles in issued building permits still need verification.",
+        "https://www.bearrivercityutah.gov/wp-content/uploads/2025/02/Chapter-1-General-Provisions-and-Procedures.pdf#page=11",
+    ),
+    "Ogden Valley City": (
+        "The city uses CityInspect for new applications. Older permits and inspections may still be in Weber County's system.",
+        "https://ogdenvalley.gov/planning/",
+    ),
+    "Rich County": (
+        "The county's building application requires portal access. Obtain county-issued permit rows and verify municipal service boundaries.",
+        "https://www.richcounty.gov/building-department/",
+    ),
+    "Garden City": (
+        "The town has its own iWorQ application route. The anonymous check returned an access error.",
+        "https://www.gardencityutah.gov/forms",
+    ),
+    "Sanpete County": (
+        "The county uses CityInspect accounts. The approved interlocal template assigns county issuance where adopted and keeps city zoning approvals separate.",
+        "https://www.sanpetecountyutah.gov/166/Building-Department",
+    ),
+    "Ephraim": (
+        "The city's permit instructions separate local zoning approval from the building permit issued by Sanpete County.",
+        "https://www.ephraim.gov/DocumentCenter/View/523/Commercial-Solar-Packet#page=1",
+    ),
+    "Manti": (
+        "The city posts a zoning approval form. Confirm the county building issuer and adopted service area in the official register.",
+        "https://www.manti.gov/media/3476",
+    ),
+    "Juab County": (
+        "The county links its own Civic Review application. A dated register with county-issued permit numbers still needs verification.",
+        "https://juabcounty.gov/departments/planning/",
+    ),
+    "Nephi": (
+        "Nephi uses a city-specific Civic Review application. Its issued permits need a separate register from Juab County.",
+        "https://www.nephi.utah.gov/713/Building-Permits",
+    ),
+    "Garfield County": (
+        "The county handles applications through a CityInspect account. The county-issued register should identify each covered town and project site.",
+        "https://www.garfield.utah.gov/departments/building/",
+    ),
+    "Boulder": (
+        "The town handles project approvals. Its instructions identify Garfield County as the building issuer where a building permit is required.",
+        "https://boulder.utah.gov/wp-content/uploads/2023/01/Project-Permit_Rev-3.pdf#page=1",
+    ),
+    "Kane County": (
+        "Kane County's CityInspect portal requires an account. The county and Kanab maintain separate permit portals.",
+        "https://www.kane.utah.gov/165/Building",
+    ),
+    "Kanab": (
+        "The city requires its own CityInspect registration. Its checked public archive lists budget and financial reports.",
+        "https://kanab.utah.gov/2152/Building-Department",
     ),
     "Vernal": (
         "The city publishes permit numbers and a Date field without an issuance definition. An example in September has an invalid year.",
