@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
+import re
 from typing import Any
 
 
@@ -55,8 +56,20 @@ class Permit:
         return self.raw.get("lead_stage") in (None, "PERMITTED")
 
     @property
+    def issued_month(self) -> str | None:
+        value = self.raw.get("issued_month")
+        if (self.raw.get("date_semantics") == "permit_issued_month" and isinstance(value, str)
+                and re.fullmatch(r"[1-9]\d{3}-(?:0[1-9]|1[0-2])", value)):
+            return value
+        return None
+
+    @property
+    def has_verified_issuance(self) -> bool:
+        return self.has_issue_date or self.issued_month is not None
+
+    @property
     def agency_permit_url(self) -> str | None:
-        return self.raw.get("record_url") or (_AGENCY_PERMIT_PORTALS.get(self.jurisdiction) if self.has_issue_date else None)
+        return self.raw.get("record_url") or (_AGENCY_PERMIT_PORTALS.get(self.jurisdiction) if self.has_verified_issuance else None)
 
     @property
     def is_completed(self) -> bool:

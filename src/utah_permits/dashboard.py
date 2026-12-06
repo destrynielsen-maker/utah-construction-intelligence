@@ -16,7 +16,7 @@ from .public_contract import (
 
 def _dashboard_row(permit: Permit, current_issued_keys: set[str],
                    retained_issued_keys: set[str] | None = None) -> dict:
-    stage = ("project" if not permit.has_issue_date else "completed" if permit.is_completed
+    stage = ("project" if not permit.has_verified_issuance else "completed" if permit.is_completed
              else "inactive" if permit.is_inactive else "issued")
     raw = permit.raw
     date_type = raw.get("date_semantics")
@@ -55,6 +55,7 @@ def _dashboard_row(permit: Permit, current_issued_keys: set[str],
             "linked_addresses": raw.get("unit_rows") or raw.get("linked_unit_addresses"),
             "district_service_area": raw.get("district_service_area"),
             "permitting_service_area": raw.get("permitting_service_area") or raw.get("district_service_area"),
+            "issued_month": permit.issued_month,
             "square_footage": square_footage,
             "square_footage_scope": area_scope if square_footage is not None else None,
             "square_footage_source_url": area_source if square_footage is not None else None,
@@ -106,7 +107,7 @@ def write_public_data(public_dir: Path, permits: list[Permit], source_status: li
     cutoff = (as_of - timedelta(days=150)).isoformat()
     upper = (as_of + timedelta(days=45)).isoformat()
     projects = [
-        p for p in permits if not p.has_issue_date and not p.is_inactive and not p.is_completed
+        p for p in permits if not p.has_verified_issuance and not p.is_inactive and not p.is_completed
         and p.key not in application_keys
         and cutoff <= p.issued_date <= upper and (p.address.strip() or p.apn or p.raw.get("approximate_location"))
         and p.raw.get("date_semantics") != "source_snapshot_date"

@@ -14,6 +14,7 @@ async function showCoverage() {
     incomplete_refresh: 'The latest permit check needs reconciliation',
     stale: 'The latest issue date is outside the freshness window',
     verified_zero: 'Officially verified zero in the stated period',
+    issue_day_unreported: 'Official rows report the issue month',
     unverified: 'Current issuance unverified',
   };
   const projectLabels = {
@@ -79,6 +80,7 @@ async function showCoverage() {
       } else if (row.latest_issuance) {
         detail(issuance, `Latest retained issue date ${row.latest_issuance}`);
       }
+      if (row.latest_issued_month) detail(issuance, `Latest verified issue month ${row.latest_issued_month}`);
       if (row.last_issuance_success_at) {
         detail(issuance, `Last successful permit check ${timestamp.format(new Date(row.last_issuance_success_at))} Mountain Time`);
       }
@@ -100,7 +102,15 @@ async function showCoverage() {
       }
       if (row.issued_records) {
         const details = Object.entries(row.issued_by_type || {}).map(([kind, count]) => `${count} ${typeLabels[kind] || kind}`);
-        detail(current, `${row.issued_records} retained issued records${details.length ? ' · ' + details.join(', ') : ''}`);
+        const summary = `${row.issued_records} retained issued records${details.length ? ' · ' + details.join(', ') : ''}`;
+        if (row.issued_month_records) {
+          const entry = document.createElement('p');
+          link(entry, summary, './?' + params + '&scope=issued');
+          current.append(entry);
+          detail(current, `${row.issued_month_records} with verified issue month`);
+        } else {
+          detail(current, summary);
+        }
       }
       const planning = tr.insertCell();
       if (row.planning_records) {

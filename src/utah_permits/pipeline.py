@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+from calendar import monthrange
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from types import SimpleNamespace
@@ -45,6 +46,7 @@ from .collectors.south_jordan import SouthJordanCollector
 from .collectors.south_salt_lake import SouthSaltLakeCollector
 from .collectors.spanish_fork import SpanishForkCollector
 from .collectors.springville import SpringvilleCollector
+from .collectors.springville_issued import SpringvilleIssuedCollector
 from .collectors.summit_county import SummitCountyCollector
 from .collectors.syracuse import SyracuseCollector
 from .collectors.vineyard import VineyardCollector
@@ -77,6 +79,7 @@ COLLECTORS = [
     AmericanForkCollector(),
     SpanishForkCollector(),
     SpringvilleCollector(),
+    SpringvilleIssuedCollector(),
     PleasantGroveCollector(),
     VineyardCollector(),
     PaysonCollector(),
@@ -124,6 +127,7 @@ SOURCE_FRESHNESS_DAYS = {
     "American Fork": 30,
     "Spanish Fork": 14,
     "Springville": 30,
+    "Springville issued permit reports": 50,
     "Pleasant Grove": 30,
     "Vineyard": 30,
     "Payson": 30,
@@ -199,11 +203,19 @@ def _valid_dates(permits: list[Permit]) -> list[str]:
     return values
 
 
+def _freshness_reference(newest_day: str | None, latest_month: str | None) -> str | None:
+    if not latest_month:
+        return newest_day
+    year, month = map(int, latest_month.split("-"))
+    month_end = date(year, month, monthrange(year, month)[1]).isoformat()
+    return max(newest_day or "", month_end)
+
+
 def _freshness(source: str, newest_date: str | None, as_of: date) -> tuple[str, int | None, int]:
     threshold = SOURCE_FRESHNESS_DAYS.get(source, 30)
     if not newest_date:
         return "unknown", None, threshold
-    age = (as_of - date.fromisoformat(newest_date)).days
+    age = max(0, (as_of - date.fromisoformat(newest_date)).days)
     return ("fresh" if age <= threshold else "stale"), age, threshold
 
 
@@ -307,16 +319,19 @@ def _successful_source_status(
     records_seen: int | None = None,
 ) -> dict:
     records_seen = len(result.permits) if records_seen is None else records_seen
-    issued = [permit for permit in result.permits if permit.has_issue_date]
-    projects = [permit for permit in result.permits if not permit.has_issue_date]
-    dates = [value for value in _valid_dates(issued) if value <= as_of.isoformat()]
+    issued = [permit for permit in result.permits if permit.has_verified_issuance]
+    projects = [permit for permit in result.permits if not permit.has_verified_issuance]
+    dates = [value for value in _valid_dates([p for p in issued if p.has_issue_date]) if value <= as_of.isoformat()]
+    months = [month for p in issued if (month := p.issued_month) and month <= as_of.isoformat()[:7]]
+    has_issuance = bool(dates or months)
+    latest_month = max(months, default=None)
     issuance_error = getattr(result, "issuance_error", None)
     project_activity = _project_activity_dates(projects)
     newest = max(dates) if dates else None
     oldest = min(dates) if dates else None
     issuer = getattr(result, "issuing_authority", result.source)
     freshness_scope = _freshness_scope(result.source, issuer)
-    freshness_status, age_days, threshold = _freshness(freshness_scope, newest, as_of)
+    freshness_status, age_days, threshold = _freshness(freshness_scope, _freshness_reference(newest, latest_month), as_of)
     latest_project = project_activity["latest_project_date"]
     if not issued and latest_project:
         freshness_status, _, _ = _freshness(freshness_scope, latest_project, as_of)
@@ -333,13 +348,16 @@ def _successful_source_status(
     last_complete_issuance = previous.get("last_issuance_success_at") or (
         previous.get("last_success_at") if previous.get("issued_records_seen") else None
     )
-    issuance_missing = not dates and bool(last_complete_issuance)
+    issuance_missing = not has_issuance and bool(last_complete_issuance)
     incomplete = bool(issuance_error or issuance_missing or volume_status != "normal")
-    if incomplete or not dates:
+    if incomplete or not has_issuance:
         newest = previous.get("newest_permit_date") or newest
         oldest = previous.get("oldest_permit_date") or oldest
+        latest_month = previous.get("latest_issued_month") or latest_month
         if incomplete and last_complete_issuance:
-            freshness_status, age_days, threshold = _freshness(freshness_scope, newest, as_of)
+            freshness_status, age_days, threshold = _freshness(
+                freshness_scope, _freshness_reference(newest, latest_month), as_of,
+            )
             freshness_status = "stale"
     complete_read = bool(result.permits) and not incomplete
     if complete_read:
@@ -365,7 +383,8 @@ def _successful_source_status(
 
     notes = [result.note] if result.note else []
     if age_days is not None and age_days > threshold:
-        notes.append(f"Newest permit is {age_days} days old; threshold is {threshold} days.")
+        label = "Latest verified issue month ended" if latest_month and _freshness_reference(newest, latest_month) != newest else "Newest permit was issued"
+        notes.append(f"{label} {age_days} days ago. Freshness threshold is {threshold} days.")
     if volume_status in {"warning", "degraded"} and change_pct is not None:
         notes.append(f"Accepted record volume changed {change_pct:.1f}% from the last complete read of this scope.")
     if issued_volume in {"warning", "degraded"} and issued_change_pct is not None:
@@ -373,7 +392,7 @@ def _successful_source_status(
     if not result.permits:
         notes.append("No records were accepted from this attempt. Official activity totals are unknown.")
     elif issuance_missing and not issuance_error:
-        notes.append("This attempt did not verify the previously collected issue dates.")
+        notes.append("This attempt did not verify the previously collected issuance.")
 
     return {
         "source": result.source,
@@ -387,12 +406,14 @@ def _successful_source_status(
         "records_accepted": len(result.permits),
         "qualifying_records": qualified_count,
         "issued_records_seen": len(issued),
+        "issued_month_records_seen": len(months),
+        "latest_issued_month": latest_month,
         "issuance_status": (
             "error" if issuance_error else
-            "incomplete" if incomplete and (dates or issuance_missing) else
-            "ok" if dates else "unavailable"
+            "incomplete" if incomplete and (has_issuance or issuance_missing) else
+            "ok" if has_issuance else "unavailable"
         ),
-        "last_issuance_success_at": generated_at if dates and complete_read else last_complete_issuance,
+        "last_issuance_success_at": generated_at if has_issuance and complete_read else last_complete_issuance,
         "project_records_seen": len(projects),
         "newest_permit_date": newest,
         "attempted_latest_issue_date": max(dates, default=None),
@@ -425,12 +446,17 @@ def _failed_source_status(
         cached = [existing[key] for key in previous_issuance["accepted_issued_keys"] if key in existing]
     else:
         cached = [p for p in existing.values() if p.jurisdiction == issuer]
-    project_activity = _project_activity_dates([permit for permit in cached if not permit.has_issue_date])
+    if previous_issuance.get("latest_issued_month"):
+        cached.extend(p for p in existing.values() if p.jurisdiction == issuer and p.issued_month)
+    project_activity = _project_activity_dates([permit for permit in cached if not permit.has_verified_issuance])
     cached_dates = [value for value in _valid_dates([permit for permit in cached if permit.has_issue_date])
                     if value <= as_of.isoformat()]
     newest = max(filter(None, [*cached_dates, previous_issuance.get("newest_permit_date")]), default=None)
     oldest = min(filter(None, [*cached_dates, previous_issuance.get("oldest_permit_date")]), default=None)
-    freshness_status, age_days, threshold = _freshness(_freshness_scope(collector.name, issuer), newest, as_of)
+    latest_month = previous_issuance.get("latest_issued_month")
+    freshness_status, age_days, threshold = _freshness(
+        _freshness_scope(collector.name, issuer), _freshness_reference(newest, latest_month), as_of,
+    )
     last_success = (previous or {}).get("last_success_at")
     cached_available = bool(cached or last_success)
     status = "degraded" if cached_available else "error"
@@ -445,13 +471,15 @@ def _failed_source_status(
         "scope_id": previous_issuance.get("scope_id", getattr(collector, "SCOPE_ID", None)),
         "status": status,
         "technical_status": "error",
-        "freshness_status": "stale" if newest else freshness_status,
+        "freshness_status": "stale" if newest or latest_month else freshness_status,
         "volume_status": "unknown",
         "records_seen": 0,
         "records_accepted": 0,
         "qualifying_records": 0,
         "issued_records_seen": 0,
         "project_records_seen": 0,
+        "issued_month_records_seen": 0,
+        "latest_issued_month": latest_month,
         "cached_records": len(cached),
         "cached_qualifying_records": sum(permit.qualifies for permit in cached),
         "newest_permit_date": newest,
@@ -464,7 +492,7 @@ def _failed_source_status(
         "record_count_change_pct": None,
         "last_attempt_at": generated_at,
         "last_success_at": last_success,
-        "issuance_status": "error" if newest else "unavailable",
+        "issuance_status": "error" if newest or latest_month else "unavailable",
         "last_issuance_success_at": previous_issuance.get("last_issuance_success_at") or (
             last_success if previous_issuance.get("issued_records_seen") else None
         ),
@@ -505,8 +533,8 @@ def _stage_direct_observations(result, existing: dict[str, Permit], observed_at:
     quarantined = set()
     for permit in result.permits:
         duplicate = reported.get(permit.key)
-        if duplicate and (duplicate.issued_date, duplicate.address, duplicate.status) != (
-            permit.issued_date, permit.address, permit.status
+        if duplicate and (duplicate.issued_date, duplicate.issued_month, duplicate.address, duplicate.status) != (
+            permit.issued_date, permit.issued_month, permit.address, permit.status
         ):
             quarantined.add(permit.key)
         else:
@@ -520,7 +548,7 @@ def _stage_direct_observations(result, existing: dict[str, Permit], observed_at:
         if key in quarantined:
             issues[key] = "Conflicting duplicate or alternate permit number."
             continue
-        if permit.has_issue_date and getattr(result, "issuance_error", None):
+        if permit.has_verified_issuance and getattr(result, "issuance_error", None):
             continue
         canonical, reason = reconcile_permit(permit, existing.get(key), observed_at)
         if canonical is None:
@@ -645,7 +673,7 @@ def run(root: Path) -> dict:
             previous_attempt = datetime.fromisoformat(previous["last_attempt_at"])
             if now - previous_attempt < timedelta(hours=interval):
                 health = dict(previous)
-                newest = health.get("newest_permit_date")
+                newest = _freshness_reference(health.get("newest_permit_date"), health.get("latest_issued_month"))
                 if newest:
                     scope = _freshness_scope(collector.name, getattr(collector, "issuing_authority", collector.name))
                     freshness, age, _ = _freshness(scope, newest, as_of)

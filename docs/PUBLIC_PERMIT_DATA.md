@@ -23,3 +23,5 @@ Reported project valuation, numeric square footage, scope of measurement and sep
 Events use stable IDs and distinguish an observed transition, observed field update, and explicit corrections where recorded. The official event date is nullable. An initial observation, a historical import, missing fields and a record dropping out of a report do not establish transitions. Filters, scope and publication counts do not measure total statewide production or construction purchasing authority.
 
 [Greater Salt Lake MSD Building Services](https://www.msd.utah.gov/205/Building-Services)
+
+When an official report confirms only the issue month, the permit gets an `issued_month` field such as `2026-11` and its day fields stay blank. These permits are searchable through All records and Current and historical issuance. Day filters, the current lead total and RSS use verified issue days. A later official issue day is accepted under the existing ID if it matches the previously verified month and site. [Springville report evidence](SPRINGVILLE_ISSUED_REPORTS.md)

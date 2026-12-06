@@ -84,6 +84,8 @@ async function loadSourceStatus() {
       entries.push(['Verified issue period', `${displayDate(source.verified_coverage_start)} through ${displayDate(source.verified_coverage_end)}`]);
     }
     if (source.newest_permit_date) entries.push(['Latest observed issue date', displayDate(source.newest_permit_date)]);
+    if (source.latest_issued_month) entries.push(['Latest verified issue month', source.latest_issued_month]);
+    if (source.issued_month_records_seen) entries.push(['Rows with verified issue month', source.issued_month_records_seen.toLocaleString()]);
     if (source.last_issuance_success_at) entries.push(['Last successful permit check', displayDate(source.last_issuance_success_at, true)]);
     if (source.last_scheduled_issuance_success_at) entries.push(['Last successful scheduled permit check', displayDate(source.last_scheduled_issuance_success_at, true)]);
     if (source.source_observed_on) entries.push(['Agency export date', displayDate(source.source_observed_on)]);
@@ -97,6 +99,7 @@ async function loadSourceStatus() {
         source.technical_status === 'error' || source.issuance_status === 'error' ? 'Latest permit check failed' :
         source.verified_zero_issuance ? 'Zero in the verified period' :
         source.status === 'stale' ? 'Source report overdue' :
+        source.issued_month_records_seen && source.issued_month_records_seen === source.issued_records_seen ? 'Issue days unreported' :
         source.issued_records_seen ? 'No rows matched current feed rules' : 'No individual issue rows collected';
       entries.push(['Published current issued records', value]);
     }
