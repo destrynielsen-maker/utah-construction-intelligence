@@ -99,6 +99,30 @@ _UNVERIFIED_LOCAL_ISSUANCE = {
         "The CivicReview page accepts applications. The published council comparison reports aggregate permit counts.",
         "https://www.syracuseut.gov/160/Building",
     ),
+    "Clearfield": (
+        "CivicReview accepts applications. The checked city GIS catalog has no matching issued-permit layer.",
+        "https://clearfield.city/business-development/",
+    ),
+    "Clinton": (
+        "CityInspect requires sign-in. The city's archive has no public issued-permit register.",
+        "https://www.clinton.utah.gov/2164/Building",
+    ),
+    "Centerville": (
+        "The city accepts applications by email. Its annual financial report gives aggregate building permit counts.",
+        "https://www.centervilleutah.gov/living-here/building-and-renovating/",
+    ),
+    "North Salt Lake": (
+        "CityInspect requires sign-in. The published council report gives an annual total with no individual issue dates.",
+        "https://www.nslcity.gov/153/Forms",
+    ),
+    "West Point": (
+        "CityInspect requires sign-in. The published planning packet counts permits by development with no individual issue dates.",
+        "https://www.westpointutah.gov/departments/building",
+    ),
+    "South Weber": (
+        "The city emails applicants project-specific status links. Its public packet describes monthly reporting without an issued register.",
+        "https://southwebercity.gov/forms/",
+    ),
     "Washington County": (
         "Civic Review accepts building applications. Building permit API access requires agency authorization.",
         "https://outpost.washco.utah.gov/community-development/",
@@ -142,6 +166,14 @@ _UNVERIFIED_LOCAL_ISSUANCE = {
     "Midway": (
         "The city provides aggregate building permit counts and routes applications through CityInspect.",
         "https://www.midwaycityut.gov/live-work/building-permits-inspections/",
+    ),
+    "Daniel": (
+        "The town planner's report lists project and permit status. It gives no official permit numbers or issue dates.",
+        "https://www.utah.gov/pmn/files/1509411.pdf#page=4",
+    ),
+    "Levan": (
+        "The town issues building permits. Its council minutes summarize recent permits without official numbers or issue dates.",
+        "https://www.utah.gov/pmn/files/1487997.pdf#page=4",
     ),
     "Tooele": (
         "The city permit portal denied anonymous collection. The public maps have private, non-commercial use terms.",

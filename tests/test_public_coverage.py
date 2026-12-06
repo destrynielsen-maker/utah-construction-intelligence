@@ -78,6 +78,37 @@ class PublicCoverageTests(unittest.TestCase):
             self.assertEqual(rows[alias]["current_issued"], 0)
         self.assertIsNone(rows["Salt Lake City"]["service_provider"])
 
+    def test_reviewed_municipal_gaps_keep_planning_separate_from_issuance(self):
+        planning_url = "https://www.utah.gov/pmn/sitemap/publicbody/296.html"
+        source = {"source": "Clearfield", "status": "healthy", "technical_status": "ok",
+                  "project_records_seen": 1, "record_kinds": ["project_activity"], "source_url": planning_url}
+        project = Permit("UT", "Clearfield", "PLAN-1", "2026-11-30", "Planning",
+                         "123 N Main St", "Official planning source", planning_url,
+                         raw={"lead_stage": "PLANNING"})
+        rows = self.coverage([source], [project], [project])
+        gaps = {
+            "Clearfield": "CivicReview",
+            "Clinton": "CityInspect",
+            "Centerville": "annual financial report",
+            "North Salt Lake": "annual total",
+            "West Point": "by development",
+            "South Weber": "project-specific status links",
+            "Daniel": "town planner's report",
+            "Levan": "council minutes",
+        }
+        for name, reason in gaps.items():
+            with self.subTest(name=name):
+                row = rows[name]
+                self.assertEqual(row["acquisition_status"], "export_needed")
+                self.assertEqual(row["current_count_status"], "unverified")
+                self.assertEqual(row["issued_records"], 0)
+                self.assertTrue(row["issuance_source_url"].startswith("https://"))
+                self.assertIn(reason, row["gap"])
+        self.assertEqual(rows["Clearfield"]["planning_status"], "available")
+        self.assertEqual(rows["Clearfield"]["planning_source_url"], planning_url)
+        self.assertEqual(rows["Clearfield"]["planning_records"], 1)
+        self.assertEqual(rows["South Weber"]["planning_status"], "not_collected")
+
     def test_cached_and_refreshed_health_share_fields_without_claiming_a_new_check(self):
         base = {"source": "Murray", "status": "no_data", "technical_status": "ok"}
         cached = normalize_source_health({**base, "last_attempt_at": "2026-12-04T21:00:00+00:00"}, GENERATED_AT)
