@@ -95,6 +95,10 @@ class PublicCoverageTests(unittest.TestCase):
             "South Weber": "project-specific status links",
             "Daniel": "town planner's report",
             "Levan": "council minutes",
+            "Spanish Fork": "through June 2025",
+            "Morgan County": "conflicting dates",
+            "Nephi": "separate register",
+            "Boulder": "Garfield County as the building issuer",
         }
         for name, reason in gaps.items():
             with self.subTest(name=name):
