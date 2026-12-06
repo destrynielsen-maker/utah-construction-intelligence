@@ -159,7 +159,69 @@ jobs:
           if [[ -f data/permit_events.json ]]; then
             cp data/permit_events.json "$RUNNER_TEMP/utah-permit-events-before.json"
           fi
-          python -m utah_permits.main
+          cp -r public/feeds "$RUNNER_TEMP/utah-feeds-before"
+          python - <<'PYCODE'
+          import json
+          from pathlib import Path
+          path = Path("public/data/sources.json")
+          payload = json.loads(path.read_text())
+          expanded = {"Cache County building permits", "Vineyard issued permits", "Springville issued permit reports"}
+          found = set()
+          for source in payload["sources"]:
+              if source["source"] in expanded:
+                  found.add(source["source"])
+                  source.pop("last_scheduled_issuance_attempt_at", None)
+                  source.pop("last_scheduled_issuance_success_at", None)
+              else:
+                  # Existing sources keep their last observations during this isolated test.
+                  source["polling_interval_hours"] = 48
+          assert found == expanded, found
+          path.write_text(json.dumps(payload))
+          PYCODE
+          GITHUB_EVENT_NAME=schedule python -u - <<'PYCODE'
+          import json
+          from pathlib import Path
+          from utah_permits import pipeline
+
+          root = Path.cwd()
+          selected = {"Cache County building permits", "Vineyard issued permits", "Springville issued permit reports"}
+          baseline = pipeline._load_previous_sources(root / "public/data/sources.json")
+          for collector in pipeline.COLLECTORS:
+              if collector.name not in selected:
+                  previous = baseline[collector.name]
+                  collector.SCOPE_ID = previous["scope_id"]
+                  collector.interval_hours = 48
+          result = pipeline.run(root)
+          for entry in result["sources"]:
+              if entry["source"] not in selected:
+                  assert entry["last_attempt_at"] == baseline[entry["source"]]["last_attempt_at"], entry["source"]
+          PYCODE
+          python - <<'PYCODE'
+          import json
+          import os
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          payload = json.loads(Path("public/data/sources.json").read_text())
+          expanded = {"Cache County building permits", "Vineyard issued permits", "Springville issued permit reports"}
+          for source in payload["sources"]:
+              if source["source"] in expanded:
+                  assert source["last_scheduled_issuance_success_at"] == payload["generated_at"], source["note"]
+                  print(source["source"], source["issued_records_seen"], source["current_issued_leads"],
+                        source["newest_permit_date"], source["last_scheduled_issuance_success_at"])
+          def items(path):
+              entries = ET.parse(path).findall("./channel/item")
+              return [(item.findtext("guid"), item.findtext("pubDate"), item.findtext("link")) for item in entries]
+          before = Path(os.environ["RUNNER_TEMP"]) / "utah-feeds-before"
+          for feed in sorted(before.glob("*.xml")):
+              original = items(feed)
+              final = items(Path("public/feeds") / feed.name)
+              indexed = {item[0]: item for item in final}
+              assert len(indexed) == len(final), feed
+              assert all(indexed[item[0]] == item for item in original), feed
+              if len(final) == len(original):
+                  assert final == original, feed
+              print(feed.name, len(original), "before,", len(final), "after")
+          PYCODE
 
       - name: Verify permit history and published feed identities
         if: steps.refresh.outputs.required == 'true'
