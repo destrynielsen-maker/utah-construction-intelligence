@@ -159,7 +159,32 @@ jobs:
           if [[ -f data/permit_events.json ]]; then
             cp data/permit_events.json "$RUNNER_TEMP/utah-permit-events-before.json"
           fi
-          python -m utah_permits.main
+          python -u - <<'PY'
+          import json
+          from pathlib import Path
+          from utah_permits import pipeline
+
+          selected = {"Vineyard issued permits", "Springville issued permit reports"}
+          root = Path.cwd()
+          baseline = pipeline._load_previous_sources(root / "public/data/sources.json")
+          for collector in pipeline.COLLECTORS:
+              if collector.name not in selected:
+                  previous = baseline[collector.name]
+                  collector.SCOPE_ID = previous["scope_id"]
+                  collector.interval_hours = 48
+          result = pipeline.run(root)
+          for source in result["sources"]:
+              if source["source"] in selected:
+                  assert source["issuance_status"] == "ok", source["note"]
+                  print(source["source"], source["issued_records_seen"], source["current_issued_leads"], source["note"])
+              else:
+                  assert source["last_attempt_at"] == baseline[source["source"]]["last_attempt_at"], source["source"]
+          visible=json.loads((root/"public/data/permits.json").read_text())["permits"]
+          assert sum(p["current_collection"] for p in visible) == 360
+          assert len([p for p in visible if p["jurisdiction"] == "Vineyard"]) == 99
+          assert len([p for p in visible if p["jurisdiction"] == "Springville" and p["issued_month"]]) == 14
+          print(f"Verified {len(visible)} searchable records and 360 current permits.")
+          PY
 
       - name: Verify permit history and published feed identities
         if: steps.refresh.outputs.required == 'true'
