@@ -347,7 +347,7 @@ class LoganIssuedCollector:
                  "square_footage": float(first.area) if single_line and first.area is not None else None,
                  "square_footage_source_url": f"{url}#page={first.page}" if single_line and first.area is not None else None,
                  "logan_new_building_category": first.category,
-                 **({"subdivision": lot["subdivision"], "lot_number": lot["lot"]} if lot else {}),
+                 **({"subdivision": lot["subdivision"], "lot": lot["lot"]} if lot else {}),
                  "reported_party_name": first.issued_to or None, "reported_party_role": "Issued To (city report)",
                  "unit_rows": [line.evidence(url) for line in lines] if not single_line else []},
         )

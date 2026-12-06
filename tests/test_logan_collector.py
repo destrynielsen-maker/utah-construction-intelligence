@@ -110,7 +110,7 @@ class LoganCollectorTests(TestCase):
         office, _, _, home = report.records
         self.assertEqual(office.raw["logan_new_building_category"], "COMMERCIAL")
         self.assertEqual(home.raw["logan_new_building_category"], "SINGLE_FAMILY")
-        self.assertEqual((home.raw["subdivision"], home.raw["lot_number"]), ("Sugar Creek", "159"))
+        self.assertEqual((home.raw["subdivision"], home.raw["lot"]), ("Sugar Creek", "159"))
         page, row = rows[9]
         rows[9] = (page, (*row[:3], "Remodel of SFR @ Sugar Creek Lot 159", *row[4:]))
         report = LoganIssuedCollector.parse_cells(rows, REPORT_URL, PERIOD, "sha")

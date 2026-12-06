@@ -199526,10 +199526,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/June%202026.pdf?t=20260707164237663#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Rivergate",
-        "lot_number": "241",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "241"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -200731,10 +200731,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/June%202026.pdf?t=20260707164237663#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "DC",
-        "lot_number": "42",
         "reported_party_name": "LIONHEART HOMES",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "42"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -204420,10 +204420,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/June%202026.pdf?t=20260707164237663#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Sugar Creek",
-        "lot_number": "336",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "336"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -204467,10 +204467,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/June%202026.pdf?t=20260707164237663#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Rivergate",
-        "lot_number": "208",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "208"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -205114,10 +205114,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/June%202026.pdf?t=20260707164237663#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Rocky Gardens",
-        "lot_number": "8",
         "reported_party_name": "Sure Foundation Builders LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "8"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -205161,10 +205161,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/June%202026.pdf?t=20260707164237663#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Rocky Gardens",
-        "lot_number": "10",
         "reported_party_name": "Sure Foundation Builders LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "10"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -205208,10 +205208,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/June%202026.pdf?t=20260707164237663#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Rocky Gardens",
-        "lot_number": "9",
         "reported_party_name": "Sure Foundation Builders LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "9"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -205255,10 +205255,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/June%202026.pdf?t=20260707164237663#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Rocky Gardens",
-        "lot_number": "7",
         "reported_party_name": "Sure Foundation Builders LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "7"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -210476,10 +210476,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/June%202026.pdf?t=20260707164237663#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Rivergate",
-        "lot_number": "211",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "211"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -216004,10 +216004,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/May%202026.pdf?t=20260608094442672#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "River Gate",
-        "lot_number": "244",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "244"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -216096,10 +216096,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/May%202026.pdf?t=20260608094442672#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Sugar Creek",
-        "lot_number": "148",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "148"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -217372,10 +217372,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/May%202026.pdf?t=20260608094442672#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Willow Lakes Subd",
-        "lot_number": "62",
         "reported_party_name": "Summit Ridge Homes LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "62"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -220303,10 +220303,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/May%202026.pdf?t=20260608094442672#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Green Acres",
-        "lot_number": "57",
         "reported_party_name": "Champion Contractors",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "57"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -221172,10 +221172,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/May%202026.pdf?t=20260608094442672#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Mountainside Estates",
-        "lot_number": "35",
         "reported_party_name": "LOGAN BROWN CONSTRUCTION LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "35"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -222862,10 +222862,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/May%202026.pdf?t=20260608094442672#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Foothills Lofts",
-        "lot_number": "5",
         "reported_party_name": "CHAMPLIN HOMES LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "5"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -225060,10 +225060,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/May%202026.pdf?t=20260608094442672#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Mountainside Estates",
-        "lot_number": "51",
         "reported_party_name": "D.R. HORTON, INC.",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "51"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -225881,10 +225881,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/May%202026.pdf?t=20260608094442672#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "River Gate",
-        "lot_number": "240",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "240"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -225928,10 +225928,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/May%202026.pdf?t=20260608094442672#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Sugar Creek",
-        "lot_number": "146",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "146"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -229611,10 +229611,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/May%202026.pdf?t=20260608094442672#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "River Gate",
-        "lot_number": "228",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "228"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -230522,10 +230522,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/May%202026.pdf?t=20260608094442672#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Mountainside Estates",
-        "lot_number": "49",
         "reported_party_name": "D.R. HORTON, INC.",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "49"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -230609,10 +230609,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/May%202026.pdf?t=20260608094442672#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Mountainside Estates",
-        "lot_number": "50",
         "reported_party_name": "D.R. HORTON, INC.",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "50"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -231335,10 +231335,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/May%202026.pdf?t=20260608094442672#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Lloyd Estate",
-        "lot_number": "40",
         "reported_party_name": "Bear's Waterproofing, Inc.",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "40"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -232932,10 +232932,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/May%202026.pdf?t=20260608094442672#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Sugar Creek",
-        "lot_number": "340",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "340"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -274450,10 +274450,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Feb%202026.pdf?t=20260305130010214#page=2",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Rivergate",
-        "lot_number": "214",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "214"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -277035,10 +277035,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Feb%202026.pdf?t=20260305130010214#page=2",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Sugar Creek",
-        "lot_number": "149",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "149"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -284216,10 +284216,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Feb%202026.pdf?t=20260305130010214#page=2",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Quayle Meadows",
-        "lot_number": "31",
         "reported_party_name": "IMMACULATE CONSTRUCTION",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "31"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -284263,10 +284263,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Feb%202026.pdf?t=20260305130010214#page=2",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Quayle Meadows",
-        "lot_number": "47",
         "reported_party_name": "IMMACULATE CONSTRUCTION",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "47"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -291097,10 +291097,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Jan%202026.pdf?t=20260209103153851#page=2",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Willow Ski Lakes",
-        "lot_number": "96",
         "reported_party_name": "SHALER SMITH CONSTRUCTION",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "96"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -295402,10 +295402,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Jan%202026.pdf?t=20260209103153851#page=2",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Rocky Gardens",
-        "lot_number": "5",
         "reported_party_name": "Sure Foundation Builders LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "5"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -296588,10 +296588,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Jan%202026.pdf?t=20260209103153851#page=2",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Heber Subdivision",
-        "lot_number": "3",
         "reported_party_name": "BLAINE LONGFELLOW",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "3"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -300501,10 +300501,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Jan%202026.pdf?t=20260209103153851#page=2",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Sugar Creek",
-        "lot_number": "164",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "164"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -302457,10 +302457,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Jan%202026.pdf?t=20260209103153851#page=2",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Mountainside Estate",
-        "lot_number": "55",
         "reported_party_name": "D.R. HORTON, INC.",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "55"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -303261,10 +303261,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Jan%202026.pdf?t=20260209103153851#page=2",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Heber Subdivision",
-        "lot_number": "2",
         "reported_party_name": "BLAINE LONGFELLOW",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "2"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -306337,10 +306337,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Dec%202025%20(1).pdf?t=20260113123805474#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Mountainside Estates",
-        "lot_number": "36",
         "reported_party_name": "D.R. HORTON, INC.",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "36"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -307569,10 +307569,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Dec%202025%20(1).pdf?t=20260113123805474#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "RR",
-        "lot_number": "7",
         "reported_party_name": "CONSTRUCTION & DEVEL",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "7"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -308279,10 +308279,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Dec%202025%20(1).pdf?t=20260113123805474#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Mountainside Estate",
-        "lot_number": "39",
         "reported_party_name": "D.R. HORTON, INC.",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "39"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -310296,10 +310296,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Dec%202025%20(1).pdf?t=20260113123805474#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Mountainside",
-        "lot_number": "37",
         "reported_party_name": "D.R. HORTON, INC.",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "37"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -310535,10 +310535,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Dec%202025%20(1).pdf?t=20260113123805474#page=2",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Willow Lakes",
-        "lot_number": "102",
         "reported_party_name": "Craftsmen Construction LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "102"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -311008,10 +311008,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Dec%202025%20(1).pdf?t=20260113123805474#page=2",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "River Gate",
-        "lot_number": "201",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "201"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -311727,10 +311727,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Dec%202025%20(1).pdf?t=20260113123805474#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Mountainside Estates",
-        "lot_number": "44",
         "reported_party_name": "D.R. HORTON, INC.",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "44"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -311774,10 +311774,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Dec%202025%20(1).pdf?t=20260113123805474#page=2",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "River Gate",
-        "lot_number": "245",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "245"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -319184,10 +319184,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/October%202025.pdf?t=2025110514542234#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Foothills Lofts",
-        "lot_number": "20",
         "reported_party_name": "ELIZABETH DUKE & ASHTON DUKE",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "20"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -319321,10 +319321,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/October%202025.pdf?t=2025110514542234#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Lloyd Estate",
-        "lot_number": "15",
         "reported_party_name": "Bear's Waterproofing, Inc.",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "15"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -322571,10 +322571,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/October%202025.pdf?t=2025110514542234#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Sugar Creek",
-        "lot_number": "151",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "151"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -323329,10 +323329,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/October%202025.pdf?t=2025110514542234#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Sugar Creek",
-        "lot_number": "162",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "162"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -324384,10 +324384,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/October%202025.pdf?t=2025110514542234#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Lloyd Estate",
-        "lot_number": "19",
         "reported_party_name": "Cedar Ridge Homes, Inc.",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "19"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -325804,10 +325804,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/October%202025.pdf?t=2025110514542234#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "River Gate",
-        "lot_number": "202",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "202"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -327480,10 +327480,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Sept%202025.pdf?t=20251006150915269#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Brookside Meadows",
-        "lot_number": "2",
         "reported_party_name": "TERRA FORMA DEVELOPMENT CO",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "2"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -328556,10 +328556,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Sept%202025.pdf?t=20251006150915269#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Deer Pen",
-        "lot_number": "1",
         "reported_party_name": "Magroll LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "1"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -329348,10 +329348,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Sept%202025.pdf?t=20251006150915269#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Mountainside Estates",
-        "lot_number": "48",
         "reported_party_name": "D.R. Horton, Inc.",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "48"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -329395,10 +329395,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Sept%202025.pdf?t=20251006150915269#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Mountainside Estates",
-        "lot_number": "58",
         "reported_party_name": "D.R. Horton, Inc.",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "58"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -333380,10 +333380,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Sept%202025.pdf?t=20251006150915269#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Foothills Lofts",
-        "lot_number": "18",
         "reported_party_name": "Red Clover Homes LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "18"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -339163,10 +339163,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/August%202025.pdf?t=20250909100636906#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "River Gate",
-        "lot_number": "217",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "217"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -339258,10 +339258,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/August%202025.pdf?t=20250909100636906#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Lloyd Estate",
-        "lot_number": "22",
         "reported_party_name": "Salt Builders, LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "22"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -339305,10 +339305,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/August%202025.pdf?t=20250909100636906#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Lloyd Estate",
-        "lot_number": "24",
         "reported_party_name": "Salt Builders, LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "24"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -340926,10 +340926,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/August%202025.pdf?t=20250909100636906#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Foothills Lofts",
-        "lot_number": "24",
         "reported_party_name": "KARTCHNER HOMES-CV",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "24"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -341645,10 +341645,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/August%202025.pdf?t=20250909100636906#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "James Skabelund Subd",
-        "lot_number": "2",
         "reported_party_name": "MARK BISHOP CONSTRUCTIO",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "2"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -342212,10 +342212,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/August%202025.pdf?t=20250909100636906#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Mountainside Estates",
-        "lot_number": "7",
         "reported_party_name": "Logan Brown Construction",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "7"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -342787,10 +342787,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/August%202025.pdf?t=20250909100636906#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Robison Ranch",
-        "lot_number": "15",
         "reported_party_name": "HORIZONS CONSTRUCTIO",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "15"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -342834,10 +342834,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/August%202025.pdf?t=20250909100636906#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Center Ave",
-        "lot_number": "2",
         "reported_party_name": "TWO BROTHERS INC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "2"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -343527,10 +343527,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/July%202025%20(1).pdf?t=20250806151658219#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Willow Lakes",
-        "lot_number": "56",
         "reported_party_name": "Craftsman Construction LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "56"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -343616,10 +343616,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/July%202025%20(1).pdf?t=20250806151658219#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "River Gate",
-        "lot_number": "102",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "102"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -344845,10 +344845,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/July%202025%20(1).pdf?t=20250806151658219#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Lloyd Estate",
-        "lot_number": "28",
         "reported_party_name": "Cedar Ridge Homes, Inc.",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "28"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -344892,10 +344892,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/July%202025%20(1).pdf?t=20250806151658219#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "River Gate",
-        "lot_number": "227",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "227"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -344939,10 +344939,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/July%202025%20(1).pdf?t=20250806151658219#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Lloyd Estate",
-        "lot_number": "18",
         "reported_party_name": "Cedar Ridge Homes, Inc.",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "18"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -346033,10 +346033,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/July%202025%20(1).pdf?t=20250806151658219#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "The Communities at Deer Crest",
-        "lot_number": "35",
         "reported_party_name": "Copper Creek Builders, LLC dba Northern Builders",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "35"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -346080,10 +346080,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/July%202025%20(1).pdf?t=20250806151658219#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "River Gate",
-        "lot_number": "219",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "219"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -347130,10 +347130,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/July%202025%20(1).pdf?t=20250806151658219#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "River Gate",
-        "lot_number": "118",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "118"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -347177,10 +347177,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/July%202025%20(1).pdf?t=20250806151658219#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Sugar Creek",
-        "lot_number": "161",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "161"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -350277,10 +350277,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/June%202025.pdf?t=20250707162251473#page=2",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Orchard Heights",
-        "lot_number": "19",
         "reported_party_name": "Mtn Sky Construction LLC (dba Mtn Sky Homes)",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "19"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -351515,10 +351515,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/June%202025.pdf?t=20250707162251473#page=2",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Sugar Creek",
-        "lot_number": "160",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "160"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -352138,10 +352138,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/June%202025.pdf?t=20250707162251473#page=2",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Lloyd Estate",
-        "lot_number": "42",
         "reported_party_name": "Bear's Waterproofing, Inc.",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "42"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -352713,10 +352713,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/June%202025.pdf?t=20250707162251473#page=2",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Sugar Creek",
-        "lot_number": "159",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "159"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -353240,10 +353240,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/June%202025.pdf?t=20250707162251473#page=2",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Orchard Heights East",
-        "lot_number": "24",
         "reported_party_name": "Magroll LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "24"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -353335,10 +353335,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/June%202025.pdf?t=20250707162251473#page=2",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Rocky Gardens",
-        "lot_number": "1",
         "reported_party_name": "Sure Foundation Builders LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "1"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -357399,10 +357399,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/June%202025.pdf?t=20250707162251473#page=2",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "River Gate",
-        "lot_number": "225",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "225"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -358502,10 +358502,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/May%202025.pdf?t=20250609134906903#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Foothills Lofts",
-        "lot_number": "13",
         "reported_party_name": "KARTCHNER HOMES- CV DIVISION",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "13"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -359533,10 +359533,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/May%202025.pdf?t=20250609134906903#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Robinson Ranch",
-        "lot_number": "13",
         "reported_party_name": "HORIZONS CONSTRUCTION &",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "13"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -359580,10 +359580,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/May%202025.pdf?t=20250609134906903#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "River Gate",
-        "lot_number": "226",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "226"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -361995,10 +361995,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/May%202025.pdf?t=20250609134906903#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Robison Ranch",
-        "lot_number": "6",
         "reported_party_name": "HORIZONS CONSTRUCTION &",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "6"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -364046,10 +364046,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/May%202025.pdf?t=20250609134906903#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "River Gate",
-        "lot_number": "121",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "121"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -365239,10 +365239,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/April%202025.pdf?t=20250507103836264#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "River Gate",
-        "lot_number": "224",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "224"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -365286,10 +365286,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/April%202025.pdf?t=20250507103836264#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "River Gate",
-        "lot_number": "112",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "112"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -365955,10 +365955,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/April%202025.pdf?t=20250507103836264#page=4",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Cottonwood Park",
-        "lot_number": "10",
         "reported_party_name": "Acadia Homes, LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "10"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -366473,10 +366473,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/April%202025.pdf?t=20250507103836264#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "River Gate",
-        "lot_number": "120",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "120"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -370154,10 +370154,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/April%202025.pdf?t=20250507103836264#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "River Gate",
-        "lot_number": "127",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "127"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -379072,10 +379072,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Feb2025.pdf?t=20250307141118843#page=2",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "River Gate",
-        "lot_number": "116",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "116"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -381450,10 +381450,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Feb2025.pdf?t=20250307141118843#page=2",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "River Gate",
-        "lot_number": "125",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "125"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -383750,10 +383750,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Jan2025.1.pdf?t=20250224160610304#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "River Gate",
-        "lot_number": "119",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "119"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -385132,10 +385132,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Jan2025.1.pdf?t=20250224160610304#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Quayle Meadows",
-        "lot_number": "45",
         "reported_party_name": "IMMACULATE CONSTRUCTION",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "45"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -385563,10 +385563,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Jan2025.1.pdf?t=20250224160610304#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Sugar Creek",
-        "lot_number": "157",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "157"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -385610,10 +385610,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Jan2025.1.pdf?t=20250224160610304#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Foothill Lofts",
-        "lot_number": "17",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "17"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -386665,10 +386665,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Jan2025.1.pdf?t=20250224160610304#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Sugar Creek",
-        "lot_number": "156",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "156"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -386712,10 +386712,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Jan2025.1.pdf?t=20250224160610304#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Sugar Creek",
-        "lot_number": "155",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "155"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -387813,10 +387813,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Jan2025.1.pdf?t=20250224160610304#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "Sugar Creek",
-        "lot_number": "154",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "154"
       },
       "construction_type": null,
       "construction_type_source_url": null,
@@ -388440,10 +388440,10 @@
         "square_footage_source_url": "https://cms9files.revize.com/loganut/departments/comdev/building/Jan2025.1.pdf?t=20250224160610304#page=3",
         "logan_new_building_category": "SINGLE_FAMILY",
         "subdivision": "River Gate",
-        "lot_number": "114",
         "reported_party_name": "VHD LLC",
         "reported_party_role": "Issued To (city report)",
-        "unit_rows": []
+        "unit_rows": [],
+        "lot": "114"
       },
       "construction_type": null,
       "construction_type_source_url": null,
