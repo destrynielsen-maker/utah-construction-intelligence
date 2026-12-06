@@ -50,6 +50,7 @@ from .collectors.springville_issued import SpringvilleIssuedCollector
 from .collectors.summit_county import SummitCountyCollector
 from .collectors.syracuse import SyracuseCollector
 from .collectors.vineyard import VineyardCollector
+from .collectors.vineyard_issued import VineyardIssuedCollector
 from .collectors.west_bountiful import WestBountifulCollector
 from .collectors.west_jordan import WestJordanCollector
 from .collectors.woods_cross import WoodsCrossCollector
@@ -82,6 +83,7 @@ COLLECTORS = [
     SpringvilleIssuedCollector(),
     PleasantGroveCollector(),
     VineyardCollector(),
+    VineyardIssuedCollector(),
     PaysonCollector(),
     MapletonCollector(),
     SalemCollector(),
@@ -130,6 +132,7 @@ SOURCE_FRESHNESS_DAYS = {
     "Springville issued permit reports": 50,
     "Pleasant Grove": 30,
     "Vineyard": 30,
+    "Vineyard issued permits": 50,
     "Payson": 30,
     "Mapleton": 45,
     "Salem": 45,
