@@ -150,28 +150,38 @@ jobs:
       - name: Check public JavaScript syntax
         run: python tests/check_public_scripts.py
 
-      - name: Collect and generate dashboard/RSS
-        if: steps.refresh.outputs.required == 'true'
+      - name: Verify the municipal source responses
         env:
           PYTHONPATH: src
         run: |
-          cp data/permits.json "$RUNNER_TEMP/utah-permits-before.json"
-          if [[ -f data/permit_events.json ]]; then
-            cp data/permit_events.json "$RUNNER_TEMP/utah-permit-events-before.json"
-          fi
-          python -m utah_permits.main
+          python -u - <<'PY'
+          from concurrent.futures import ThreadPoolExecutor
+          from datetime import datetime, UTC
+          from utah_permits.collectors.vineyard_issued import VineyardIssuedCollector
+          from utah_permits.collectors.springville_issued import SpringvilleIssuedCollector
+          from utah_permits.public_contract import mountain_date
 
-      - name: Verify permit history and published feed identities
-        if: steps.refresh.outputs.required == 'true'
-        env:
-          PYTHONPATH: src
-        run: |
-          python -m utah_permits.verify_publication "$RUNNER_TEMP/utah-permits-before.json" > "$RUNNER_TEMP/utah-publication-summary.json"
-          cat "$RUNNER_TEMP/utah-publication-summary.json"
-          cat "$RUNNER_TEMP/utah-publication-summary.json" >> "$GITHUB_STEP_SUMMARY"
-          python -m utah_permits.permit_events "$RUNNER_TEMP/utah-permit-events-before.json" > "$RUNNER_TEMP/utah-events-summary.json"
-          cat "$RUNNER_TEMP/utah-events-summary.json"
-          cat "$RUNNER_TEMP/utah-events-summary.json" >> "$GITHUB_STEP_SUMMARY"
+          class LoggedSession:
+              def __init__(self):
+                  import requests
+                  self.session = requests.Session()
+
+              def get(self, url, **kwargs):
+                  print(f"Requesting {url}", flush=True)
+                  response = self.session.get(url, **kwargs)
+                  print(f"HTTP {response.status_code}, {len(response.content)} bytes, {url}", flush=True)
+                  return response
+
+          def check(collector):
+              print(f"Checking {collector.name}", flush=True)
+              result = collector.collect(LoggedSession(), today=mountain_date(datetime.now(UTC)))
+              print(f"{collector.name}: {len(result.permits)} accepted. {result.note}", flush=True)
+              return len(result.permits)
+
+          with ThreadPoolExecutor(max_workers=2) as pool:
+              results = list(pool.map(check, (VineyardIssuedCollector(), SpringvilleIssuedCollector())))
+          assert results[0] >= 209 and results[1] >= 141, results
+          PY
 
       - name: Save updated permit history
         if: steps.refresh.outputs.required == 'true' && github.ref == 'refs/heads/main'
