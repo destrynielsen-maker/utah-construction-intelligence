@@ -1,10 +1,10 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-06T06:13:33+00:00",
+  "generated_at": "2026-12-06T06:17:33+00:00",
   "as_of_date": "2026-12-05",
   "population": "Observed current issued records within collected issuer scopes",
-  "observed_current_issued": 352,
-  "issued_with_named_contractor": 72,
+  "observed_current_issued": 360,
+  "issued_with_named_contractor": 80,
   "issued_without_named_contractor": 280,
   "retained_issuance": 0,
   "builders": [
@@ -67,6 +67,22 @@
       "top_score": 25
     },
     {
+      "contractor": "Iron Gate Homes and Construction LLC",
+      "reported_roles": [
+        "Builder (city report)"
+      ],
+      "permits_90d": 4,
+      "retained_permits_90d": 0,
+      "single_family": 0,
+      "multifamily": 4,
+      "commercial": 0,
+      "combined_valuation": 2106592.56,
+      "jurisdictions": [
+        "Vineyard"
+      ],
+      "top_score": 50
+    },
+    {
       "contractor": "Lennar Homes of Utah, LLC",
       "reported_roles": [],
       "permits_90d": 3,
@@ -79,6 +95,22 @@
         "Provo"
       ],
       "top_score": 25
+    },
+    {
+      "contractor": "Goodboro Construction, LLC",
+      "reported_roles": [
+        "Builder (city report)"
+      ],
+      "permits_90d": 3,
+      "retained_permits_90d": 0,
+      "single_family": 3,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 1435395.0,
+      "jurisdictions": [
+        "Vineyard"
+      ],
+      "top_score": 20
     },
     {
       "contractor": "DRM Construction",
@@ -293,6 +325,22 @@
         "Orem"
       ],
       "top_score": 42
+    },
+    {
+      "contractor": "Cadence Homes, LLC",
+      "reported_roles": [
+        "Builder (city report)"
+      ],
+      "permits_90d": 1,
+      "retained_permits_90d": 0,
+      "single_family": 1,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 1012397.67,
+      "jurisdictions": [
+        "Vineyard"
+      ],
+      "top_score": 27
     },
     {
       "contractor": "Gordon Milar Construction LLC",
