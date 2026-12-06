@@ -30,6 +30,7 @@ DEVELOPMENT_SIGNALS = (
 class HighlandCollector:
     name = "Highland"
     SCOPE_ID = "current-projects+planning-hearings-v1"
+    interval_hours = 24
     current_projects_url = "https://www.highlandut.gov/229/Current-Projects"
     public_body_url = "https://www.utah.gov/pmn/sitemap/publicbody/4.html"
     council_body_url = "https://www.utah.gov/pmn/sitemap/publicbody/1.html"
