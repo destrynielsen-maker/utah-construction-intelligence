@@ -90,6 +90,28 @@ class PublicCoverageTests(unittest.TestCase):
         self.assertTrue(refreshed["attempted_in_publication"])
         self.assertFalse(refreshed["verified_zero_issuance"])
 
+    def test_cache_county_service_areas_share_the_county_issuer_totals(self):
+        source = {
+            "source": "Cache County building permits", "issuing_authority": "Cache County",
+            "technical_status": "ok", "status": "healthy", "issuance_status": "ok",
+            "issued_records_seen": 1, "freshness_status": "fresh", "coverage_is_partial": True,
+            "coverage_scope_note": "Published month lists, no independent totals.",
+        }
+        permit = Permit(
+            "UT", "Cache County", "15993", "2026-11-05", "Single Dwelling",
+            "290 W 550 N, Smithfield", source["source"], "https://example.test/case", qualifies=True,
+            raw={"permitting_service_area": "Smithfield"},
+        )
+        rows = self.coverage([source], [permit], current=[permit.key])
+        self.assertEqual(rows["Cache County"]["issuance_coverage"], "partial")
+        self.assertEqual(rows["Cache County"]["current_issued"], 1)
+        self.assertEqual(rows["Smithfield"]["issuance_coverage"], "county_service")
+        self.assertEqual(rows["Smithfield"]["service_provider"], "Cache County")
+        self.assertEqual(rows["Smithfield"]["service_area"], "Smithfield")
+        self.assertEqual(rows["Smithfield"]["current_issued"], 0)
+        self.assertIsNone(rows["Logan"]["service_provider"])
+        self.assertIsNone(rows["Nibley"]["service_provider"])
+
     def test_zero_current_distinguishes_failed_empty_and_qualified_scope(self):
         checks = [
             {"source": "Provo", "status": "degraded", "technical_status": "error", "cached_data_available": True},

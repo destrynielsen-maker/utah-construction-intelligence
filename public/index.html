@@ -52,7 +52,7 @@
       <select id="days" aria-label="Record date range"><option value="0" selected>All dates</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last year</option></select>
       <select id="minScore" aria-label="Minimum score"><option value="0">Any score</option><option value="20">Score 20+</option><option value="30">Score 30+</option><option value="40">Score 40+</option><option value="50">Score 50+</option></select>
     </div>
-    <select id="serviceArea" class="service-area-filter" aria-label="District service area" hidden><option value="">All district service areas</option></select>
+    <select id="serviceArea" class="service-area-filter" aria-label="Permitting service area" hidden><option value="">All service areas</option></select>
     <div class="results-tools advanced">
       <details>
         <summary>Advanced filters</summary>
@@ -150,12 +150,12 @@ titleMotionButton.addEventListener('click', () => {
 <script src="source-status.js" defer></script>
 <script src="record-csv.js"></script>
 <script>
-const districtIssuer='Greater Salt Lake Municipal Services District';
 const money = n => n == null ? '—' : new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let permits=[];
 let matching=[];
 let issuerCoverage=new Map();
+let providerAreas=new Map();
 let generatedAt='';
 let asOf='';
 let csvFields=[];
@@ -233,10 +233,12 @@ function showIssuerCoverage(jurisdiction){
   const retained=report?.retained_current_issued ? ` (${report.retained_current_issued} retained from earlier checks)` : '';
   const buildingApplications=report?.application_records || 0;
   const districtRecords=document.querySelector('#districtRecords');
-  districtRecords.hidden=report?.issuance_coverage!=='district_service';
+  districtRecords.hidden=!['district_service','county_service'].includes(report?.issuance_coverage);
   if(!districtRecords.hidden){
     const params=new URLSearchParams({jurisdiction:report.service_provider,service_area:report.service_area,scope:'current'});
     districtRecords.href='./?'+params;
+    districtRecords.textContent=report.issuance_coverage==='district_service'
+      ? 'View district-issued permits' : 'View permits issued by '+report.service_provider;
   }
   counts.textContent=report && districtRecords.hidden
     ? `${report.current_issued} current issued leads within 90 days${retained} · ${report.issued_records} tracked permits with issuance evidence · ${report.planning_records} planning or project records · ${buildingApplications} building applications`
@@ -255,6 +257,7 @@ function emptyResultsMessage(jurisdiction,scope){
     case 'incomplete_refresh': return 'The latest permit refresh returned incomplete results. Use the issuance history filter to review available records.';
     case 'stale': return 'The latest permit report is overdue. Use the issuance history filter to review available records.';
     case 'district_service': return 'Use the district-issued permits link to see available building permits in this service area.';
+    case 'county_service': return 'Use the county-issued permits link to see available building permits in this service area.';
     case 'verified_zero': return 'The verified reporting period contains no qualifying issued permits.';
     case 'no_qualifying_rows': return 'The checked records include no current permits that qualify for this dashboard.';
     case 'no_collected_rows': return 'The latest source check returned no permit records.';
@@ -263,13 +266,27 @@ function emptyResultsMessage(jurisdiction,scope){
     default: return 'No current issued permits are shown. Check issuer coverage below.';
   }
 }
+function permitServiceArea(permit){
+  return permit.permitting_service_area || permit.district_service_area;
+}
+function syncServiceAreaFilter(issuer){
+  const filter=document.querySelector('#serviceArea');
+  if(filter.dataset.issuer!==issuer){
+    const areas=[...(providerAreas.get(issuer)||[])].sort();
+    const district=issuerCoverage.get(issuer)?.type==='district';
+    filter.replaceChildren(new Option(district?'All district service areas':'All service areas',''),
+      ...areas.map(area=>new Option(area,area)));
+    filter.setAttribute('aria-label',district?'District service area':'Permitting service area');
+    filter.dataset.issuer=issuer;
+    filter.hidden=!areas.length;
+  }
+  return filter;
+}
 function render(){
   const q=document.querySelector('#search').value.trim().toLowerCase();
   const cls=document.querySelector('#classification').value;
   const jur=document.querySelector('#jurisdiction').value;
-  const serviceArea=document.querySelector('#serviceArea');
-  serviceArea.hidden=jur!==districtIssuer;
-  if(serviceArea.hidden) serviceArea.value='';
+  const serviceArea=syncServiceAreaFilter(jur);
   const scope=document.querySelector('#recordScope').value;
   const days=Number(document.querySelector('#days').value);
   const minScore=Number(document.querySelector('#minScore').value);
@@ -282,7 +299,7 @@ function render(){
   const cutoff=dateCutoff(days);
 
   const rows=permits.filter(p=>{
-    const hay=[p.address,p.contractor,p.project_name,p.permit_number,p.permit_type,p.classification,p.jurisdiction,p.district_service_area,p.building_use,p.construction_type].join(' ').toLowerCase();
+    const hay=[p.address,p.contractor,p.project_name,p.permit_number,p.permit_type,p.classification,p.jurisdiction,permitServiceArea(p),p.building_use,p.construction_type].join(' ').toLowerCase();
     const issued=p.issued_date||'';
     const pScore=numberOrNull(p.score)??0;
     const pUnits=numberOrNull(p.units);
@@ -290,7 +307,7 @@ function render(){
     if(q && !hay.includes(q)) return false;
     if(cls && p.classification!==cls) return false;
     if(jur && p.jurisdiction!==jur) return false;
-    if(serviceArea.value && p.district_service_area!==serviceArea.value) return false;
+    if(serviceArea.value && permitServiceArea(p)!==serviceArea.value) return false;
     const visible=scope==='all'||(scope==='current'?p.current_collection:scope==='fresh'?p.current_collection&&!p.retained_issuance:scope==='closed'?['inactive','completed'].includes(p.record_stage):scope==='issued'?p.record_stage!=='project':p.record_stage===scope);
     if(!visible) return false;
     if(cutoff && (!issued || issued<cutoff || issued>asOf)) return false;
@@ -317,7 +334,7 @@ function render(){
   document.querySelector('#rows').innerHTML=rows.map(p=>`<tr role="row">
     <td role="cell" class="date" data-label="Date"><div>${esc(p.issued_date)}<br>${stageBadge(p)}</div></td>
     <td role="cell" data-label="Type"><div><span class="badge">${esc(String(p.classification||'').replace('_',' '))}</span><small class="muted">${esc(p.permit_type)}</small>${p.construction_type?`<small class="muted">IBC ${esc(p.construction_type)}</small>`:''}</div></td>
-    <td role="cell" data-label="Jurisdiction"><div>${esc(p.jurisdiction)}${p.district_service_area?`<small class="muted">${esc(p.district_service_area)}</small>`:""}</div></td>
+    <td role="cell" data-label="Jurisdiction"><div>${esc(p.jurisdiction)}${permitServiceArea(p)?`<small class="muted">${esc(permitServiceArea(p))}</small>`:""}</div></td>
     <td role="cell" data-label="Project / Address"><div>${p.project_name?`<strong>${esc(p.project_name)}</strong><br>`:''}${esc(p.address||'—')}</div></td>
     <td role="cell" data-label="Builder / GC"><span>${esc(p.contractor||'—')}</span></td>
     <td role="cell" class="units" data-label="Units"><span>${p.units ?? '—'}</span></td>
@@ -364,11 +381,16 @@ async function boot(){
   const query=new URLSearchParams(location.search);
   const agency=document.querySelector('#jurisdiction');
   if([...agency.options].some(option=>option.value===query.get('jurisdiction'))) agency.value=query.get('jurisdiction');
-  const areaFilter=document.querySelector('#serviceArea');
-  const districtAreas=[...issuerCoverage.values()].map(row=>row.service_area)
-    .concat(permits.filter(row=>row.jurisdiction===districtIssuer).map(row=>row.district_service_area));
-  [...new Set(districtAreas.filter(Boolean))].sort().forEach(area=>areaFilter.add(new Option(area,area)));
-  if(agency.value===districtIssuer && query.has('service_area')) areaFilter.value=query.get('service_area');
+  const addServiceArea=(issuer,area)=>{
+    if(!issuer || !area) return;
+    if(!providerAreas.has(issuer)) providerAreas.set(issuer,new Set());
+    providerAreas.get(issuer).add(area);
+  };
+  for(const row of issuerCoverage.values()) addServiceArea(row.service_provider,row.service_area);
+  for(const permit of permits) addServiceArea(permit.jurisdiction,permitServiceArea(permit));
+  const areaFilter=syncServiceAreaFilter(agency.value);
+  const requestedArea=query.get('service_area');
+  if([...areaFilter.options].some(option=>option.value===requestedArea)) areaFilter.value=requestedArea;
   if(['current','fresh'].includes(query.get('scope'))) document.querySelector('#recordScope').value=query.get('scope');
   ['search','issuedFrom','issuedTo','maxScore','minUnits','minValuation','maxValuation'].forEach(id=>document.querySelector('#'+id).addEventListener('input',render));
   ['classification','jurisdiction','serviceArea','recordScope','days','minScore'].forEach(id=>document.querySelector('#'+id).addEventListener('change',render));

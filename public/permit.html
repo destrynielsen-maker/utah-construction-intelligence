@@ -148,7 +148,7 @@ async function showPermit(){
   const verification=project?'Screened official project source':'Screened official permit source';
   const activityDateLabel=record.activity_date_type ? record.activity_date_type.replaceAll('_',' ') : 'Activity date';
   const area=record.square_footage==null ? record.area : `${record.square_footage.toLocaleString()} sq ft`;
-  const fields=[[project?'Project or case number':'Permit number',raw.agency_case_number||record.permit_number],['Jurisdiction',record.jurisdiction],['District service area',record.district_service_area],['Site address',record.address],
+  const fields=[[project?'Project or case number':'Permit number',raw.agency_case_number||record.permit_number],['Jurisdiction',record.jurisdiction],['Site address',record.address],
     ['Lifecycle stage',record.normalized_stage?.replaceAll('_',' ')],
     ['Work type',record.permit_type],['IBC construction type',record.construction_type,record.construction_type_source_url],
     [project?activityDateLabel[0].toUpperCase()+activityDateLabel.slice(1):'Issue date',project?record.activity_date??record.issued_date:record.issue_date??record.issued_date],['Application entered',record.application_date??raw.application_recorded_date],
@@ -159,6 +159,8 @@ async function showPermit(){
     ['Units',record.units],['Valuation',valuation],['Building area',area],['Parcel',record.apn],
     ['Subdivision',raw.subdivision],['Lot',raw.lot],['Record check',verification],
     ['Source observation date',record.source_observed_at?.slice(0,10)||record.last_seen_at?.slice(0,10)],['Opportunity score',record.current_collection?record.score:null]];
+  if(record.district_service_area) fields.splice(2,0,['District service area',record.district_service_area]);
+  else if(record.permitting_service_area) fields.splice(2,0,['Permitting service area',record.permitting_service_area]);
   if(project&&raw.agenda_item) fields.unshift(['Official agenda description',raw.agenda_item]);
   if(raw.description) fields.unshift(['Work description',raw.description]);
   if(project&&raw.approximate_location) fields.push(['Approximate location',raw.approximate_location]);
@@ -197,7 +199,7 @@ async function showPermit(){
     const path=source.pathname.toLowerCase();
     if(project) get('source').textContent='Open official project source';
     else if(path.includes('/mapserver/')) get('source').textContent='View GIS evidence (raw data)';
-    else if(path.endsWith('.pdf')||source.hash.startsWith('#page=')) get('source').textContent='View official issued-permit report';
+    else if(raw.source_kind==='cache_county_building_register'||path.endsWith('.pdf')||source.hash.startsWith('#page=')) get('source').textContent='View official issued-permit report';
     get('source').hidden=false;
   }
 }
