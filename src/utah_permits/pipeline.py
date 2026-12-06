@@ -10,7 +10,7 @@ from types import SimpleNamespace
 from .agency_exports import EXPORT_KIND, REGISTER_ERRORS, configured_exports, merge_register, read_register, register_name
 from .classify import classify_permit
 from .collectors.alpine import AlpineCollector
-from .collectors.american_fork import AmericanForkCollector
+from .collectors.american_fork import AmericanForkCollector, AmericanForkNoticesCollector
 from .collectors.bountiful import BountifulCollector
 from .collectors.cache_county import CacheCountyCollector
 from .collectors.cedar_hills import CedarHillsCollector
@@ -78,6 +78,7 @@ COLLECTORS = [
     SaratogaSpringsBuildingCollector(),
     EagleMountainCollector(),
     AmericanForkCollector(),
+    AmericanForkNoticesCollector(),
     SpanishForkCollector(),
     SpringvilleCollector(),
     SpringvilleIssuedCollector(),
@@ -452,6 +453,7 @@ def _failed_source_status(
     if previous_issuance.get("latest_issued_month"):
         cached.extend(p for p in existing.values() if p.jurisdiction == issuer and p.issued_month)
     project_activity = _project_activity_dates([permit for permit in cached if not permit.has_verified_issuance])
+    project_activity = {field: value or previous_issuance.get(field) for field, value in project_activity.items()}
     cached_dates = [value for value in _valid_dates([permit for permit in cached if permit.has_issue_date])
                     if value <= as_of.isoformat()]
     newest = max(filter(None, [*cached_dates, previous_issuance.get("newest_permit_date")]), default=None)
@@ -460,6 +462,10 @@ def _failed_source_status(
     freshness_status, age_days, threshold = _freshness(
         _freshness_scope(collector.name, issuer), _freshness_reference(newest, latest_month), as_of,
     )
+    if not (newest or latest_month) and project_activity["latest_project_date"]:
+        freshness_status, _, _ = _freshness(
+            _freshness_scope(collector.name, issuer), project_activity["latest_project_date"], as_of,
+        )
     last_success = (previous or {}).get("last_success_at")
     cached_available = bool(cached or last_success)
     status = "degraded" if cached_available else "error"
