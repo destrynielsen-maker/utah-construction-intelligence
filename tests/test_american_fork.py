@@ -74,6 +74,14 @@ class AmericanForkTests(unittest.TestCase):
         self.assertTrue(by_project["Edgewater Townhomes"].qualifies)
         self.assertFalse(by_project["IBC"].qualifies)
 
+    def test_expiration_is_kept_separate_from_the_reported_construction_status(self) -> None:
+        row = ["Listed building", "100 E Main St", "Commercial New", "Under Construction", "Permit Expired 6-14-26"]
+        permit, = AmericanForkCollector.parse_report_rows([row], "https://example.test/report.pdf")
+        self.assertEqual(permit.raw["date_semantics"], "reported_permit_expiration_date")
+        self.assertEqual(permit.raw["report_status"], "Under Construction")
+        self.assertIn("expired on 2026-06-14", permit.raw["description"])
+        self.assertFalse(permit.has_issue_date)
+
     def test_public_notices_keep_development_hearings_only(self) -> None:
         html = """
         <html><body>

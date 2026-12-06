@@ -158,6 +158,8 @@ class AmericanForkCollector:
             stage = cls._stage(status)
             if not stage:
                 continue
+            expired = "permit expired" in date_text.casefold()
+            date_semantics = "reported_permit_expiration_date" if expired else cls._date_semantics(stage)
 
             digest = hashlib.sha1(
                 f"{project}|{location}|{permit_type}|{activity_date}".lower().encode("utf-8")
@@ -181,8 +183,10 @@ class AmericanForkCollector:
                     source_url=source_url,
                     raw={
                         "lead_stage": stage,
-                        "date_semantics": cls._date_semantics(stage),
+                        "date_semantics": date_semantics,
                         "report_status": status,
+                        "report_date_text": date_text,
+                        "description": f"The city lists {status} and reports that the permit expired on {activity_date}." if expired else None,
                         "report_permit_type": permit_type,
                     },
                 )

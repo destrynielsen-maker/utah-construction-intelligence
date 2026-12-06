@@ -4,7 +4,7 @@ The MVP intentionally uses public, official government sources and does not auto
 
 ## Statewide expansion
 
-The shared collector session limits each connection attempt to 12 seconds and retries connection failures once. The individual report download timeouts still govern reads. This bounds delays from unreachable sites and lets the pipeline retain accepted data with a source failure status. The observed December 5 hosted run spent over 16 minutes across repeated connection failures at separate municipal sites. [Hosted run](https://github.com/destrynielsen-maker/utah-construction-intelligence/actions/runs/47615846308)
+The shared collector session limits each connection attempt to 12 seconds and retries connection failures once. The individual report download timeouts still govern reads. This bounds delays from unreachable sites and lets the pipeline retain accepted data with a source failure status. The December 5 hosted run took over 16 minutes and logged repeated connection failures at separate municipal sites. [Hosted run](https://github.com/destrynielsen-maker/utah-construction-intelligence/actions/runs/47615846308)
 
 The coverage page lists the 29 county governments and municipalities in the [Utah Public Notice directory](https://www.utah.gov/pmn/), alongside live collection status. County sources generally cover the county government's own permits or land-use decisions. City issuance is tracked separately.
 

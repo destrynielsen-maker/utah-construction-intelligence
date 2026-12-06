@@ -305,7 +305,8 @@ def _volume_health(records_seen: int, previous_records_seen: int | None) -> tupl
 def _project_activity_dates(projects: list[Permit]) -> dict:
     snapshots = [permit for permit in projects if permit.raw.get("date_semantics") == "source_snapshot_date"]
     dated_activity = [permit for permit in projects if permit.raw.get("date_semantics") != "source_snapshot_date"]
-    construction = [permit for permit in dated_activity if permit.raw.get("lead_stage") == "CONSTRUCTION"]
+    construction = [permit for permit in dated_activity if permit.raw.get("lead_stage") == "CONSTRUCTION"
+                    and permit.raw.get("date_semantics") != "reported_permit_expiration_date"]
     return {
         "latest_project_date": max(_valid_dates(dated_activity), default=None),
         "latest_construction_date": max(_valid_dates(construction), default=None),
