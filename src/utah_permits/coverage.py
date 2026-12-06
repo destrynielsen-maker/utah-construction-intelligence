@@ -140,6 +140,7 @@ def normalize_source_health(entry: dict, generated_at: str) -> dict:
     defaults = dict.fromkeys((
         "scope_id", "source_kind", "source_observed_on", "source_url", "oldest_permit_date", "newest_permit_date",
         "latest_project_date", "latest_construction_date", "project_snapshot_date", "last_attempt_at",
+        "latest_issued_month", "issued_month_records_seen",
         "last_success_at", "last_scheduled_issuance_attempt_at", "last_scheduled_issuance_success_at",
         "days_since_newest_permit", "freshness_threshold_days", "previous_records_seen", "record_count_change_pct",
         "cached_records", "cached_qualifying_records", "review_count", "file_sha256",
@@ -208,6 +209,8 @@ def _current_count_status(coverage: str, issuance: dict, current: int) -> str:
         return "observed"
     if issuance.get("verified_zero_issuance"):
         return "verified_zero"
+    if issuance.get("issued_month_records_seen") and issuance["issued_month_records_seen"] == issuance.get("issued_records_seen"):
+        return "issue_day_unreported"
     if issuance.get("issued_records_seen"):
         return "no_qualifying_rows"
     if issuance:
@@ -327,10 +330,17 @@ def write_coverage(data_dir: Path, source_status: list[dict], permits: list[Perm
     agency_permit_types = defaultdict(Counter)
     latest = {}
     oldest = {}
+    monthly_issued = Counter()
+    latest_month = {}
     for permit in permits:
         if permit.has_issue_date and permit.issued_date:
             latest[permit.jurisdiction] = max(latest.get(permit.jurisdiction, ""), permit.issued_date)
             oldest[permit.jurisdiction] = min(oldest.get(permit.jurisdiction, permit.issued_date), permit.issued_date)
+        if month := permit.issued_month:
+            latest_month[permit.jurisdiction] = max(latest_month.get(permit.jurisdiction, ""), month)
+            if permit.qualifies:
+                monthly_issued[permit.jurisdiction] += 1
+        if permit.has_verified_issuance:
             if permit.permit_type:
                 agency_permit_types[permit.jurisdiction][permit.permit_type] += 1
             if permit.qualifies:
@@ -364,6 +374,8 @@ def write_coverage(data_dir: Path, source_status: list[dict], permits: list[Perm
                 "service_provider": service_provider,
                 "service_area": service_area,
                 "issued_records": issued[name], "current_issued": current[name],
+                "issued_month_records": monthly_issued[name],
+                "latest_issued_month": max(filter(None, [latest_month.get(name), *(s.get("latest_issued_month") for s in statuses)]), default=None),
                 "retained_current_issued": retained[name], "planning_records": activity[name],
                 "application_records": application_counts[name],
                 "issued_by_type": dict(issued_by_type[name]), "current_by_type": dict(current_by_type[name]),

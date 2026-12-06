@@ -151,7 +151,7 @@ async function showPermit(){
   const fields=[[project?'Project or case number':'Permit number',raw.agency_case_number||record.permit_number],['Jurisdiction',record.jurisdiction],['Site address',record.address],
     ['Lifecycle stage',record.normalized_stage?.replaceAll('_',' ')],
     ['Work type',record.permit_type],['IBC construction type',record.construction_type,record.construction_type_source_url],
-    [project?activityDateLabel[0].toUpperCase()+activityDateLabel.slice(1):'Issue date',project?record.activity_date??record.issued_date:record.issue_date??record.issued_date],['Application entered',record.application_date??raw.application_recorded_date],
+    [project?activityDateLabel[0].toUpperCase()+activityDateLabel.slice(1):'Issue date',project?record.activity_date??record.issued_date:record.issue_date??record.issued_date],['Issue month (official report)',record.issued_month],['Application entered',record.application_date??raw.application_recorded_date],
     ['Review date',record.review_date],['Reported review result',record.review_result],
     ['Inspection date',record.inspection_date??raw.inspection_date],['Inspection status',record.inspection_status==='unknown'?'Unknown':record.inspection_status],
     ['Finalized date',record.completion_date??raw.completion_date],['Closure date',record.closure_date],['Agency status',record.official_status??record.status],['Reported contractor',record.contractor],

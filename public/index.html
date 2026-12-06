@@ -171,7 +171,7 @@ function numberOrNull(value){ if(value===null || value===undefined || value===''
 function filterNumber(id){ const value=document.querySelector('#'+id).value; return value===''?null:Number(value); }
 function sortValue(p,key){
   if(key==='score') return numberOrNull(p.score);
-  if(key==='issued') return p.issued_date||null;
+  if(key==='issued') return p.issued_date||p.issued_month||null;
   if(key==='type') return [p.classification,p.permit_type].filter(Boolean).join(' ').toLowerCase()||null;
   if(key==='jurisdiction') return (p.jurisdiction||'').toLowerCase()||null;
   if(key==='project') return [p.project_name,p.address].filter(Boolean).join(' ').toLowerCase()||null;
@@ -217,6 +217,7 @@ function stageBadge(p){
   if(p.record_stage==='project') return '<small class="badge badge-review">Project activity</small>';
   if(p.current_collection && p.retained_issuance) return '<small class="badge badge-retained">Issued · stale source</small>';
   if(p.current_collection) return '<small class="badge badge-issued">Issued · current</small>';
+  if(p.issued_month) return '<small class="badge">Issued · month verified</small>';
   const label=p.record_stage==='completed'?'Issued · completed':p.record_stage==='inactive'?'Issued · inactive':'Issued · historical';
   return `<small class="badge">${label}</small>`;
 }
@@ -244,7 +245,7 @@ function showIssuerCoverage(jurisdiction){
     ? `${report.current_issued} current issued leads within 90 days${retained} · ${report.issued_records} tracked permits with issuance evidence · ${report.planning_records} planning or project records · ${buildingApplications} building applications`
     : '';
   const checked=report?.last_issuance_success_at?.slice(0,10);
-  const details=[report?.report_scope,report?.latest_issuance&&`Latest official issue date observed ${report.latest_issuance}`,checked&&`Last successful permit check ${checked}`];
+  const details=[report?.report_scope,report?.latest_issuance&&`Latest official issue date observed ${report.latest_issuance}`,report?.latest_issued_month&&`Latest verified issue month ${report.latest_issued_month}`,checked&&`Last successful permit check ${checked}`];
   scope.textContent=details.filter(Boolean).join(' · ');
   gap.textContent=report ? [report.gap,report.next_step].filter(Boolean).join(' ') : 'Issued-permit coverage details could not be loaded.';
 }
@@ -258,6 +259,7 @@ function emptyResultsMessage(jurisdiction,scope){
     case 'stale': return 'The latest permit report is overdue. Use the issuance history filter to review available records.';
     case 'district_service': return 'Use the district-issued permits link to see available building permits in this service area.';
     case 'county_service': return 'Use the county-issued permits link to see available building permits in this service area.';
+    case 'issue_day_unreported': return 'The city reports individual permits by issue month. Choose All records or Current and historical issuance to see them.';
     case 'verified_zero': return 'The verified reporting period contains no qualifying issued permits.';
     case 'no_qualifying_rows': return 'The checked records include no current permits that qualify for this dashboard.';
     case 'no_collected_rows': return 'The latest source check returned no permit records.';
@@ -332,7 +334,7 @@ function render(){
     : 'Filtered records · valuation unreported';
   showIssuerCoverage(jur);
   document.querySelector('#rows').innerHTML=rows.map(p=>`<tr role="row">
-    <td role="cell" class="date" data-label="Date"><div>${esc(p.issued_date)}<br>${stageBadge(p)}</div></td>
+    <td role="cell" class="date" data-label="Date"><div>${esc(p.issued_date||p.issued_month)}<br>${stageBadge(p)}</div></td>
     <td role="cell" data-label="Type"><div><span class="badge">${esc(String(p.classification||'').replace('_',' '))}</span><small class="muted">${esc(p.permit_type)}</small>${p.construction_type?`<small class="muted">IBC ${esc(p.construction_type)}</small>`:''}</div></td>
     <td role="cell" data-label="Jurisdiction"><div>${esc(p.jurisdiction)}${permitServiceArea(p)?`<small class="muted">${esc(permitServiceArea(p))}</small>`:""}</div></td>
     <td role="cell" data-label="Project / Address"><div>${p.project_name?`<strong>${esc(p.project_name)}</strong><br>`:''}${esc(p.address||'—')}</div></td>
@@ -391,7 +393,7 @@ async function boot(){
   const areaFilter=syncServiceAreaFilter(agency.value);
   const requestedArea=query.get('service_area');
   if([...areaFilter.options].some(option=>option.value===requestedArea)) areaFilter.value=requestedArea;
-  if(['current','fresh'].includes(query.get('scope'))) document.querySelector('#recordScope').value=query.get('scope');
+  if(['current','fresh','issued'].includes(query.get('scope'))) document.querySelector('#recordScope').value=query.get('scope');
   ['search','issuedFrom','issuedTo','maxScore','minUnits','minValuation','maxValuation'].forEach(id=>document.querySelector('#'+id).addEventListener('input',render));
   ['classification','jurisdiction','serviceArea','recordScope','days','minScore'].forEach(id=>document.querySelector('#'+id).addEventListener('change',render));
   document.querySelector('#resetFilters').addEventListener('click',resetFilters);
