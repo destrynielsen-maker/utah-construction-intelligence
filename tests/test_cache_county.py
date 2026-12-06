@@ -70,8 +70,10 @@ class CacheCountyTests(TestCase):
         result = collector.collect(session, today=date(2026, 12, 5))
         self.assertEqual([permit.permit_number for permit in result.permits], [row[-1] for row in records])
         self.assertEqual(result.coverage_metadata["raw_source_rows"], 4)
-        self.assertEqual(result.coverage_metadata["verified_coverage_start"], "2026-09-01")
-        self.assertEqual(result.coverage_metadata["verified_coverage_end"], "2026-12-01")
+        self.assertEqual(result.coverage_metadata["requested_coverage_start"], "2026-09-01")
+        self.assertEqual(result.coverage_metadata["requested_coverage_end"], "2026-12-05")
+        self.assertEqual(result.permits[0].issued_date, "2026-09-01")
+        self.assertEqual(result.permits[-1].issued_date, "2026-12-01")
         self.assertTrue(result.coverage_metadata["coverage_is_partial"])
         self.assertEqual([call.args[0].rsplit("=", 1)[-1] for call in session.get.call_args_list[1:]],
                          ["2026-9", "2026-10", "2026-11"])
