@@ -127,6 +127,82 @@ _UNVERIFIED_LOCAL_ISSUANCE = {
         "The city moved to GovWell on November 2. Its new permit portal requires an account, and the legacy lookup stopped at an access check.",
         "https://www.paysonutah.gov/334/Building-Permits-Inspections",
     ),
+    "Park City": (
+        "CityInspect requires sign-in. The checked public driveway case provides separate district evidence and no building register.",
+        "https://www.parkcity.org/departments/building-department",
+    ),
+    "Wasatch County": (
+        "The county's CityInspect portal requires sign-in. The public parcel layer contains application geography and creation dates.",
+        "https://www.wasatchcounty.gov/212/Building-Permit-Application",
+    ),
+    "Heber City": (
+        "The city's building portal requires sign-in. Public planning records and council totals cover separate reporting scopes.",
+        "https://www.heberut.gov/486/Online-Permit-Portal",
+    ),
+    "Midway": (
+        "The city provides aggregate building permit counts and routes applications through CityInspect.",
+        "https://www.midwaycityut.gov/live-work/building-permits-inspections/",
+    ),
+    "Tooele": (
+        "The city permit portal denied anonymous collection. The public maps have private, non-commercial use terms.",
+        "https://www.tooelecity.gov/services/community_development/applications___forms.php",
+    ),
+    "Tooele County": (
+        "The county permit portal denied anonymous collection. The checked public GIS covers parcels and unincorporated boundaries.",
+        "https://tcgisws.tooeleco.gov/server/rest/services",
+    ),
+    "Grantsville": (
+        "The city permit portal denied anonymous collection. The checked city case describes a driveway deviation.",
+        "https://www.grantsvilleut.gov/departments/building/index.php",
+    ),
+    "Erda": (
+        "The city links a CivicReview application. The official sample documents an application fee.",
+        "https://erda.gov/business-development/building-permits/",
+    ),
+    "Lake Point": (
+        "The city links a CivicReview application. The public monthly update reports aggregate permit counts.",
+        "https://lakepoint.gov/community-development/",
+    ),
+    "Weber County": (
+        "The county uses OpenGov for new applications and Frontier for earlier cases. The public GIS permit layer covers excavation.",
+        "https://webercountyutah.gov/inspection/",
+    ),
+    "North Ogden": (
+        "The city-linked iWorQ portal denied anonymous collection.",
+        "https://www.northogdencity.com/departments/building/index.php",
+    ),
+    "Roy": (
+        "The city's building application instructions lead to CityInspect sign-in.",
+        "https://roycity.cityinspect.com/login",
+    ),
+    "Box Elder County": (
+        "The county's Civic Review page accepts applications. County and municipal issuing scopes need verification against a register.",
+        "https://www.boxeldercountyut.gov/195/Building-Permits-Inspection",
+    ),
+    "Brigham City": (
+        "The city directs building applications through Connect and distinguishes zoning-only review.",
+        "https://www.bcutah.gov/page/building-permits-and-inspections",
+    ),
+    "Tremonton": (
+        "City procurement documents an existing monthly permit report. That issuance register still needs to be obtained.",
+        "https://tremontoncity.gov/records-request",
+    ),
+    "Vernal": (
+        "The city publishes permit numbers and a Date field without an issuance definition. An example in September has an invalid year.",
+        "https://www.utah.gov/pmn/files/1518593.pdf#page=19",
+    ),
+    "Uintah County": (
+        "The county publishes aggregate totals. The individual county issuance register remains unverified.",
+        "https://www.uintah.gov/175/Building-Division",
+    ),
+    "Carbon County": (
+        "The county issues building permits across Carbon County, including Price. The county portal requires sign-in.",
+        "https://www.carbon.utah.gov/department/building/",
+    ),
+    "Price": (
+        "Carbon County issues building permits for Price. The city's separate zoning page describes land-use services.",
+        "https://www.priceutah.gov/planning--zoning.html",
+    ),
 }
 _LOOKUP_GAPS = {
     "Lehi": (

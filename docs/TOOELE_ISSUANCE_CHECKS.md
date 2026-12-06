@@ -1,6 +1,6 @@
 # Tooele Valley building permit coverage
 
-The December 6, 2026 checks covered Tooele City, Tooele County, Grantsville, Erda and Lake Point. Public sources confirm distinct city permit routes and the county's unincorporated service area. Current individual building issuance remains unverified for these issuers. Township names, land-use approvals and the reporting month alone do not establish an issued building permit.
+The December 5, 2026 checks covered Tooele City, Tooele County, Grantsville, Erda and Lake Point. Public sources confirm distinct city permit routes and the county's unincorporated service area. Current individual building issuance remains unverified for these issuers. Township names, land-use approvals and the reporting month alone do not establish an issued building permit.
 
 | Issuer or service area | Official source and tested limit | Export route |
 |---|---|---|
