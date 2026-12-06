@@ -1,6 +1,6 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-06T09:42:06+00:00",
+  "generated_at": "2026-12-06T15:41:47+00:00",
   "as_of_date": "2026-12-06",
   "population": "Observed current issued records within collected issuer scopes",
   "observed_current_issued": 360,
@@ -55,12 +55,12 @@
     {
       "contractor": "Alpine Homes LLC",
       "reported_roles": [],
-      "permits_90d": 5,
+      "permits_90d": 4,
       "retained_permits_90d": 0,
-      "single_family": 5,
+      "single_family": 4,
       "multifamily": 0,
       "commercial": 0,
-      "combined_valuation": 3364362.66,
+      "combined_valuation": 2549378.01,
       "jurisdictions": [
         "Provo"
       ],
@@ -251,7 +251,7 @@
       "top_score": 55
     },
     {
-      "contractor": "Brett Heywood",
+      "contractor": "Miller General Contractors  LLC",
       "reported_roles": [],
       "permits_90d": 1,
       "retained_permits_90d": 0,
@@ -385,6 +385,20 @@
         "Ogden"
       ],
       "top_score": 40
+    },
+    {
+      "contractor": "ALPINE HOMES LLC",
+      "reported_roles": [],
+      "permits_90d": 1,
+      "retained_permits_90d": 0,
+      "single_family": 1,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 814984.65,
+      "jurisdictions": [
+        "Provo"
+      ],
+      "top_score": 25
     },
     {
       "contractor": "Torchlight LLC",
