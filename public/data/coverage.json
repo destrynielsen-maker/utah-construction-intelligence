@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "contract_version": 1,
-  "generated_at": "2026-12-05T23:23:36+00:00",
+  "generated_at": "2026-12-06T03:42:05+00:00",
   "as_of_date": "2026-12-05",
   "jurisdictions": [
     {
@@ -1058,8 +1058,8 @@
       "observed_issuance_end": "2026-10-31",
       "verified_coverage_start": null,
       "verified_coverage_end": null,
-      "last_issuance_success_at": "2026-12-05T23:23:36+00:00",
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_issuance_success_at": "2026-12-06T03:42:05+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "The latest observed issue date is outside this source's freshness window. The county PDF supplies individual permits for the dates observed below. Current coverage depends on newer editions.",
       "next_step": "Find the next county report or obtain an official export for the missing period.",
       "source_url": "https://www.summitcountyutah.gov/DocumentCenter/View/21667/2026-Permits-Issued?bidId="
@@ -1403,7 +1403,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "An agency source is identified. Its current individual issued-permit coverage is unverified. The configured source provides planning or project activity.",
       "next_step": "Identify the responsible building office and verify an official register with dated individual permits.",
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/866.html"
@@ -1618,7 +1618,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "An agency source is identified. Its current individual issued-permit coverage is unverified. The configured source provides planning or project activity.",
       "next_step": "Identify the responsible building office and verify an official register with dated individual permits.",
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/183.html"
@@ -2221,7 +2221,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "An agency source is identified. Its current individual issued-permit coverage is unverified. The configured source provides planning or project activity.",
       "next_step": "Identify the responsible building office and verify an official register with dated individual permits.",
       "source_url": "https://www.bountiful.gov/agendacenter"
@@ -2692,7 +2692,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "An agency source is identified. Its current individual issued-permit coverage is unverified. The configured source provides planning or project activity.",
       "next_step": "Identify the responsible building office and verify an official register with dated individual permits.",
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/434.html"
@@ -2778,7 +2778,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "An agency source is identified. Its current individual issued-permit coverage is unverified. The configured source provides planning or project activity.",
       "next_step": "Identify the responsible building office and verify an official register with dated individual permits.",
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/446.html"
@@ -3122,7 +3122,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "An agency source is identified. Its current individual issued-permit coverage is unverified. The configured source provides planning or project activity.",
       "next_step": "Identify the responsible building office and verify an official register with dated individual permits.",
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/301.html"
@@ -3510,7 +3510,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "An agency source is identified. Its current individual issued-permit coverage is unverified. The configured source provides planning or project activity.",
       "next_step": "Identify the responsible building office and verify an official register with dated individual permits.",
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/383.html"
@@ -3639,7 +3639,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "The permit portal denied anonymous collection. The public address map contains no dated permit records. The configured source provides planning or project activity.",
       "next_step": "Obtain a date-bounded municipal register with individual permit numbers, issue dates, and work types.",
       "source_url": "https://eaglemountain.gov/government/building/"
@@ -4368,7 +4368,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "An agency source is identified. Its current individual issued-permit coverage is unverified. The configured source provides planning or project activity.",
       "next_step": "Identify the responsible building office and verify an official register with dated individual permits.",
       "source_url": "https://farmington.utah.gov/public-notices/"
@@ -4712,7 +4712,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "An agency source is identified. Its current individual issued-permit coverage is unverified. The configured source provides planning or project activity.",
       "next_step": "Identify the responsible building office and verify an official register with dated individual permits.",
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/557.html"
@@ -5443,7 +5443,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "An agency source is identified. Its current individual issued-permit coverage is unverified. The configured source provides planning or project activity.",
       "next_step": "Identify the responsible building office and verify an official register with dated individual permits.",
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1151.html"
@@ -5529,7 +5529,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "An agency source is identified. Its current individual issued-permit coverage is unverified. The configured source provides planning or project activity.",
       "next_step": "Identify the responsible building office and verify an official register with dated individual permits.",
       "source_url": "https://www.highlandut.gov/229/Current-Projects"
@@ -6432,7 +6432,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "An agency source is identified. Its current individual issued-permit coverage is unverified. The configured source provides planning or project activity.",
       "next_step": "Identify the responsible building office and verify an official register with dated individual permits.",
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1546.html"
@@ -6733,7 +6733,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "An agency source is identified. Its current individual issued-permit coverage is unverified. The configured source provides planning or project activity.",
       "next_step": "Identify the responsible building office and verify an official register with dated individual permits.",
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/316.html"
@@ -6862,7 +6862,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "The city documents individual iWorQ lookups. The application and inspection links returned HTTP 403 from the collection environment. The configured source provides planning or project activity.",
       "next_step": "Obtain a date-bounded municipal register with individual permit numbers, issue dates, and work types.",
       "source_url": "https://www.lehi-ut.gov/departments/building-and-inspections/"
@@ -6991,7 +6991,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "An agency source is identified. Its current individual issued-permit coverage is unverified. The configured source provides planning or project activity.",
       "next_step": "Identify the responsible building office and verify an official register with dated individual permits.",
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/522.html"
@@ -7432,7 +7432,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "An agency source is identified. Its current individual issued-permit coverage is unverified. The configured source provides planning or project activity.",
       "next_step": "Identify the responsible building office and verify an official register with dated individual permits.",
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/583.html"
@@ -8636,7 +8636,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "An agency source is identified. Its current individual issued-permit coverage is unverified. The configured source provides planning or project activity.",
       "next_step": "Identify the responsible building office and verify an official register with dated individual permits.",
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/453.html"
@@ -9053,8 +9053,8 @@
       "observed_issuance_end": "2026-11-30",
       "verified_coverage_start": null,
       "verified_coverage_end": null,
-      "last_issuance_success_at": "2026-12-05T23:23:36+00:00",
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_issuance_success_at": "2026-12-06T03:42:05+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "Individual issuance has been checked for this source's stated scope.",
       "next_step": null,
       "source_url": "https://orem.gov/wp-content/uploads/2026/12/Building-Permits-2026-Web-Jan-Nov.pdf"
@@ -9313,7 +9313,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "An agency source is identified. Its current individual issued-permit coverage is unverified. The configured source provides planning or project activity.",
       "next_step": "Identify the responsible building office and verify an official register with dated individual permits.",
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/668.html"
@@ -9442,7 +9442,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "An agency source is identified. Its current individual issued-permit coverage is unverified. The configured source provides planning or project activity.",
       "next_step": "Identify the responsible building office and verify an official register with dated individual permits.",
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1404.html"
@@ -9724,12 +9724,12 @@
       "planning_source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1",
       "access_method": null,
       "report_scope": "Rolling 730-day ArcGIS query",
-      "observed_issuance_start": "2024-12-05",
+      "observed_issuance_start": "2024-12-09",
       "observed_issuance_end": "2026-12-03",
       "verified_coverage_start": null,
       "verified_coverage_end": null,
-      "last_issuance_success_at": "2026-12-05T23:23:36+00:00",
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_issuance_success_at": "2026-12-06T03:42:05+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "Individual issuance has been checked for this source's stated scope.",
       "next_step": null,
       "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1"
@@ -10045,8 +10045,8 @@
       "observed_issuance_end": "2026-11-16",
       "verified_coverage_start": null,
       "verified_coverage_end": null,
-      "last_issuance_success_at": "2026-12-05T23:13:06+00:00",
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_issuance_success_at": "2026-12-06T03:42:05+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "The published tables were checked. Some report rows lack an issue date, a stable permit number, or support within the reporting window.",
       "next_step": "Obtain recurring monthly reports with official permit numbers and dates.",
       "source_url": "https://www.rivertonutah.gov/building/permits-report.php"
@@ -10304,7 +10304,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "An agency source is identified. Its current individual issued-permit coverage is unverified. The configured source provides planning or project activity.",
       "next_step": "Identify the responsible building office and verify an official register with dated individual permits.",
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/7083.html"
@@ -10398,7 +10398,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "Current building issuance is unverified. Accela offers individual lookups, and the public GIS archive ends February 21, 2025. The configured source provides planning or project activity.",
       "next_step": "Verify complete Accela date-range retrieval or validate an official city permit register.",
       "source_url": "https://www.slc.gov/buildingservices/how-to-research-building-permits-online/"
@@ -10441,7 +10441,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "An agency source is identified. Its current individual issued-permit coverage is unverified. The configured source provides planning or project activity.",
       "next_step": "Identify the responsible building office and verify an official register with dated individual permits.",
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/466.html"
@@ -10528,7 +10528,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "An agency source is identified. Its current individual issued-permit coverage is unverified. The configured source provides planning or project activity.",
       "next_step": "Identify the responsible building office and verify an official register with dated individual permits.",
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/2207.html"
@@ -10591,8 +10591,8 @@
       "observed_issuance_end": "2026-12-04",
       "verified_coverage_start": "2026-09-06",
       "verified_coverage_end": "2026-12-05",
-      "last_issuance_success_at": "2026-12-05T23:01:55+00:00",
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_issuance_success_at": "2026-12-06T03:42:05+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "Monthly query counts reconcile within the published table. Citywide completeness is unverified.",
       "next_step": null,
       "source_url": "https://utility.arcgis.com/usrsvcs/servers/573d52a3d77e4ced9cfdaf5a313c0033/rest/services/Cityworks/BuildingPermits/MapServer/13"
@@ -10850,7 +10850,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "CityView verifies permits by number or address. The public locator has no issue-date range search. The configured source provides planning or project activity.",
       "next_step": "Obtain a date-bounded municipal register with individual permit numbers, issue dates, and work types.",
       "source_url": "https://cityview.southjordanutah.gov/CityViewPortal/Permit/Locator"
@@ -11034,7 +11034,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "An agency source is identified. Its current individual issued-permit coverage is unverified. The configured source provides planning or project activity.",
       "next_step": "Identify the responsible building office and verify an official register with dated individual permits.",
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/6.html"
@@ -11206,7 +11206,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "An agency source is identified. Its current individual issued-permit coverage is unverified. The configured source provides planning or project activity.",
       "next_step": "Identify the responsible building office and verify an official register with dated individual permits.",
       "source_url": "https://maps.springville.org/server/rest/services/New_Development_Points/FeatureServer/0"
@@ -11421,7 +11421,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "An agency source is identified. Its current individual issued-permit coverage is unverified. The configured source provides planning or project activity.",
       "next_step": "Identify the responsible building office and verify an official register with dated individual permits.",
       "source_url": "https://syracuseut.gov/AgendaCenter"
@@ -11980,7 +11980,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "An agency source is identified. Its current individual issued-permit coverage is unverified. The configured source provides planning or project activity.",
       "next_step": "Identify the responsible building office and verify an official register with dated individual permits.",
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/531.html"
@@ -12367,7 +12367,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "An agency source is identified. Its current individual issued-permit coverage is unverified. The configured source provides planning or project activity.",
       "next_step": "Identify the responsible building office and verify an official register with dated individual permits.",
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1554.html"
@@ -12453,7 +12453,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "The official individual reports found are from 2024. Later files from that archive lack individual issue dates, and the current permit portal requires an account. The configured source provides planning or project activity.",
       "next_step": "Obtain a date-bounded municipal register with individual permit numbers, issue dates, and work types.",
       "source_url": "https://www.westjordan.utah.gov/community-development/building-and-safety/"
@@ -12795,7 +12795,7 @@
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "last_issuance_success_at": null,
-      "last_success_at": "2026-12-05T23:23:36+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "An agency source is identified. Its current individual issued-permit coverage is unverified. The configured source provides planning or project activity.",
       "next_step": "Identify the responsible building office and verify an official register with dated individual permits.",
       "source_url": "https://www.utah.gov/pmn/sitemap/publicbody/1843.html"
@@ -12871,8 +12871,8 @@
       "observed_issuance_end": "2026-12-04",
       "verified_coverage_start": null,
       "verified_coverage_end": null,
-      "last_issuance_success_at": "2026-12-05T23:17:58+00:00",
-      "last_success_at": "2026-12-05T23:17:58+00:00",
+      "last_issuance_success_at": "2026-12-06T03:42:05+00:00",
+      "last_success_at": "2026-12-06T03:42:05+00:00",
       "gap": "The bounded Cityworks Building query was reconciled. Districtwide completeness remains unverified. The legacy e360 archive ends June 2, 2022. The district has a separate Cityworks issuance register.",
       "next_step": "Use the district register for the published period and confirm older or missing records against a dated agency export.",
       "source_url": "https://maintain.unity.trimble.com/CLIENT_GreaterSaltLakeMSD/gis/1/1/rest/services/qe/FeatureServer/119"
