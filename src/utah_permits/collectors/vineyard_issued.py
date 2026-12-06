@@ -134,7 +134,8 @@ class VineyardIssuedCollector:
                     if permit.permit_number in permits:
                         raise ValueError("Vineyard active permits contains a repeated official permit number")
                     permits[permit.permit_number] = permit
-                    compiled_valuation += _amount(cells[-1])
+                    if cells[-1]:
+                        compiled_valuation += _amount(cells[-1])
                 if subtotal_rows != 1:
                     raise ValueError(f"Vineyard active permits page {page.page_number} lacks its printed subtotal")
         if not permits or counts != [(len(permits), len(permits))] or subtotals != {compiled_valuation}:
@@ -151,19 +152,20 @@ class VineyardIssuedCollector:
     @classmethod
     def _permit(cls, cells: tuple[str, ...], url: str, today: date, cutoff: date, report_hash: str) -> Permit:
         date_text, number, kind, description, builder, subdivision, lot, address, parcel, valuation = cells
-        if not (_ISSUE_DATE.fullmatch(date_text) and _PERMIT_NUMBER.fullmatch(number) and kind and address):
-            raise ValueError("Vineyard active permit is missing an official number, issue date, type or location")
+        if not (_ISSUE_DATE.fullmatch(date_text) and _PERMIT_NUMBER.fullmatch(number) and kind):
+            raise ValueError("Vineyard active permit is missing an official number, issue date or type")
         issued = datetime.strptime(date_text, "%m/%d/%y").date()
         if not date(2000, 1, 1) <= issued <= today:
             raise ValueError("Vineyard active permit lists an invalid or future issue date")
-        category, units = cls._new_build_kind(kind, description)
+        category, units = cls._new_build_kind(kind, description) if address else (None, None)
         builder_printed = builder if builder.casefold() not in {"", "n/a", "na", "owner/builder"} else None
         phase = re.search(r"\b(?:phase|ph)\s+(\d+[A-Z]?)\b", description, re.I)
         return Permit(
             state="UT", jurisdiction=cls.issuing_authority, permit_number=number, issued_date=issued.isoformat(),
             permit_type=kind, address=address, source_name=cls.name, source_url=url,
             project_name=description or None, contractor=builder_printed, status="Issued",
-            valuation=float(_amount(valuation)), units=units, apn=parcel if _PARCEL.fullmatch(parcel) else None,
+            valuation=float(_amount(valuation)) if valuation else None, units=units,
+            apn=parcel if _PARCEL.fullmatch(parcel) else None,
             raw={
                 "lead_stage": "PERMITTED", "date_semantics": "permit_issued_date", "source_kind": SOURCE_KIND,
                 "issuing_authority": cls.issuing_authority, "record_url": url, "new_building_category": category,

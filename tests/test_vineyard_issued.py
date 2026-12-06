@@ -61,6 +61,15 @@ class VineyardIssuedTests(TestCase):
         self.assertEqual(("MULTIFAMILY", None), classify("Multi-Family Dwelling", "Phase 1 of 380 unit multifamily project"))
         self.assertEqual(("MULTIFAMILY", 234), classify("Commercial New Construction", "Mixed Use building w/234 residential units"))
 
+    def test_report_retains_issued_identity_without_inventing_a_missing_value_or_site(self):
+        rows = [["11/20/26", "26-191", "Single-Family Dwelling", "SFD", "", "", "", "", "", ""]]
+        with patch("utah_permits.collectors.vineyard_issued.pdfplumber.open", return_value=self.pdf(rows, "0.00", "1")):
+            permits, total = VineyardIssuedCollector.parse_report(b"fixture", _URL, _TODAY)
+        self.assertEqual(Decimal("0.00"), total)
+        self.assertEqual("26-191", permits[0].permit_number)
+        self.assertIsNone(permits[0].valuation)
+        self.assertIsNone(permits[0].raw["new_building_category"])
+
     @staticmethod
     def pdf(rows, valuation, count):
         page = Mock(page_number=1)
