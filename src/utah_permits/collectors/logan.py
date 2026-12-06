@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-from calendar import month_name, monthrange
+from calendar import month_name
 from collections import Counter, defaultdict
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 from hashlib import sha256
 from io import BytesIO
@@ -15,21 +15,24 @@ import pdfplumber
 
 from .base import CollectionResult, new_session
 from ..models import Permit
+from ..public_contract import mountain_date
 
 
 MONTHS = {name.casefold(): month for month, name in enumerate(month_name) if name}
 MONTH_LABEL = re.compile(r"([A-Za-z]+) (20\d{2})")
-PERMIT_NUMBER = re.compile(r"20\d{2}-\d{8}")
+PERMIT_NUMBER = re.compile(r"20\d{2}- ?\d{8}")
 HEADER = ("PERMIT#", "CLASSIFICATION", "ISSUED DATE", "DESCRIPTION", "PARCEL",
           "ADDRESS", "UNIT", "SQ FT", "ISSUED TO", "VALUATION")
-RESIDENTIAL = re.compile(r"(?:R-BLDG SINGLE FAMILY|SINGLE FAMILY DWELLING) (ATTACHED|DETACHED)", re.I)
+RESIDENTIAL = re.compile(r"(?:R-BLDG (?:SINGLE FAMILY|SFD)|(?:R ?- ?)?SINGLE FAMILY DWELLING) (ATTACHED|DETACHED)", re.I)
+RESIDENTIAL_CODE = re.compile(r"R-BLDG SFD (ATT|DET)(?: - SINGLE FAMILY(?: DWELLING)?(?: (ATTACHED|DETACHED))?)?", re.I)
 COMMERCIAL = re.compile(r"(?:C-BLDG NEW(?: - COM BUILDING NEW)?|COM BUILDING NEW)", re.I)
-BUILDING_EVIDENCE = re.compile(r"\b(?:building|bldg|clinic|warehouse|store|office|apartments?|townhomes?)\b", re.I)
-EXCLUDED_COMMERCIAL_WORK = re.compile(
+BUILDING_EVIDENCE = re.compile(r"\b(?:building|bldg|clinic|warehouse|store|offices?|apartments?|townhomes?)\b", re.I)
+SINGLE_HOME_LOT = re.compile(r"^SFR @ (?P<subdivision>.+?) LOT (?P<lot>\d+)\b", re.I)
+EXCLUDED_NEW_WORK = re.compile(
     r"\b(?:pool|spa|sign|addition|remodel|alteration|tenant improvement|demolition|accessory|pallet rack(?:ing)?)\b",
     re.I,
 )
-ARCHIVE_PERIODS = tuple(date(2026, month, 1) for month in (9, 8, 7))
+ARCHIVE_END = date(2026, 9, 30)
 
 
 def _amount(value: str) -> Decimal | None:
@@ -54,9 +57,32 @@ def _unit_count(value: str) -> int | None:
 
 
 def _issued_date(value: str) -> date:
-    if not re.fullmatch(r"\d{1,2}/\d{1,2}/(?:20\d{2}|\d{2})", value):
-        raise ValueError("Logan permit row has an invalid issue date")
-    return datetime.strptime(value, "%m/%d/%Y" if len(value.rsplit("/", 1)[-1]) == 4 else "%m/%d/%y").date()
+    for date_format in ("%m/%d/%Y", "%m/%d/%y", "%d-%b-%Y", "%d-%b-%y", "%B %d, %Y"):
+        try:
+            return datetime.strptime(value, date_format).date()
+        except ValueError:
+            continue
+    raise ValueError("Logan permit row has an invalid issue date")
+
+
+def _residential_category(value: str) -> str | None:
+    if match := RESIDENTIAL.fullmatch(value):
+        return "MULTIFAMILY" if match[1].upper() == "ATTACHED" else "SINGLE_FAMILY"
+    if match := RESIDENTIAL_CODE.fullmatch(value):
+        prefix = match[1].upper()
+        if not match[2] or match[2].upper().startswith(prefix):
+            return "MULTIFAMILY" if prefix == "ATT" else "SINGLE_FAMILY"
+    return None
+
+
+def _issued_header(cells: list[str]) -> bool:
+    header = [cell.upper() for cell in cells]
+    header[0] = header[0].replace(" ", "")
+    if header[0] == "PERMIT":
+        header[0] = "PERMIT#"
+    if header[2] == "ISSUED":
+        header[2] = "ISSUED DATE"
+    return tuple(header) == HEADER
 
 
 @dataclass(frozen=True)
@@ -78,15 +104,19 @@ class LoganLine:
         number, classification, issued, description, parcel, address, units, area, issued_to, valuation = cells
         if not classification:
             raise ValueError(f"Logan permit {number} has no classification")
-        return cls(number, classification, _issued_date(issued), description, parcel, address,
-                   _unit_count(units), _amount(area), issued_to, _amount(valuation), page)
+        parsed_area = None if area.upper() == "N/A" else _amount(area)
+        return cls(number.replace(" ", ""), classification, _issued_date(issued), description, parcel, address,
+                   _unit_count(units), parsed_area, issued_to, _amount(valuation), page)
 
     @property
     def category(self) -> str | None:
-        if residence := RESIDENTIAL.fullmatch(self.classification):
-            return "MULTIFAMILY" if residence[1].casefold() == "attached" else "SINGLE_FAMILY"
+        if residence := _residential_category(self.classification):
+            return residence
+        if (self.classification.casefold() == "r-single family dwelling" and self.units == 1
+                and SINGLE_HOME_LOT.match(self.description) and not EXCLUDED_NEW_WORK.search(self.description)):
+            return "SINGLE_FAMILY"
         if (COMMERCIAL.fullmatch(self.classification) and BUILDING_EVIDENCE.search(self.description)
-                and not EXCLUDED_COMMERCIAL_WORK.search(self.description)):
+                and not EXCLUDED_NEW_WORK.search(self.description)):
             if re.search(r"\b(?:apt|apartments?|townhomes?)\b", self.description, re.I):
                 return "MULTIFAMILY"
             return "COMMERCIAL"
@@ -115,20 +145,21 @@ class LoganIssuedCollector:
     issuing_authority = "Logan"
     landing_url = "https://www.loganutah.gov/government/departments/community_development/building_department/documents.php"
     source_name = "Logan City monthly building permit reports"
-    SCOPE_ID = "logan-july-september-2026-archive-v1"
+    SCOPE_ID = "logan-latest-three-closed-months-v2"
+    interval_hours = 72
 
     def collect(self, session=None, *, today: date | None = None) -> CollectionResult:
         session = session or new_session()
-        today = today or date.today()
+        today = today or mountain_date(datetime.now(timezone.utc))
         response = session.get(self.landing_url, timeout=18)
         response.raise_for_status()
-        reports = dict(self.report_links(response.text, response.url, today))
-        if not set(ARCHIVE_PERIODS) <= reports.keys():
-            raise RuntimeError("The verified July–September 2026 Logan reports are not all listed")
+        reports = self.report_links(response.text, response.url, today)[:3]
+        if not reports:
+            raise RuntimeError("The city lists no recognized Logan monthly permit reports")
 
         months = []
-        for period in ARCHIVE_PERIODS:
-            report = session.get(reports[period], timeout=18)
+        for period, url in reports:
+            report = session.get(url, timeout=18)
             report.raise_for_status()
             if not self.official_pdf(report.url) or len(report.content) > 2_000_000 or not report.content.startswith(b"%PDF"):
                 raise RuntimeError("Logan did not return a recognized city report")
@@ -140,21 +171,49 @@ class LoganIssuedCollector:
                 observed[record.key].append(record)
         conflicts = {key for key, records in observed.items() if len(records) > 1}
         records = [rows[0] for key, rows in observed.items() if key not in conflicts]
+        for record in records:
+            if date.fromisoformat(record.issued_date) > ARCHIVE_END:
+                record.raw["publication_scope"] = "current"
         counts = ", ".join(
             f"{month.period:%B %Y}: {month.table_rows} table rows, {month.reported_total} reported in subtotals, "
             f"{len(month.number_counts)} distinct numbers, {len(month.held)} held outside scope or for conflicting facts"
             for month in months
         )
-        latest, earliest = months[0].period, months[-1].period
-        end = latest.replace(day=monthrange(latest.year, latest.month)[1])
+        month_end = today.replace(day=1) - timedelta(days=1)
+        requested_periods = []
+        requested_start = month_end.replace(day=1)
+        for _ in range(3):
+            requested_periods.append(requested_start)
+            requested_start = (requested_start - timedelta(days=1)).replace(day=1)
+        actual_periods = {month.period for month in months}
+        missing = [period.strftime("%B %Y") for period in requested_periods if period not in actual_periods]
+        coverage_note = (
+            "The city index does not list these closed reporting months: " + ", ".join(missing) + "."
+            if missing else "The latest three closed Logan City monthly reports were checked."
+        )
         qualifying = sum(bool(row.raw.get("logan_new_building_category")) for row in records)
         note = (
-            f"Historical City of Logan reports from {earliest.isoformat()} through {end.isoformat()}. {counts}. "
+            f"{coverage_note} {counts}. "
             f"{len(records)} accepted unique permits including {qualifying} new-building records, "
             f"{len(conflicts)} additional numbers held for cross-report conflicts. "
             "The report lists parties as Issued To. Current permit status and contractor role are unspecified."
         )
-        return CollectionResult(self.name, records, self.landing_url, note, scope_id=self.SCOPE_ID)
+        known_dates = sorted(row.issued_date for row in records)
+        metadata = {
+            "report_scope": "Three latest published Logan City monthly issue reports",
+            "coverage_is_partial": bool(missing or conflicts or any(month.held for month in months)),
+            "coverage_scope_note": coverage_note,
+            "coverage_next_step": "Check the index for newer city editions or obtain the missing monthly registers.",
+            "requested_coverage_start": requested_periods[-1].isoformat(),
+            "requested_coverage_end": month_end.isoformat(),
+            "verified_coverage_start": known_dates[0] if known_dates else None,
+            "verified_coverage_end": known_dates[-1] if known_dates else None,
+            "source_review_count": len(conflicts) + sum(len(month.held) for month in months),
+            "raw_source_rows": sum(month.table_rows for month in months),
+            "report_periods": sorted(month.period.strftime("%Y-%m") for month in months),
+        }
+        return CollectionResult(self.name, records, self.landing_url, note, scope_id=self.SCOPE_ID,
+                                coverage_metadata=metadata)
 
     @staticmethod
     def official_pdf(value: str) -> bool:
@@ -217,14 +276,14 @@ class LoganIssuedCollector:
                 if first != expected_title:
                     raise RuntimeError("Logan's printed report month differs from the index")
                 seen_title = True
-            elif (first.replace(" ", ""), *[cell.upper() for cell in cells[1:]]) == HEADER:
+            elif _issued_header(cells):
                 header_page = page
             elif header_page != page or summary is not None:
                 raise RuntimeError("Logan returned rows outside the recognized permit table")
             elif first == "TOTAL":
                 printed = _unit_count(cells[1])
                 units = sum(line.units or 0 for line in group)
-                unit_subtotal = (group and all(RESIDENTIAL.fullmatch(line.classification) and line.units for line in group)
+                unit_subtotal = (group and all(_residential_category(line.classification) and line.units for line in group)
                                  and printed == units == _unit_count(cells[6]))
                 if printed != len(group) and not unit_subtotal:
                     raise RuntimeError(f"Logan permit subtotal did not reconcile ({printed} listed, {len(group)} lines)")
@@ -273,6 +332,7 @@ class LoganIssuedCollector:
         first = lines[0]
         single_line = len(lines) == 1
         parcels = {line.parcel for line in lines}
+        lot = SINGLE_HOME_LOT.match(first.description) if single_line and first.category == "SINGLE_FAMILY" else None
         return Permit(
             "UT", cls.issuing_authority, first.number, first.issued.isoformat(), first.classification,
             " | ".join(sorted({line.address for line in lines if line.address})),
@@ -287,6 +347,7 @@ class LoganIssuedCollector:
                  "square_footage": float(first.area) if single_line and first.area is not None else None,
                  "square_footage_source_url": f"{url}#page={first.page}" if single_line and first.area is not None else None,
                  "logan_new_building_category": first.category,
+                 **({"subdivision": lot["subdivision"], "lot": lot["lot"]} if lot else {}),
                  "reported_party_name": first.issued_to or None, "reported_party_role": "Issued To (city report)",
                  "unit_rows": [line.evidence(url) for line in lines] if not single_line else []},
         )

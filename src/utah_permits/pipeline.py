@@ -26,6 +26,7 @@ from .collectors.kaysville import KaysvilleCollector
 from .collectors.layton import LaytonCollector
 from .collectors.lehi import LehiCollector
 from .collectors.lindon import LindonCollector
+from .collectors.logan import LoganIssuedCollector
 from .collectors.mapleton import MapletonCollector
 from .collectors.msd_cityworks import MSDCityworksCollector
 from .collectors.north_salt_lake import NorthSaltLakeCollector
@@ -73,6 +74,7 @@ COLLECTORS = [
     SouthSaltLakeCollector(),
     OgdenCollector(),
     CacheCountyCollector(),
+    LoganIssuedCollector(),
     LehiCollector(),
     SaratogaSpringsCollector(),
     SaratogaSpringsBuildingCollector(),
@@ -123,6 +125,7 @@ SOURCE_FRESHNESS_DAYS = {
     "Ogden": 50,
     "South Salt Lake": 50,
     "Cache County building permits": 14,
+    "Logan issued permits": 50,
     "Lehi": 21,
     "Saratoga Springs": 45,
     "Saratoga Springs building permits": 14,
