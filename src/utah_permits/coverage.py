@@ -92,6 +92,8 @@ _ISSUANCE_SCOPES = {
     "Orem": "Latest annual report and matching monthly supplement when available",
     "Ogden": "Readable issued forms from linked City Recorder monthly PDFs intersecting the last 90 days",
     "South Salt Lake": "Three latest city monthly issue reports",
+    "Cache County building permits": "Cache County monthly building permit registers",
+    "Vineyard issued permits": "Latest Vineyard active building permit report",
     "Summit County": "Latest county issued-permit PDF",
 }
 _ISSUANCE_LABELS = {
