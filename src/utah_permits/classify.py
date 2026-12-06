@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 
 from .agency_exports import EXPORT_KIND
+from .collectors.cache_county import SOURCE_KIND as CACHE_COUNTY_KIND
 from .collectors.msd_cityworks import SOURCE_KIND as MSD_CITYWORKS_KIND
 from .collectors.riverton_issued import SOURCE_KIND as RIVERTON_ISSUED_KIND
 from .collectors.saratoga_springs_building import SOURCE_KIND as SARATOGA_BUILDING_KIND
@@ -36,6 +37,9 @@ def _source_specific_classification(p: Permit) -> tuple[str, bool, str] | None:
     building_use = (p.building_use or "").strip().upper()
     if p.raw.get("source_kind") == "official_planning_agenda":
         return "OTHER", False, "HIGH"
+    if p.raw.get("source_kind") == CACHE_COUNTY_KIND:
+        category = {"single dwelling": "SINGLE_FAMILY", "townhouse": "MULTIFAMILY"}.get(permit_type)
+        return category or "OTHER", bool(category and p.has_issue_date), "HIGH"
     if p.raw.get("source_kind") == SARATOGA_BUILDING_KIND:
         case_class = p.raw.get("new_build_classification")
         if p.has_issue_date and case_class in {"SINGLE_FAMILY", "MULTIFAMILY"}:

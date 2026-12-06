@@ -11,6 +11,7 @@ from .classify import classify_permit
 from .collectors.alpine import AlpineCollector
 from .collectors.american_fork import AmericanForkCollector
 from .collectors.bountiful import BountifulCollector
+from .collectors.cache_county import CacheCountyCollector
 from .collectors.cedar_hills import CedarHillsCollector
 from .collectors.centerville import CentervilleCollector
 from .collectors.clinton import ClintonCollector
@@ -68,6 +69,7 @@ COLLECTORS = [
     MSDCityworksCollector(),
     SouthSaltLakeCollector(),
     OgdenCollector(),
+    CacheCountyCollector(),
     LehiCollector(),
     SaratogaSpringsCollector(),
     SaratogaSpringsBuildingCollector(),
@@ -114,6 +116,7 @@ SOURCE_FRESHNESS_DAYS = {
     "Greater Salt Lake MSD Cityworks": 21,
     "Ogden": 50,
     "South Salt Lake": 50,
+    "Cache County building permits": 14,
     "Lehi": 21,
     "Saratoga Springs": 45,
     "Saratoga Springs building permits": 14,
