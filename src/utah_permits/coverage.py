@@ -67,6 +67,14 @@ _UNVERIFIED_LOCAL_ISSUANCE = {
         "The building portal requires an account. The public eProcess 360 map supports address and parcel lookup.",
         "https://www.murray.utah.gov/167/Building-Division",
     ),
+    "Draper": (
+        "The city's linked Open Data portal lists dated individual permits. The hosted check was denied and reuse permission is unconfirmed.",
+        "https://draper.onlama.com/Dashboard.aspx?report=BLDPRMTS",
+    ),
+    "Herriman": (
+        "The city publishes dated individual permit reports. Its website terms require written permission for storing and redistributing the material.",
+        "https://www.herriman.gov/permit-reports",
+    ),
     "West Valley City": (
         "The building permit portal requires an account. The public engineering records cover stormwater permits.",
         "https://www.wvc-ut.gov/government/department_list/community_development/building_inspections/apply_for_a_building_permit.php",

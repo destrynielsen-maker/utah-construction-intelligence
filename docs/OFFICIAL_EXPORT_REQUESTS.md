@@ -10,6 +10,7 @@ Use the agency's form and add your own name, contact information, and any requir
 | Iron County Building Department | Closed November 2026 list from MyCity. The county's state audit response identifies the monthly issuance reconciliation. Request January 2025 onward and the recurring format after verifying that sample. | [County building office](https://www.ironcountyut.gov/building) · [Audit response, p. 11](https://reporting.auditor.utah.gov/servlet/servlet.FileDownload?file=015Do0000017n55IAA#page=11) |
 | Davis County and priority Davis cities | Separate November 2026 registers from each independent issuer. | [Davis records routes and sample request](DAVIS_ISSUER_COVERAGE.md) |
 | Mountainland and Southwest issuers | Request separate legal issuers and distinguish building issuance from planning, right-of-way and grading. | [Park City records office](https://www.parkcity.gov/government/grama_request/index.php) · [Southwest acquisition checks](UTAH_ACQUISITION_CHECKS.md) |
+| Draper and Herriman | Request each city's own dated Building permit register, starting with November 2026 to reconcile against the reports already reviewed. Include the source and reuse questions below. | [Draper records portal](https://draperutah.nextrequest.com/requests/new) · [Herriman City Recorder](https://www.herriman.gov/city-recorder) |
 | Additional municipal or county issuers | The issuing agency's individual new-building permits. Start with the largest gaps on the [Utah coverage page](https://destrynielsen-maker.github.io/utah-construction-intelligence/coverage.html). Request records directly from a separate city or district when the county does not issue for it. | The issuer's official recorder or building department |
 
 ## Request text
@@ -23,6 +24,12 @@ Please provide any existing CSV or Excel export. If an existing report is availa
 Please include the existing field definitions or guidance on which date and status indicate issuance. If the same file includes planning or permit applications, please retain the original status and date fields so they can be distinguished from issued permits. Please omit personal contact details, private application materials, and exempt records.
 
 Does your agency already publish or distribute this file on a recurring basis? If so, please provide the URL or distribution procedure, reporting frequency, and any reuse terms for displaying public permit details with links to the agency record. If fulfilling the request would incur a fee, please send the estimate and options before doing any billable work.
+
+## Draper and Herriman reuse questions
+
+Please confirm in writing whether your city permits recurring automated retrieval, storage and redistribution of public permit facts in a construction-sales research dashboard and its CSV and RSS exports, with attribution and links back to your records. Please share any applicable limits, an approved delivery method and a permanent public permit link if one is available. A recurring agency CSV or XLSX is preferred.
+
+For Draper, please confirm whether this permission applies to the LAMA Open Data **Building Permits Issued** report. A hosted check could not access the public report, so please identify an approved alternative if the web report is intended for individual use. For Herriman, please confirm whether the city can authorize reuse of the monthly **Reports of Permits Issued** or provide an extract with separate reuse terms. [Draper Open Data](https://draper.onlama.com/Dashboard.aspx) · [Herriman reports](https://www.herriman.gov/permit-reports)
 
 ## Fees and file handoff
 
