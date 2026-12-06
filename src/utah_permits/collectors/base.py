@@ -35,12 +35,20 @@ class Collector(Protocol):
         ...
 
 
+class _CollectorSession(requests.Session):
+    def request(self, method, url, **kwargs):
+        timeout = kwargs.get("timeout")
+        if isinstance(timeout, (int, float)):
+            kwargs["timeout"] = (min(timeout, 12), timeout)
+        return super().request(method, url, **kwargs)
+
+
 def new_session() -> requests.Session:
-    session = requests.Session()
+    session = _CollectorSession()
     session.headers.update(DEFAULT_HEADERS)
     retry = Retry(
         total=3,
-        connect=3,
+        connect=1,
         read=3,
         status=3,
         backoff_factor=1.0,

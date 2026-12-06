@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 from datetime import date
 from types import SimpleNamespace
 
@@ -14,7 +15,19 @@ from utah_permits.pipeline import (
 from utah_permits.collectors.provo import ProvoCollector
 
 
+from utah_permits.collectors.base import new_session
+
+
 class SourceHealthTests(unittest.TestCase):
+    def test_connections_have_a_bounded_wait_without_shortening_a_document_read(self):
+        session = new_session()
+        with patch("requests.Session.request") as request:
+            session.get("https://example.test/large-official-report", timeout=60)
+            self.assertEqual(request.call_args.kwargs["timeout"], (12, 60))
+            session.get("https://example.test/short-query", timeout=5)
+            self.assertEqual(request.call_args.kwargs["timeout"], (5, 5))
+        self.assertEqual(session.get_adapter("https://").max_retries.connect, 1)
+
     def test_one_scheduled_check_can_verify_a_permit_source_before_its_normal_poll(self):
         previously_checked = {
             "scope_id": "monthly",

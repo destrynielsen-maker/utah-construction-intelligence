@@ -4,6 +4,7 @@ import hashlib
 import io
 import re
 from datetime import date
+from urllib.parse import unquote, urljoin, urlsplit
 
 import pdfplumber
 import requests
@@ -41,100 +42,83 @@ DEVELOPMENT_SIGNALS = (
     "mixed use",
     "mixed-use",
 )
+CITY_HOSTS = {"americanfork.gov", "www.americanfork.gov"}
+REPORT_LINK = re.compile(r"American Fork City Community Development Active and Pending Projects", re.I)
+REPORT_EDITION = re.compile(
+    r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December) 20\d{2}(?!\d)", re.I
+)
 
 
 class AmericanForkCollector:
     name = "American Fork"
-    SCOPE_ID = "active-projects+public-notices-v1"
+    SCOPE_ID = "american-fork-active-project-report-v2"
+    interval_hours = 24
+    landing_url = "https://www.americanfork.gov/1219/Active-and-Pending-Projects"
     report_url = (
         "https://www.americanfork.gov/DocumentCenter/View/18060/"
         "American-Fork-City-Community-Development-Active-and-Pending-Projects"
     )
-    notices_url = "https://www.americanfork.gov/1128/Public-Meetings-Notices"
-    public_body_url = "https://www.utah.gov/pmn/sitemap/publicbody/183.html"
 
     def collect(self, session: requests.Session | None = None) -> CollectionResult:
         session = session or new_session()
-        permits: list[Permit] = []
-        notes: list[str] = []
-        report_count = 0
-        notice_count = 0
-
+        note = ""
         try:
-            response = session.get(self.report_url, timeout=45)
-            response.raise_for_status()
-            report_permits = self.parse_report_pdf(response.content, response.url)
-            report_count = len(report_permits)
-            permits.extend(report_permits)
-        except Exception as exc:  # retain fresh planning intelligence if the PDF changes
-            notes.append(f"active-project report unavailable ({type(exc).__name__}: {exc})")
+            listing = session.get(self.landing_url, timeout=25)
+            listing.raise_for_status()
+        except requests.RequestException as exc:
+            report_url = self.report_url
+            note = f" City listing unavailable ({type(exc).__name__}). Checked the last known official report."
+        else:
+            report_url = self.discover_report(listing.text, listing.url)
 
-        try:
-            response = session.get(self.notices_url, timeout=45)
-            response.raise_for_status()
-            notice_permits = self.parse_notices_html(response.text, response.url)
-            notice_count = len(notice_permits)
-            permits.extend(notice_permits)
-        except Exception as exc:
-            notes.append(f"public notices unavailable ({type(exc).__name__}: {exc})")
-
-        try:
-            response = session.get(self.public_body_url, timeout=25)
-            response.raise_for_status()
-            for url in notice_links(response.text, response.url, r'planning commission.*public notice')[:3]:
-                notice = session.get(url, timeout=20)
-                notice.raise_for_status()
-                hearings = self.parse_pmn_notice(notice.text, notice.url)
-                permits.extend(hearings)
-                notice_count += len(hearings)
-        except (requests.RequestException, ValueError) as exc:
-            notes.append(f"state planning notices unavailable ({type(exc).__name__})")
-
-        by_key = {permit.key: permit for permit in permits}
-        permits = sorted(
-            by_key.values(),
-            key=lambda p: (p.issued_date, p.project_name or "", p.address),
-            reverse=True,
-        )
+        response = session.get(report_url, timeout=35)
+        response.raise_for_status()
+        if not self.official_report_url(response.url):
+            raise RuntimeError("The American Fork project report did not resolve to its official city document site")
+        permits = self.parse_report_pdf(response.content, response.url)
         if not permits:
-            detail = "; ".join(notes) or "no records parsed"
-            raise RuntimeError(f"American Fork sources returned no usable records: {detail}")
+            raise RuntimeError("The American Fork project report contained no usable project rows")
 
-        newest = max((p.issued_date for p in permits), default="unknown")
-        note = (
-            "Official American Fork Community Development active/pending project report plus "
-            f"public development notices; {report_count} active permit/project row(s), "
-            f"{notice_count} planning notice(s), newest activity {newest}. "
-            "Only under-construction new/multifamily/commercial-new rows qualify as construction leads."
-        )
-        if notes:
-            note += " " + "; ".join(notes)
-
+        edition_match = REPORT_EDITION.search(unquote(response.headers.get("Content-Disposition", "")))
+        edition = edition_match[0] if edition_match else None
+        if edition:
+            for permit in permits:
+                permit.raw["source_edition"] = edition
+        latest = max(permit.issued_date for permit in permits)
+        inventory = f"{edition} city project inventory" if edition else "City project inventory"
         return CollectionResult(
-            self.name,
-            permits,
-            self.public_body_url,
-            note,
+            self.name, permits, response.url,
+            f"{inventory} lists {len(permits)} applications and construction-status records. "
+            f"Latest reported project activity {latest}. The inventory gives project statuses and dates. "
+            "Individual permit issuance is unverified." + note,
             scope_id=self.SCOPE_ID,
+            coverage_metadata={
+                "report_scope": "City active and pending project inventory",
+                "coverage_scope_note": "City inventory checks application, review and construction status.",
+                "report_periods": [{"edition": edition, "latest_project_activity": latest,
+                                    "source_url": response.url}],
+            },
         )
+
+    @staticmethod
+    def official_report_url(url: str) -> bool:
+        target = urlsplit(url)
+        return (target.scheme == "https" and target.hostname in CITY_HOSTS
+                and not (target.username or target.password)
+                and re.fullmatch(r"/DocumentCenter/View/\d+(?:/[^/]+)?", target.path, re.I) is not None)
 
     @classmethod
-    def parse_pmn_notice(cls, html, url):
-        date, text = notice_details(html)
-        if not date or 'American Fork City Planning Commission' not in text:
-            return []
-        permits = []
-        pattern = (r'\b(?:proposed|requested) (Zone Change|Rezone|Site Plan|Preliminary Plat|Final Plat|Development Agreement)'
-                   r',?\s+known as ([^,\n]+),\s+located at (?:approximately )?([^,\n]+)')
-        for kind, project, address in re.findall(pattern, text, re.I):
-            key = hashlib.sha1(f'{kind}|{project}|{address}'.lower().encode()).hexdigest()[:12].upper()
-            permits.append(Permit(
-                state='UT', jurisdiction=cls.name, permit_number=f'AF-HEAR-{key}', issued_date=date,
-                permit_type='Planning ' + kind, address=address.strip(), project_name=project.strip(),
-                status='Planning Commission Public Hearing', source_name='Utah Public Notice - American Fork',
-                source_url=url, raw={'lead_stage': 'PLANNING', 'date_semantics': 'scheduled_public_hearing_date'},
-            ))
-        return permits
+    def discover_report(cls, html: str, page_url: str) -> str:
+        page = urlsplit(page_url)
+        if page.scheme != "https" or page.hostname not in CITY_HOSTS:
+            raise RuntimeError("The American Fork project inventory listing left the official city site")
+        soup = BeautifulSoup(html, "html.parser")
+        reports = {urljoin(page_url, anchor["href"]) for anchor in soup.find_all("a", href=True)
+                   if REPORT_LINK.fullmatch(anchor.get_text(" ", strip=True))}
+        reports = {url for url in reports if cls.official_report_url(url)}
+        if len(reports) != 1:
+            raise RuntimeError("The city project inventory listing did not identify one official report")
+        return reports.pop()
 
     @classmethod
     def parse_report_pdf(cls, content: bytes, source_url: str) -> list[Permit]:
@@ -174,6 +158,8 @@ class AmericanForkCollector:
             stage = cls._stage(status)
             if not stage:
                 continue
+            expired = "permit expired" in date_text.casefold()
+            date_semantics = "reported_permit_expiration_date" if expired else cls._date_semantics(stage)
 
             digest = hashlib.sha1(
                 f"{project}|{location}|{permit_type}|{activity_date}".lower().encode("utf-8")
@@ -197,13 +183,134 @@ class AmericanForkCollector:
                     source_url=source_url,
                     raw={
                         "lead_stage": stage,
-                        "date_semantics": cls._date_semantics(stage),
+                        "date_semantics": date_semantics,
                         "report_status": status,
+                        "report_date_text": date_text,
+                        "description": f"The city lists {status} and reports that the permit expired on {activity_date}." if expired else None,
                         "report_permit_type": permit_type,
                     },
                 )
             )
 
+        return permits
+
+    @staticmethod
+    def _clean_cell(value: str | None) -> str:
+        return re.sub(r"\s+", " ", value or "").strip()
+
+    @staticmethod
+    def _parse_date(value: str) -> str | None:
+        match = re.search(r"(?P<m>\d{1,2})[-/](?P<d>\d{1,2})[-/](?P<y>\d{2,4})", value)
+        if not match:
+            return None
+        year = int(match.group("y"))
+        if year < 100:
+            year += 2000
+        try:
+            return date(year, int(match.group("m")), int(match.group("d"))).isoformat()
+        except ValueError:
+            return None
+
+    @staticmethod
+    def _stage(status: str) -> str | None:
+        normalized = status.lower()
+        if "permit expired" in normalized or "completed" in normalized:
+            return None
+        if "under construction" in normalized:
+            return "CONSTRUCTION"
+        if "application under review" in normalized:
+            return "PERMIT_REVIEW"
+        if "application approved" in normalized or "pending pickup" in normalized:
+            return "READY_TO_ISSUE"
+        return None
+
+    @staticmethod
+    def _date_semantics(stage: str) -> str:
+        return {
+            "CONSTRUCTION": "construction_status_date",
+            "PERMIT_REVIEW": "application_received_date",
+            "READY_TO_ISSUE": "application_approved_date",
+        }.get(stage, "source_activity_date")
+
+
+class AmericanForkNoticesCollector:
+    name = "American Fork public notices"
+    issuing_authority = "American Fork"
+    SCOPE_ID = "american-fork-planning-notices-v2"
+    interval_hours = 12
+    notices_url = "https://www.americanfork.gov/1128/Public-Meetings-Notices"
+    public_body_url = "https://www.utah.gov/pmn/sitemap/publicbody/183.html"
+
+    def collect(self, session: requests.Session | None = None) -> CollectionResult:
+        session = session or new_session()
+        city_notices = []
+        state_notices = []
+        notes = []
+        try:
+            response = session.get(self.notices_url, timeout=25)
+            response.raise_for_status()
+            city_notices = self.parse_notices_html(response.text, response.url)
+        except requests.RequestException as exc:
+            notes.append(f"City notices page unavailable ({type(exc).__name__}).")
+
+        try:
+            response = session.get(self.public_body_url, timeout=25)
+            response.raise_for_status()
+        except requests.RequestException as exc:
+            notes.append(f"State planning notices index unavailable ({type(exc).__name__}).")
+        else:
+            urls = notice_links(response.text, response.url, r"planning commission.*public notice")[:3]
+            for url in urls:
+                try:
+                    notice = session.get(url, timeout=20)
+                    notice.raise_for_status()
+                    state_notices.extend(self.parse_pmn_notice(notice.text, notice.url))
+                except requests.RequestException as exc:
+                    notes.append(f"State planning notice unavailable ({type(exc).__name__}).")
+
+        by_key = {permit.key: permit for permit in [*city_notices, *state_notices]}
+        permits = sorted(
+            by_key.values(),
+            key=lambda p: (p.issued_date, p.project_name or "", p.address),
+            reverse=True,
+        )
+        if not permits:
+            detail = "; ".join(notes) or "no records parsed"
+            raise RuntimeError(f"American Fork sources returned no usable planning notices: {detail}")
+
+        newest = permits[0].issued_date
+        note = (
+            f"Official development hearings: {len(city_notices)} from the city and {len(state_notices)} "
+            f"from Utah's Public Notice site. Latest scheduled hearing {newest}. Individual permit issuance is unverified."
+        )
+        if notes:
+            note += " " + " ".join(notes)
+
+        return CollectionResult(
+            self.name,
+            permits,
+            self.public_body_url if state_notices else self.notices_url,
+            note,
+            scope_id=self.SCOPE_ID,
+            coverage_metadata={"report_scope": "City and state planning hearing notices"},
+        )
+
+    @classmethod
+    def parse_pmn_notice(cls, html, url):
+        date, text = notice_details(html)
+        if not date or 'American Fork City Planning Commission' not in text:
+            return []
+        permits = []
+        pattern = (r'\b(?:proposed|requested) (Zone Change|Rezone|Site Plan|Preliminary Plat|Final Plat|Development Agreement)'
+                   r',?\s+known as ([^,\n]+),\s+located at (?:approximately )?([^,\n]+)')
+        for kind, project, address in re.findall(pattern, text, re.I):
+            key = hashlib.sha1(f'{kind}|{project}|{address}'.lower().encode()).hexdigest()[:12].upper()
+            permits.append(Permit(
+                state='UT', jurisdiction=cls.issuing_authority, permit_number=f'AF-HEAR-{key}', issued_date=date,
+                permit_type='Planning ' + kind, address=address.strip(), project_name=project.strip(),
+                status='Planning Commission Public Hearing', source_name='Utah Public Notice - American Fork',
+                source_url=url, raw={'lead_stage': 'PLANNING', 'date_semantics': 'scheduled_public_hearing_date'},
+            ))
         return permits
 
     @classmethod
@@ -244,7 +351,7 @@ class AmericanForkCollector:
             permits.append(
                 Permit(
                     state="UT",
-                    jurisdiction=cls.name,
+                    jurisdiction=cls.issuing_authority,
                     permit_number=permit_number,
                     issued_date=hearing_date,
                     permit_type="Planning Public Hearing",
@@ -262,41 +369,3 @@ class AmericanForkCollector:
             )
 
         return sorted(permits, key=lambda p: (p.issued_date, p.project_name or ""), reverse=True)
-
-    @staticmethod
-    def _clean_cell(value: str | None) -> str:
-        return re.sub(r"\s+", " ", value or "").strip()
-
-    @staticmethod
-    def _parse_date(value: str) -> str | None:
-        match = re.search(r"(?P<m>\d{1,2})[-/](?P<d>\d{1,2})[-/](?P<y>\d{2,4})", value)
-        if not match:
-            return None
-        year = int(match.group("y"))
-        if year < 100:
-            year += 2000
-        try:
-            return date(year, int(match.group("m")), int(match.group("d"))).isoformat()
-        except ValueError:
-            return None
-
-    @staticmethod
-    def _stage(status: str) -> str | None:
-        normalized = status.lower()
-        if "permit expired" in normalized or "completed" in normalized:
-            return None
-        if "under construction" in normalized:
-            return "CONSTRUCTION"
-        if "application under review" in normalized:
-            return "PERMIT_REVIEW"
-        if "application approved" in normalized or "pending pickup" in normalized:
-            return "READY_TO_ISSUE"
-        return None
-
-    @staticmethod
-    def _date_semantics(stage: str) -> str:
-        return {
-            "CONSTRUCTION": "construction_status_date",
-            "PERMIT_REVIEW": "application_received_date",
-            "READY_TO_ISSUE": "application_approved_date",
-        }.get(stage, "source_activity_date")

@@ -23,6 +23,7 @@ UPDATED_RE = re.compile(
 class SaratogaSpringsCollector:
     name = "Saratoga Springs"
     SCOPE_ID = "pending-planning-applications-v1"
+    interval_hours = 24
     applications_url = "https://www.saratogasprings-ut.gov/229/Applications-Pending-Recently-Approved"
 
     def collect(self, session: requests.Session | None = None) -> CollectionResult:
