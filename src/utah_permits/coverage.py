@@ -46,7 +46,7 @@ _HISTORICAL_SOURCES = {
         "https://www.loganutah.gov/government/departments/community_development/building_department/documents.php",
     ),
 }
-_UNVERIFIED_CITY_ISSUANCE = {
+_UNVERIFIED_LOCAL_ISSUANCE = {
     "Eagle Mountain": (
         "The permit portal denied anonymous collection. The public address map contains no dated permit records.",
         "https://eaglemountain.gov/government/building/",
@@ -74,6 +74,58 @@ _UNVERIFIED_CITY_ISSUANCE = {
     "West Jordan": (
         "The official individual reports found are from 2024. Later files from that archive lack individual issue dates, and the current permit portal requires an account.",
         "https://www.westjordan.utah.gov/community-development/building-and-safety/",
+    ),
+    "Davis County": (
+        "The county permit portal denied anonymous collection. Municipal permits belong to their own issuing authorities.",
+        "https://www.co.davis.ut.us/ced/planning/building-permits",
+    ),
+    "Layton": (
+        "CityInspect requires an account. The public Development map shows pre-construction dates and project acceptance.",
+        "https://www.laytoncity.org/arcgis109/rest/services/PublicWorks/Developments/FeatureServer/0",
+    ),
+    "Bountiful": (
+        "The city's official permit link opens CityInspect account registration. An individual dated register is still needed.",
+        "https://www.bountiful.gov/177/Building",
+    ),
+    "Farmington": (
+        "Farmington's city-linked iWorQ portal denied anonymous collection.",
+        "https://www.farmington.utah.gov/192/Building-Applications-Forms",
+    ),
+    "Kaysville": (
+        "CityInspect requires an account. The city's public GIS shows development locations and estimated dates.",
+        "https://www.kaysville.gov/170/GIS-Mapping",
+    ),
+    "Syracuse": (
+        "The CivicReview page accepts applications. The published council comparison reports aggregate permit counts.",
+        "https://www.syracuseut.gov/160/Building",
+    ),
+    "Washington County": (
+        "Civic Review accepts building applications. Building permit API access requires agency authorization.",
+        "https://outpost.washco.utah.gov/community-development/",
+    ),
+    "Iron County": (
+        "The county's CityInspect route requires an account. The state audit identifies an existing monthly MyCity issuance register.",
+        "https://www.ironcountyut.gov/building",
+    ),
+    "Hurricane": (
+        "CityInspect requires an account. The public monthly building report provides aggregate permit counts.",
+        "https://hurricane.utah.gov/161/Building-Department",
+    ),
+    "Santa Clara": (
+        "The building department links to CityInspect account registration. Public council reports contain aggregate counts.",
+        "https://www.santaclarautah.gov/departments/building/",
+    ),
+    "Ivins": (
+        "The building department links to CityInspect account registration. The city's checked public notice describes the permit process.",
+        "https://ivinsutah.gov/building-department/",
+    ),
+    "Utah County": (
+        "The county building office serves unincorporated areas. The public-facing community development and assessor permit services require authorization.",
+        "https://www.utahcounty.gov/Dept/ComDev/Building/index.asp",
+    ),
+    "Payson": (
+        "The city moved to GovWell on November 2. Its new permit portal requires an account, and the legacy lookup stopped at an access check.",
+        "https://www.paysonutah.gov/334/Building-Permits-Inspections",
     ),
 }
 _LOOKUP_GAPS = {
@@ -188,8 +240,8 @@ def _issuance_coverage(name: str, issuance: dict, retained: int, candidate: bool
         return "historical_snapshot", _EXPORT_GAPS[name][0]
     if name in _LOOKUP_GAPS:
         return "lookup_only", _LOOKUP_GAPS[name][0]
-    if name in _UNVERIFIED_CITY_ISSUANCE:
-        return "source_unverified", _UNVERIFIED_CITY_ISSUANCE[name][0]
+    if name in _UNVERIFIED_LOCAL_ISSUANCE:
+        return "source_unverified", _UNVERIFIED_LOCAL_ISSUANCE[name][0]
     if retained:
         return "historical_snapshot", "Retained permits are searchable. Current individual issued-permit collection is unverified."
     if candidate:
@@ -234,10 +286,10 @@ def _coverage_details(name: str, statuses: list[dict], retained: int, current: i
     if name in _HISTORICAL_SOURCES and not issuance:
         gap = gap_note
     if not issuance:
-        city_gap = _LOOKUP_GAPS.get(name) or _UNVERIFIED_CITY_ISSUANCE.get(name)
-        if city_gap:
-            issuance_url = city_gap[1]
-            next_step = "Obtain a date-bounded municipal register with individual permit numbers, issue dates, and work types."
+        local_gap = _LOOKUP_GAPS.get(name) or _UNVERIFIED_LOCAL_ISSUANCE.get(name)
+        if local_gap:
+            issuance_url = local_gap[1]
+            next_step = "Obtain the agency's date-bounded register with individual permit numbers, issue dates, and work types."
     if scope in {"district_service", "county_service"}:
         provider, _, issuance_url = _SERVICE_PROVIDER_ROWS[name]
         next_step = f"Check {provider}'s service-area records and source freshness."
@@ -269,7 +321,7 @@ def _coverage_details(name: str, statuses: list[dict], retained: int, current: i
         "verified_collection" if scope == "verified_collection" else
         scope if scope in {"district_service", "county_service"} else
         "export_needed" if (name in _EXPORT_GAPS and (not issuance or name != DISTRICT))
-        or (not issuance and (name in _UNVERIFIED_CITY_ISSUANCE or name in _LOOKUP_GAPS))
+        or (not issuance and (name in _UNVERIFIED_LOCAL_ISSUANCE or name in _LOOKUP_GAPS))
         or any(s["source_kind"] == "agency_permit_export" for s in issuance_sources) else
         scope if scope in {"lookup_only", "not_researched"} else
         "source_unverified" if not issuance else scope
