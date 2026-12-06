@@ -55,7 +55,6 @@ class CacheCountyCollector:
                     raise RuntimeError(f"Cache County published conflicting records for {permit.permit_number}")
         if not rows:
             raise RuntimeError("Cache County yielded no issued rows from the checked archive")
-        issue_dates = [permit.issued_date for permit in rows.values()]
         scope = "Cache County's published daily issue groups in linked monthly editions overlapping 90 days"
         gap = ("The County register supports individual issuance and structure types for its service areas. "
                "The archive supplies no independent issue total, later status, valuation, or verified contractor role.")
@@ -69,8 +68,6 @@ class CacheCountyCollector:
                 "coverage_next_step": "Check the county's archive for newly published issue days and reconcile missing fields against a dated official register.",
                 "requested_coverage_start": periods[0].isoformat(),
                 "requested_coverage_end": today.isoformat(),
-                "verified_coverage_start": min(issue_dates),
-                "verified_coverage_end": max(issue_dates),
                 "raw_source_rows": sum(total for _, total in edition_totals),
                 "duplicate_or_child_rows": sum(total for _, total in edition_totals) - len(rows),
                 "source_review_count": 0,
