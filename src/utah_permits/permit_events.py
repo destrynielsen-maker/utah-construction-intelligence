@@ -109,15 +109,16 @@ def permit_lifecycle(permit: Permit) -> dict:
         "closure_date": _day(raw.get("closure_date")),
     }
     reported_stage = _STATUS_STAGES.get(_status(permit.status))
-    if issue or application_semantics:
-        kind = "building_permit" if issue else "building_application"
+    verified_issuance = bool(issue or permit.issued_month)
+    if verified_issuance or application_semantics:
+        kind = "building_permit" if verified_issuance else "building_application"
         if reported_stage in _TERMINAL:
             stage = reported_stage
         elif dates["closure_date"]:
             stage = "closed"
         elif dates["completion_date"]:
             stage = "completed"
-        elif issue:
+        elif verified_issuance:
             stage = reported_stage if reported_stage in {"inspection", "inspection_scheduled"} else "issued"
         else:
             stage = reported_stage or _APPLICATION_STAGES.get(raw.get("lead_stage"), "application")

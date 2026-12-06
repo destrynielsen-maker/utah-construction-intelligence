@@ -1,0 +1,16 @@
+# Springville City issued building permit reports
+
+Springville City publishes monthly lists of issued building permits. The city's Building Division links directly to a public archive with individual permit numbers, addresses, categories, listed contractors and valuation. The title and printed issued-permit count verify the reporting month. Each row lacks an issue day or current inspection or completion status. [Building Division](https://www.springvilleutah.gov/community-development/building-division/) · [Public report archive](https://drive.google.com/drive/folders/1BhHocIQOOVsT5zXpxE2RSYN61a6KhpvQ)
+
+| Issuance month | Printed rows | Accepted permits | Clearly new buildings | Published valuation for new buildings | City report |
+| --- | ---: | ---: | ---: | ---: | --- |
+| September 2026 | 56 | 55 | 6 | $21,303,228 | [September report](https://drive.google.com/file/d/1TGUe0Ss1Cem8D1V6SHXbIW0HDSI7KnnN/view) |
+| October 2026 | 38 | 38 | 6 | $18,276,632 | [October report](https://drive.google.com/file/d/1cev_z2gQQpCNGR_z1IFZe6aV50vNMwdX/view) |
+| November 2026 | 48 | 48 | 2 | $4,250,915 | [November report](https://drive.google.com/file/d/1Wnv8pwrGDr50jzwbN11I5lV93ecTYQ1x/view) |
+| Total | 142 | 141 | 14 | $43,830,775 | |
+
+The collector reconciles the printed row count, uses official permit numbers for identity, and retains the PDF page and SHA-256 for evidence. It holds September permit `26-370` for review because two printed columns overlap. Distinct numbers `26-447` and `26-448` are retained separately. Both October rows use 2691 E Canyon Rd, with different lot suffixes as printed. Counts are citywide and include permit categories other than new buildings. Valuations here sum the qualifying individual rows. [September report, page 2](https://drive.google.com/file/d/1TGUe0Ss1Cem8D1V6SHXbIW0HDSI7KnnN/view#page=2) · [October report, page 1](https://drive.google.com/file/d/1cev_z2gQQpCNGR_z1IFZe6aV50vNMwdX/view#page=1)
+
+Examples independently checked in the November city report are `26-489`, a new single-family permit at 749 S Harrison Dr with subdivision/lot text `WFC 38`, Tanteraka Construction and $250,915, and `26-469`, a new commercial permit at 2070 W 1150 N, Design-Build Contractors and $4,000,000. The collector uses the printed Contractor column for contractor names. Generic entries such as Owner Builder leave the name blank. The city groups several residential subtypes in shared report categories. Those rows lack enough information for a reliable new-building classification. [November city report](https://drive.google.com/file/d/1Wnv8pwrGDr50jzwbN11I5lV93ecTYQ1x/view)
+
+The rolling sample covers the three latest consecutive closed months that the city has published. The newest verified month is November 2026. The observation records `issued_month` separately with `date_semantics=permit_issued_month` and `publication_scope=month_only` and leaves the exact issue date empty. Records lack eligibility for newly issued RSS feeds that require an exact issue day. Springville therefore has partial issued-permit coverage. The city's public planning GIS contains development project names and statuses. Individual numbered issue dates still need an official permit register or another authoritative source. [Planning GIS layer](https://maps.springville.org/server/rest/services/New_Development_Points/FeatureServer/0)

@@ -46,7 +46,7 @@ _HISTORICAL_SOURCES = {
         "https://www.loganutah.gov/government/departments/community_development/building_department/documents.php",
     ),
 }
-_UNVERIFIED_CITY_ISSUANCE = {
+_UNVERIFIED_LOCAL_ISSUANCE = {
     "Eagle Mountain": (
         "The permit portal denied anonymous collection. The public address map contains no dated permit records.",
         "https://eaglemountain.gov/government/building/",
@@ -75,6 +75,142 @@ _UNVERIFIED_CITY_ISSUANCE = {
         "The official individual reports found are from 2024. Later files from that archive lack individual issue dates, and the current permit portal requires an account.",
         "https://www.westjordan.utah.gov/community-development/building-and-safety/",
     ),
+    "Davis County": (
+        "The county permit portal denied anonymous collection. Municipal permits belong to their own issuing authorities.",
+        "https://www.co.davis.ut.us/ced/planning/building-permits",
+    ),
+    "Layton": (
+        "CityInspect requires an account. The public Development map shows pre-construction dates and project acceptance.",
+        "https://www.laytoncity.org/arcgis109/rest/services/PublicWorks/Developments/FeatureServer/0",
+    ),
+    "Bountiful": (
+        "The city's official permit link opens CityInspect account registration. An individual dated register is still needed.",
+        "https://www.bountiful.gov/177/Building",
+    ),
+    "Farmington": (
+        "Farmington's city-linked iWorQ portal denied anonymous collection.",
+        "https://www.farmington.utah.gov/192/Building-Applications-Forms",
+    ),
+    "Kaysville": (
+        "CityInspect requires an account. The city's public GIS shows development locations and estimated dates.",
+        "https://www.kaysville.gov/170/GIS-Mapping",
+    ),
+    "Syracuse": (
+        "The CivicReview page accepts applications. The published council comparison reports aggregate permit counts.",
+        "https://www.syracuseut.gov/160/Building",
+    ),
+    "Washington County": (
+        "Civic Review accepts building applications. Building permit API access requires agency authorization.",
+        "https://outpost.washco.utah.gov/community-development/",
+    ),
+    "Iron County": (
+        "The county's CityInspect route requires an account. The state audit identifies an existing monthly MyCity issuance register.",
+        "https://www.ironcountyut.gov/building",
+    ),
+    "Hurricane": (
+        "CityInspect requires an account. The public monthly building report provides aggregate permit counts.",
+        "https://hurricane.utah.gov/161/Building-Department",
+    ),
+    "Santa Clara": (
+        "The building department links to CityInspect account registration. Public council reports contain aggregate counts.",
+        "https://www.santaclarautah.gov/departments/building/",
+    ),
+    "Ivins": (
+        "The building department links to CityInspect account registration. The city's checked public notice describes the permit process.",
+        "https://ivinsutah.gov/building-department/",
+    ),
+    "Utah County": (
+        "The county building office serves unincorporated areas. The public-facing community development and assessor permit services require authorization.",
+        "https://codev.utahcounty.gov",
+    ),
+    "Payson": (
+        "The city moved to GovWell on November 2. Its new permit portal requires an account, and the legacy lookup stopped at an access check.",
+        "https://www.paysonutah.gov/334/Building-Permits-Inspections",
+    ),
+    "Park City": (
+        "CityInspect requires sign-in. The checked municipal case documents a driveway repair from 2025.",
+        "https://www.parkcity.gov/services/building/index.php",
+    ),
+    "Wasatch County": (
+        "The county's CityInspect portal requires sign-in. The public parcel layer contains application geography and creation dates.",
+        "https://www.wasatchcounty.gov/212/Building-Permit-Application",
+    ),
+    "Heber City": (
+        "The city's building portal requires sign-in. Public planning records and council totals cover separate reporting scopes.",
+        "https://www.heberut.gov/486/Online-Permit-Portal",
+    ),
+    "Midway": (
+        "The city provides aggregate building permit counts and routes applications through CityInspect.",
+        "https://www.midwaycityut.gov/live-work/building-permits-inspections/",
+    ),
+    "Tooele": (
+        "The city permit portal denied anonymous collection. The public maps have private, non-commercial use terms.",
+        "https://www.tooelecity.gov/services/community_development/applications___forms.php",
+    ),
+    "Tooele County": (
+        "The county permit portal denied anonymous collection. The checked public GIS covers parcels and unincorporated boundaries.",
+        "https://tcgisws.tooeleco.gov/server/rest/services",
+    ),
+    "Grantsville": (
+        "The city permit portal denied anonymous collection. The checked city case describes a driveway deviation.",
+        "https://www.grantsvilleut.gov/departments/building/index.php",
+    ),
+    "Erda": (
+        "The city links a CivicReview application. The official sample documents an application fee.",
+        "https://erda.gov/business-development/building-permits/",
+    ),
+    "Lake Point": (
+        "The city links a CivicReview application. The public monthly update reports aggregate permit counts.",
+        "https://lakepoint.gov/community-development/",
+    ),
+    "Weber County": (
+        "The county uses OpenGov for new applications and Frontier for earlier cases. The public GIS permit layer covers excavation.",
+        "https://webercountyutah.gov/inspection/",
+    ),
+    "Ogden Valley City": (
+        "The newly incorporated city routes building applications to CityInspect. An issued register is needed to distinguish city permits from older county cases.",
+        "https://ogdenvalley.gov/planning/",
+    ),
+    "West Haven City": (
+        "The city routes building and excavation permits to CityInspect registration.",
+        "https://www.westhavenut.gov/departments/community_development/building_department.php",
+    ),
+    "North Ogden": (
+        "The city-linked iWorQ portal denied anonymous collection.",
+        "https://www.northogdencity.com/departments/building/index.php",
+    ),
+    "Roy": (
+        "The city's building application instructions lead to CityInspect sign-in.",
+        "https://roycity.cityinspect.com/login",
+    ),
+    "Box Elder County": (
+        "The county's Civic Review page accepts applications. County and municipal issuing scopes need verification against a register.",
+        "https://www.boxeldercountyut.gov/195/Building-Permits-Inspection",
+    ),
+    "Brigham City": (
+        "The city directs building applications through Connect and distinguishes zoning-only review.",
+        "https://www.bcutah.gov/page/building-permits-and-inspections",
+    ),
+    "Tremonton": (
+        "City procurement documents an existing monthly permit report. That issuance register still needs to be obtained.",
+        "https://tremontoncity.gov/records-request",
+    ),
+    "Vernal": (
+        "The city publishes permit numbers and a Date field without an issuance definition. An example in September has an invalid year.",
+        "https://www.utah.gov/pmn/files/1518593.pdf#page=19",
+    ),
+    "Uintah County": (
+        "The county publishes aggregate totals. The individual county issuance register remains unverified.",
+        "https://www.uintah.gov/175/Building-Division",
+    ),
+    "Carbon County": (
+        "The county issues building permits across Carbon County, including Price. The county portal requires sign-in.",
+        "https://www.carbon.utah.gov/department/building/",
+    ),
+    "Price": (
+        "Carbon County issues building permits for Price. The city's separate zoning page describes land-use services.",
+        "https://www.priceutah.gov/planning--zoning.html",
+    ),
 }
 _LOOKUP_GAPS = {
     "Lehi": (
@@ -94,6 +230,7 @@ _ISSUANCE_SCOPES = {
     "South Salt Lake": "Three latest city monthly issue reports",
     "Cache County building permits": "Cache County monthly building permit registers",
     "Vineyard issued permits": "Latest Vineyard active building permit report",
+    "Springville issued permit reports": "Three closed city monthly permit reports with issue month",
     "Summit County": "Latest county issued-permit PDF",
 }
 _ISSUANCE_LABELS = {
@@ -142,6 +279,7 @@ def normalize_source_health(entry: dict, generated_at: str) -> dict:
     defaults = dict.fromkeys((
         "scope_id", "source_kind", "source_observed_on", "source_url", "oldest_permit_date", "newest_permit_date",
         "latest_project_date", "latest_construction_date", "project_snapshot_date", "last_attempt_at",
+        "latest_issued_month", "issued_month_records_seen",
         "last_success_at", "last_scheduled_issuance_attempt_at", "last_scheduled_issuance_success_at",
         "days_since_newest_permit", "freshness_threshold_days", "previous_records_seen", "record_count_change_pct",
         "cached_records", "cached_qualifying_records", "review_count", "file_sha256",
@@ -188,8 +326,8 @@ def _issuance_coverage(name: str, issuance: dict, retained: int, candidate: bool
         return "historical_snapshot", _EXPORT_GAPS[name][0]
     if name in _LOOKUP_GAPS:
         return "lookup_only", _LOOKUP_GAPS[name][0]
-    if name in _UNVERIFIED_CITY_ISSUANCE:
-        return "source_unverified", _UNVERIFIED_CITY_ISSUANCE[name][0]
+    if name in _UNVERIFIED_LOCAL_ISSUANCE:
+        return "source_unverified", _UNVERIFIED_LOCAL_ISSUANCE[name][0]
     if retained:
         return "historical_snapshot", "Retained permits are searchable. Current individual issued-permit collection is unverified."
     if candidate:
@@ -210,6 +348,8 @@ def _current_count_status(coverage: str, issuance: dict, current: int) -> str:
         return "observed"
     if issuance.get("verified_zero_issuance"):
         return "verified_zero"
+    if issuance.get("issued_month_records_seen") and issuance["issued_month_records_seen"] == issuance.get("issued_records_seen"):
+        return "issue_day_unreported"
     if issuance.get("issued_records_seen"):
         return "no_qualifying_rows"
     if issuance:
@@ -232,10 +372,10 @@ def _coverage_details(name: str, statuses: list[dict], retained: int, current: i
     if name in _HISTORICAL_SOURCES and not issuance:
         gap = gap_note
     if not issuance:
-        city_gap = _LOOKUP_GAPS.get(name) or _UNVERIFIED_CITY_ISSUANCE.get(name)
-        if city_gap:
-            issuance_url = city_gap[1]
-            next_step = "Obtain a date-bounded municipal register with individual permit numbers, issue dates, and work types."
+        local_gap = _LOOKUP_GAPS.get(name) or _UNVERIFIED_LOCAL_ISSUANCE.get(name)
+        if local_gap:
+            issuance_url = local_gap[1]
+            next_step = "Obtain the agency's date-bounded register with individual permit numbers, issue dates, and work types."
     if scope in {"district_service", "county_service"}:
         provider, _, issuance_url = _SERVICE_PROVIDER_ROWS[name]
         next_step = f"Check {provider}'s service-area records and source freshness."
@@ -267,7 +407,7 @@ def _coverage_details(name: str, statuses: list[dict], retained: int, current: i
         "verified_collection" if scope == "verified_collection" else
         scope if scope in {"district_service", "county_service"} else
         "export_needed" if (name in _EXPORT_GAPS and (not issuance or name != DISTRICT))
-        or (not issuance and (name in _UNVERIFIED_CITY_ISSUANCE or name in _LOOKUP_GAPS))
+        or (not issuance and (name in _UNVERIFIED_LOCAL_ISSUANCE or name in _LOOKUP_GAPS))
         or any(s["source_kind"] == "agency_permit_export" for s in issuance_sources) else
         scope if scope in {"lookup_only", "not_researched"} else
         "source_unverified" if not issuance else scope
@@ -329,10 +469,17 @@ def write_coverage(data_dir: Path, source_status: list[dict], permits: list[Perm
     agency_permit_types = defaultdict(Counter)
     latest = {}
     oldest = {}
+    monthly_issued = Counter()
+    latest_month = {}
     for permit in permits:
         if permit.has_issue_date and permit.issued_date:
             latest[permit.jurisdiction] = max(latest.get(permit.jurisdiction, ""), permit.issued_date)
             oldest[permit.jurisdiction] = min(oldest.get(permit.jurisdiction, permit.issued_date), permit.issued_date)
+        if month := permit.issued_month:
+            latest_month[permit.jurisdiction] = max(latest_month.get(permit.jurisdiction, ""), month)
+            if permit.qualifies:
+                monthly_issued[permit.jurisdiction] += 1
+        if permit.has_verified_issuance:
             if permit.permit_type:
                 agency_permit_types[permit.jurisdiction][permit.permit_type] += 1
             if permit.qualifies:
@@ -366,6 +513,8 @@ def write_coverage(data_dir: Path, source_status: list[dict], permits: list[Perm
                 "service_provider": service_provider,
                 "service_area": service_area,
                 "issued_records": issued[name], "current_issued": current[name],
+                "issued_month_records": monthly_issued[name],
+                "latest_issued_month": max(filter(None, [latest_month.get(name), *(s.get("latest_issued_month") for s in statuses)]), default=None),
                 "retained_current_issued": retained[name], "planning_records": activity[name],
                 "application_records": application_counts[name],
                 "issued_by_type": dict(issued_by_type[name]), "current_by_type": dict(current_by_type[name]),

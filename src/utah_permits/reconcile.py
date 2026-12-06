@@ -64,16 +64,21 @@ def _evidence(permit: Permit, field: str, observed_at: str | None) -> dict:
 def _conflict(incoming: Permit, existing: Permit) -> str | None:
     if incoming.key != existing.key:
         return "official permit identity differs"
-    if existing.has_issue_date and not incoming.has_issue_date:
+    if existing.has_verified_issuance and not incoming.has_verified_issuance:
         return "recorded issuance conflicts with an application observation"
     if existing.has_issue_date and incoming.has_issue_date:
         if (_present(existing.issued_date) and _present(incoming.issued_date)
                 and existing.issued_date != incoming.issued_date):
             return "official issue dates differ"
+    if existing.has_verified_issuance and incoming.has_verified_issuance and (existing.issued_month or incoming.issued_month):
+        existing_month = existing.issued_month or existing.issued_date[:7]
+        incoming_month = incoming.issued_month or incoming.issued_date[:7]
+        if existing_month and incoming_month and existing_month != incoming_month:
+            return "official issuance periods differ"
     has_identifiable_application = any(
         permit.raw.get("date_semantics") == "application_recorded_date" for permit in (existing, incoming)
     )
-    if (existing.has_issue_date and incoming.has_issue_date) or has_identifiable_application:
+    if (existing.has_verified_issuance and incoming.has_verified_issuance) or has_identifiable_application:
         if (_present(existing.address) and _present(incoming.address)
                 and _address_key(existing.address) != _address_key(incoming.address)):
             return "official site addresses differ"
@@ -114,10 +119,10 @@ def reconcile_permit(
         return None, problem
 
     older = _timestamp(observed_at) < _timestamp(existing.last_seen_at)
-    same_stage = incoming.has_issue_date == existing.has_issue_date
-    primary, secondary = (
-        (existing, incoming) if same_stage and (prefer_existing_fields or older) else (incoming, existing)
-    )
+    same_stage = incoming.has_verified_issuance == existing.has_verified_issuance
+    precision_differs = same_stage and incoming.has_issue_date != existing.has_issue_date
+    keep_existing = existing.has_issue_date if precision_differs else same_stage and (prefer_existing_fields or older)
+    primary, secondary = (existing, incoming) if keep_existing else (incoming, existing)
     raw = dict(primary.raw)
     evidence = {}
     updates = {}
@@ -155,7 +160,7 @@ def reconcile_permit(
             keep_evidence("contractor_role", provider)
             break
 
-    status_owner = _status_owner(incoming, existing, observed_at) if same_stage else primary
+    status_owner = _status_owner(incoming, existing, observed_at) if same_stage and not precision_differs else primary
     if _present(status_owner.status):
         keep_evidence("status", status_owner)
         if status_owner is existing and incoming.status != existing.status:
@@ -171,6 +176,6 @@ def reconcile_permit(
     return replace(
         primary, permit_number=existing.permit_number,
         first_seen_at=existing.first_seen_at or observed_at, last_seen_at=last_seen_at,
-        issued_date=primary.issued_date or secondary.issued_date,
+        issued_date="" if primary.issued_month else primary.issued_date or secondary.issued_date,
         status=status_owner.status, raw=raw, **updates,
     ), None
