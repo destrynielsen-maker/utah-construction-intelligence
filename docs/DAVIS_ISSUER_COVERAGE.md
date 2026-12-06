@@ -17,6 +17,19 @@ An anonymous Layton query returned 177 features with a nonblank `Permit_Number`.
 
 The Syracuse packet reports 54 home permits and 471 total permits for Kaysville, and 99 home permits and 587 total permits for Syracuse, across January–September 2025. Those aggregate figures describe the stated historical period. Current new-building coverage requires dated individual records from each city. [Council packet, page 105](https://www.syracuseut.gov/AgendaCenter/ViewFile/Agenda/_01272026-734#page=105)
 
+## Additional Davis County cities
+
+The December 5, 2026, 11:23 p.m. Mountain Time production snapshot contained 21 planning records across these six cities and zero collected issued permits. Each city still needs an official register or export to verify individual issuance.
+
+| Issuer | Published planning rows | Official paths checked |
+|---|---:|---|
+| Clearfield | 5 | The city links a CivicReview application form. An anonymous search of the city's ArcGIS catalog returned zero items with a permit title or building-permits tag. The catalog contains development, subdivision, public notice, and zoning maps. [Community Development](https://clearfield.city/business-development/) · [Public GIS search](https://clearfield.maps.arcgis.com/sharing/rest/search?f=json&q=orgid%3Av0kJH5eNqLU1DwuT%20AND%20%28title%3Apermit%20OR%20title%3Apermits%20OR%20tags%3Abuilding-permits%29) |
+| Clinton | 3 | The building division directs applicants to CityInspect. The tenant returned a sign-in page, and the city archive has no issued-permit category. [Building Division](https://www.clinton.utah.gov/2164/Building) · [CityInspect](https://clinton.cityinspect.com/login) · [City archive](https://www.clinton.utah.gov/Archive.aspx) |
+| Centerville | 4 | The city accepts electronic application forms by email. Its financial report counts 39 building permits in fiscal 2025 in a category that includes remodels. The report gives aggregate counts. [Building and Renovating](https://www.centervilleutah.gov/living-here/building-and-renovating/) · [Financial report, page 116](https://www.centervilleutah.gov/media/q5kb35tz/acfr-fy2025.pdf#page=116) |
+| North Salt Lake | 5 | CityInspect returned a sign-in page. Council minutes report 492 building permits issued in calendar 2025 and give no permit numbers or individual issue dates. [Building Department](https://www.nslcity.gov/153/Forms) · [CityInspect](https://nsl.cityinspect.com/login) · [Council minutes, page 84](https://www.utah.gov/pmn/files/1385341.pdf#page=84) |
+| West Point | 4 | CityInspect requires an account. A planning packet reports 457 building permits across 19 developments in aggregate. Its development table gives no individual permit numbers or issue dates. [Building Department](https://www.westpointutah.gov/departments/building) · [CityInspect](https://westpoint.cityinspect.com/login) · [Planning packet, page 23](https://www.westpointutah.gov/AgendaCenter/ViewFile/Agenda/_05142026-407#page=23) |
+| South Weber | 0 | The city accepts applications through CivicReview and provides status access through a project-specific link sent by email. An inspection-services proposal discusses monthly reports for the city and includes no issued-permit register. [City forms](https://southwebercity.gov/forms/) · [Council packet, page 185](https://southwebercity.gov/wp-content/uploads/00-CC-2025-06-10-Packet-Updated.pdf#page=185) |
+
 ## Draft closed-month request
 
 Use a separate request for each issuing agency. The sample uses November 2026, a closed month at the time of this review. Submission requires separate approval. [Utah permit export request guidance](OFFICIAL_EXPORT_REQUESTS.md)
@@ -29,6 +42,12 @@ Use a separate request for each issuing agency. The sample uses November 2026, a
 | Farmington | [City Recorder's request instructions](https://www.farmington.utah.gov/187/Request-a-Record) |
 | Kaysville | [City records request instructions](https://www.kaysville.gov/421/Government-Records-Access-Management-Act) |
 | Syracuse | [City records request instructions](https://syracuseut.gov/257/Government-Records-Access-Management-Act) |
+| Clearfield | [City records request portal](https://clearfieldcityut.nextrequest.com/) |
+| Clinton | [City records request instructions](https://www.clinton.utah.gov/2255/Records-Request) |
+| Centerville | [City records request form](https://forms.centervilleutah.gov/City-Records-Request/Centerville-City-Government-Records-Request) |
+| North Salt Lake | [City records request instructions](https://www.nslcity.gov/117/GRAMA-Request-Form) |
+| West Point | [City Recorder's records request instructions](https://www.westpointutah.gov/departments/administration/city-recorder/request-for-records) |
+| South Weber | [City records request form](https://southwebercity.gov/wp-content/uploads/recordrequestform-1.pdf) |
 
 **Subject — Existing register of building permits issued November 1–30, 2026**
 
