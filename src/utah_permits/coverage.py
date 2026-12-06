@@ -229,6 +229,7 @@ _ISSUANCE_SCOPES = {
     "Ogden": "Readable issued forms from linked City Recorder monthly PDFs intersecting the last 90 days",
     "South Salt Lake": "Three latest city monthly issue reports",
     "Cache County building permits": "Cache County monthly building permit registers",
+    "Draper issued building permits": "Draper City rolling 60-day Building permit issuance report",
     "Vineyard issued permits": "Latest Vineyard active building permit report",
     "Springville issued permit reports": "Three closed city monthly permit reports with issue month",
     "Summit County": "Latest county issued-permit PDF",

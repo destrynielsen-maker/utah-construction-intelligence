@@ -17,6 +17,7 @@ from .collectors.cedar_hills import CedarHillsCollector
 from .collectors.centerville import CentervilleCollector
 from .collectors.clinton import ClintonCollector
 from .collectors.draper import DraperCollector
+from .collectors.draper_issued import DraperIssuedCollector
 from .collectors.eagle_mountain import EagleMountainCollector
 from .collectors.farmington import FarmingtonCollector
 from .collectors.fruit_heights import FruitHeightsCollector
@@ -94,6 +95,7 @@ COLLECTORS = [
     CedarHillsCollector(),
     LindonCollector(),
     DraperCollector(),
+    DraperIssuedCollector(),
     SandyCollector(),
     SouthJordanCollector(),
     HerrimanCollector(),
@@ -143,6 +145,7 @@ SOURCE_FRESHNESS_DAYS = {
     "Cedar Hills": 45,
     "Lindon": 30,
     "Draper": 30,
+    "Draper issued building permits": 14,
     "Sandy": 30,
     "South Jordan": 30,
     "Herriman": 30,
