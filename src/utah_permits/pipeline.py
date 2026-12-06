@@ -46,6 +46,7 @@ from .collectors.south_jordan import SouthJordanCollector
 from .collectors.south_salt_lake import SouthSaltLakeCollector
 from .collectors.spanish_fork import SpanishForkCollector
 from .collectors.springville import SpringvilleCollector
+from .collectors.springville_issued import SpringvilleIssuedCollector
 from .collectors.summit_county import SummitCountyCollector
 from .collectors.syracuse import SyracuseCollector
 from .collectors.vineyard import VineyardCollector
@@ -78,6 +79,7 @@ COLLECTORS = [
     AmericanForkCollector(),
     SpanishForkCollector(),
     SpringvilleCollector(),
+    SpringvilleIssuedCollector(),
     PleasantGroveCollector(),
     VineyardCollector(),
     PaysonCollector(),
@@ -125,6 +127,7 @@ SOURCE_FRESHNESS_DAYS = {
     "American Fork": 30,
     "Spanish Fork": 14,
     "Springville": 30,
+    "Springville issued permit reports": 50,
     "Pleasant Grove": 30,
     "Vineyard": 30,
     "Payson": 30,

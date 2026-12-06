@@ -37,6 +37,9 @@ class SpringvilleReport:
     held: dict[str, str]
 
 
+SOURCE_KIND = "springville_issued_report"
+
+
 class SpringvilleIssuedCollector:
     name = "Springville issued permit reports"
     issuing_authority = "Springville"
@@ -224,7 +227,7 @@ class SpringvilleIssuedCollector:
                 raw={
                     "date_semantics": "permit_issued_month", "issued_month": issued_month,
                     "publication_scope": "month_only", "lead_stage": "PERMITTED",
-                    "source_kind": "springville_issued_report", "source_file_sha256": digest,
+                    "source_kind": SOURCE_KIND, "source_file_sha256": digest,
                     "contractor_role": "Contractor (city report)" if contractor else None,
                     "springville_new_building_category": qualification,
                 },
