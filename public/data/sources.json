@@ -1,6 +1,6 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-07T21:41:34+00:00",
+  "generated_at": "2026-12-08T03:41:59+00:00",
   "as_of_date": "2026-12-07",
   "sources": [
     {
@@ -13,12 +13,12 @@
       "latest_project_date": "2026-01-05",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
-      "last_scheduled_issuance_attempt_at": "2026-12-07T21:41:34+00:00",
-      "last_scheduled_issuance_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
+      "last_scheduled_issuance_attempt_at": "2026-12-08T03:41:59+00:00",
+      "last_scheduled_issuance_success_at": "2026-12-08T03:41:59+00:00",
       "days_since_newest_permit": 4,
       "freshness_threshold_days": 10,
       "previous_records_seen": 3024,
@@ -30,7 +30,7 @@
       "last_good_scope_id": "rolling-730d-issued-v2",
       "last_good_records_seen": 3024,
       "last_good_issued_records_seen": 3020,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": "Rolling 730-day ArcGIS query",
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -59,7 +59,7 @@
       "technical_status": "ok",
       "issued_records_seen": 3020,
       "issuance_status": "ok",
-      "last_issuance_success_at": "2026-12-07T21:41:34+00:00",
+      "last_issuance_success_at": "2026-12-08T03:41:59+00:00",
       "project_records_seen": 4,
       "attempted_latest_issue_date": "2026-12-03",
       "quarantined_issued_keys": [],
@@ -127,12 +127,12 @@
       "latest_project_date": "2026-12-07",
       "latest_construction_date": null,
       "project_snapshot_date": "2026-09-30",
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
-      "last_scheduled_issuance_attempt_at": "2026-12-07T21:41:34+00:00",
-      "last_scheduled_issuance_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
+      "last_scheduled_issuance_attempt_at": "2026-12-08T03:41:59+00:00",
+      "last_scheduled_issuance_success_at": "2026-12-08T03:41:59+00:00",
       "days_since_newest_permit": 7,
       "freshness_threshold_days": 40,
       "previous_records_seen": 1475,
@@ -144,7 +144,7 @@
       "last_good_scope_id": "ytd+monthly-permits+active-projects+drc-v2:2026",
       "last_good_records_seen": 1475,
       "last_good_issued_records_seen": 1461,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": "Latest annual report and matching monthly supplement when available",
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -173,7 +173,7 @@
       "technical_status": "ok",
       "issued_records_seen": 1461,
       "issuance_status": "ok",
-      "last_issuance_success_at": "2026-12-07T21:41:34+00:00",
+      "last_issuance_success_at": "2026-12-08T03:41:59+00:00",
       "project_records_seen": 14,
       "attempted_latest_issue_date": "2026-11-30",
       "quarantined_issued_keys": [],
@@ -210,12 +210,12 @@
       "latest_project_date": "2026-12-08",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
-      "last_scheduled_issuance_attempt_at": "2026-12-07T21:41:34+00:00",
-      "last_scheduled_issuance_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
+      "last_scheduled_issuance_attempt_at": "2026-12-08T03:41:59+00:00",
+      "last_scheduled_issuance_success_at": "2026-12-08T03:41:59+00:00",
       "days_since_newest_permit": 37,
       "freshness_threshold_days": 21,
       "previous_records_seen": 1491,
@@ -227,7 +227,7 @@
       "last_good_scope_id": "issued-permits+planning-agendas-v1",
       "last_good_records_seen": 1491,
       "last_good_issued_records_seen": 1488,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": "Latest county issued-permit PDF",
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -256,14 +256,14 @@
       "technical_status": "ok",
       "issued_records_seen": 1488,
       "issuance_status": "ok",
-      "last_issuance_success_at": "2026-12-07T21:41:34+00:00",
+      "last_issuance_success_at": "2026-12-08T03:41:59+00:00",
       "project_records_seen": 3,
       "attempted_latest_issue_date": "2026-10-31",
       "review_records": [
         {
           "key": "UT:SUMMIT COUNTY:26853",
           "reason": "Conflicting duplicate or alternate permit number.",
-          "observed_at": "2026-12-07T21:41:34+00:00",
+          "observed_at": "2026-12-08T03:41:59+00:00",
           "source_url": "https://www.summitcountyutah.gov/DocumentCenter/View/21667/2026-Permits-Issued?bidId=#page=9",
           "previous_source_url": "https://www.summitcountyutah.gov/DocumentCenter/View/21667/2026-Permits-Issued?bidId=#page=9"
         }
@@ -548,16 +548,16 @@
       "latest_project_date": null,
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-05T23:08:35+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
-      "issued_month_records_seen": null,
-      "last_success_at": "2026-12-05T23:08:35+00:00",
-      "last_scheduled_issuance_attempt_at": "2026-12-05T21:41:20+00:00",
-      "last_scheduled_issuance_success_at": "2026-12-05T21:41:20+00:00",
+      "issued_month_records_seen": 0,
+      "last_success_at": "2026-12-08T03:41:59+00:00",
+      "last_scheduled_issuance_attempt_at": "2026-12-08T03:41:59+00:00",
+      "last_scheduled_issuance_success_at": "2026-12-08T03:41:59+00:00",
       "days_since_newest_permit": 38,
       "freshness_threshold_days": 50,
-      "previous_records_seen": null,
-      "record_count_change_pct": null,
+      "previous_records_seen": 323,
+      "record_count_change_pct": 0.0,
       "cached_records": null,
       "cached_qualifying_records": null,
       "review_count": 0,
@@ -565,13 +565,13 @@
       "last_good_scope_id": "city-recorder-linked-monthly-building-permits-90d-v2",
       "last_good_records_seen": 323,
       "last_good_issued_records_seen": 323,
-      "last_good_accepted_at": "2026-12-05T23:08:35+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": "Readable City Recorder forms from recent linked monthly editions",
       "coverage_scope_note": "Individual readable forms are verified. Unlinked months and image-only pages leave the full window incomplete.",
       "coverage_is_partial": true,
       "coverage_next_step": "Check the next linked editions and verify issue dates and official IDs on scanned forms.",
-      "requested_coverage_start": "2026-09-06",
-      "requested_coverage_end": "2026-12-05",
+      "requested_coverage_start": "2026-09-08",
+      "requested_coverage_end": "2026-12-07",
       "verified_coverage_start": null,
       "verified_coverage_end": null,
       "raw_source_rows": 351,
@@ -612,14 +612,14 @@
       "current_issued_leads": 9,
       "retained_issued_leads": 0,
       "records_accepted": 323,
-      "issued_observation_status": "cached",
+      "issued_observation_status": "observed",
       "cached_data_available": true,
       "note": "September 2026: 244 PDF pages, 173 readable permit forms, 161 unique issued permits, 12 nonissued forms excluded, 0 outside the report month or after the collection date, 0 repeated forms, 0 held for review, 41 continuation or unclassified text pages, and 30 pages without extractable text. October 2026: 270 PDF pages, 178 readable permit forms, 162 unique issued permits, 16 nonissued forms excluded, 0 outside the report month or after the collection date, 0 repeated forms, 0 held for review, 61 continuation or unclassified text pages, and 31 pages without extractable text. Months without a linked edition: November 2026, December 2026. Coverage is limited to readable forms in the linked editions. Publication dates and an independent monthly permit total are unavailable.",
       "source": "Ogden",
       "technical_status": "ok",
       "issued_records_seen": 323,
       "issuance_status": "ok",
-      "last_issuance_success_at": "2026-12-05T23:08:35+00:00",
+      "last_issuance_success_at": "2026-12-08T03:41:59+00:00",
       "project_records_seen": 0,
       "attempted_latest_issue_date": "2026-10-30",
       "quarantined_issued_keys": [],
@@ -638,7 +638,7 @@
       "record_kinds": [
         "issued_permits"
       ],
-      "attempted_in_publication": false,
+      "attempted_in_publication": true,
       "verified_zero_issuance": false
     },
     {
@@ -838,10 +838,10 @@
       "latest_project_date": "2026-12-10",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -855,7 +855,7 @@
       "last_good_scope_id": "planning-public-hearings-v1",
       "last_good_records_seen": 14,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -1200,10 +1200,10 @@
       "latest_project_date": "2026-12-08",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -1217,7 +1217,7 @@
       "last_good_scope_id": "pmn-public-hearings-v2",
       "last_good_records_seen": 5,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -1340,10 +1340,10 @@
       "latest_project_date": "2026-12-02",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T09:42:16+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T09:42:16+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -1357,7 +1357,7 @@
       "last_good_scope_id": "american-fork-planning-notices-v2",
       "last_good_records_seen": 2,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T09:42:16+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": "City and state planning hearing notices",
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -1394,7 +1394,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": false,
+      "attempted_in_publication": true,
       "verified_zero_issuance": false
     },
     {
@@ -1407,10 +1407,10 @@
       "latest_project_date": "2026-12-02",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -1424,7 +1424,7 @@
       "last_good_scope_id": "pmn-site-specific-agendas-v2",
       "last_good_records_seen": 5,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -1474,10 +1474,10 @@
       "latest_project_date": null,
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -1491,7 +1491,7 @@
       "last_good_scope_id": "new-development-gis-v1",
       "last_good_records_seen": 80,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -1541,12 +1541,12 @@
       "latest_project_date": null,
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": "2026-11",
       "issued_month_records_seen": 141,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
-      "last_scheduled_issuance_attempt_at": "2026-12-07T21:41:34+00:00",
-      "last_scheduled_issuance_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
+      "last_scheduled_issuance_attempt_at": "2026-12-08T03:41:59+00:00",
+      "last_scheduled_issuance_success_at": "2026-12-08T03:41:59+00:00",
       "days_since_newest_permit": 7,
       "freshness_threshold_days": 50,
       "previous_records_seen": 141,
@@ -1558,7 +1558,7 @@
       "last_good_scope_id": "springville-three-monthly-issued-reports-v1",
       "last_good_records_seen": 141,
       "last_good_issued_records_seen": 141,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": "Three published monthly issued permit reports",
       "coverage_scope_note": "The city's reports verify the issuance month for individual permit numbers.",
       "coverage_is_partial": true,
@@ -1614,7 +1614,7 @@
       "technical_status": "ok",
       "issued_records_seen": 141,
       "issuance_status": "ok",
-      "last_issuance_success_at": "2026-12-07T21:41:34+00:00",
+      "last_issuance_success_at": "2026-12-08T03:41:59+00:00",
       "project_records_seen": 0,
       "attempted_latest_issue_date": null,
       "quarantined_issued_keys": [],
@@ -1636,10 +1636,10 @@
       "latest_project_date": "2026-12-07",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -1653,7 +1653,7 @@
       "last_good_scope_id": "pmn-planning-hearings-v1",
       "last_good_records_seen": 8,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -1703,10 +1703,10 @@
       "latest_project_date": "2026-12-02",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -1720,7 +1720,7 @@
       "last_good_scope_id": "pmn-planning-agendas-v1",
       "last_good_records_seen": 11,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -1857,10 +1857,10 @@
       "latest_project_date": "2026-12-09",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -1874,7 +1874,7 @@
       "last_good_scope_id": "pmn-planning-hearings-v1",
       "last_good_records_seen": 3,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -1924,10 +1924,10 @@
       "latest_project_date": "2026-11-12",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -1941,7 +1941,7 @@
       "last_good_scope_id": "pmn-planning-agendas-v1",
       "last_good_records_seen": 3,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -1991,10 +1991,10 @@
       "latest_project_date": "2026-12-09",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -2008,7 +2008,7 @@
       "last_good_scope_id": "pmn-drc-project-decisions-v1",
       "last_good_records_seen": 29,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -2058,10 +2058,10 @@
       "latest_project_date": "2026-12-08",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -2075,7 +2075,7 @@
       "last_good_scope_id": "pmn-drc-new-business-v1",
       "last_good_records_seen": 30,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -2192,10 +2192,10 @@
       "latest_project_date": "2026-12-01",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -2209,7 +2209,7 @@
       "last_good_scope_id": "pmn-planning-development-v1",
       "last_good_records_seen": 6,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -2259,10 +2259,10 @@
       "latest_project_date": "2026-07-14",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -2276,7 +2276,7 @@
       "last_good_scope_id": "pmn-planning-projects-v1",
       "last_good_records_seen": 2,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -2326,10 +2326,10 @@
       "latest_project_date": "2026-11-10",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -2343,7 +2343,7 @@
       "last_good_scope_id": "pmn-planning-development-v1",
       "last_good_records_seen": 10,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -2393,10 +2393,10 @@
       "latest_project_date": "2026-12-10",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -2410,7 +2410,7 @@
       "last_good_scope_id": "pmn-planning-development-v1",
       "last_good_records_seen": 6,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -2460,10 +2460,10 @@
       "latest_project_date": "2026-12-17",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -2477,7 +2477,7 @@
       "last_good_scope_id": "pmn-project-notices-v1",
       "last_good_records_seen": 2,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -2527,10 +2527,10 @@
       "latest_project_date": "2026-12-08",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -2544,7 +2544,7 @@
       "last_good_scope_id": "pmn-planning-public-hearings-v1",
       "last_good_records_seen": 8,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -2594,10 +2594,10 @@
       "latest_project_date": "2026-11-18",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -2611,7 +2611,7 @@
       "last_good_scope_id": "pmn-planning-agendas-v1",
       "last_good_records_seen": 11,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -2661,10 +2661,10 @@
       "latest_project_date": "2026-11-12",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -2678,7 +2678,7 @@
       "last_good_scope_id": "pmn-planning-agendas-v1",
       "last_good_records_seen": 10,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -2827,10 +2827,10 @@
       "latest_project_date": "2026-12-08",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -2844,7 +2844,7 @@
       "last_good_scope_id": "pmn-planning-public-hearings-v1",
       "last_good_records_seen": 8,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -2894,10 +2894,10 @@
       "latest_project_date": "2026-11-17",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -2911,7 +2911,7 @@
       "last_good_scope_id": "planning-active-open-houses-v1",
       "last_good_records_seen": 21,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -2961,10 +2961,10 @@
       "latest_project_date": "2026-12-08",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -2978,7 +2978,7 @@
       "last_good_scope_id": "pmn-planning-agendas-hearings-v1",
       "last_good_records_seen": 7,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -3028,10 +3028,10 @@
       "latest_project_date": "2026-12-10",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -3045,7 +3045,7 @@
       "last_good_scope_id": "city-public-notices+pmn-planning-v1",
       "last_good_records_seen": 7,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -3095,10 +3095,10 @@
       "latest_project_date": "2026-12-10",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -3112,7 +3112,7 @@
       "last_good_scope_id": "pmn-planning-development-v1",
       "last_good_records_seen": 6,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -3162,10 +3162,10 @@
       "latest_project_date": "2026-10-27",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -3179,7 +3179,7 @@
       "last_good_scope_id": "pmn-planning-agendas-v1",
       "last_good_records_seen": 4,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -3229,10 +3229,10 @@
       "latest_project_date": "2026-11-05",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -3246,7 +3246,7 @@
       "last_good_scope_id": "pmn-planning-agendas-v1",
       "last_good_records_seen": 3,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -3363,10 +3363,10 @@
       "latest_project_date": "2026-12-09",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -3380,7 +3380,7 @@
       "last_good_scope_id": "pmn-planning-development-v1",
       "last_good_records_seen": 4,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -3430,10 +3430,10 @@
       "latest_project_date": "2026-10-06",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -3447,7 +3447,7 @@
       "last_good_scope_id": "civicplus-planning-agendas-v1",
       "last_good_records_seen": 3,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -3497,10 +3497,10 @@
       "latest_project_date": "2026-12-08",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -3514,7 +3514,7 @@
       "last_good_scope_id": "pmn-planning-agendas-v1",
       "last_good_records_seen": 10,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -3564,10 +3564,10 @@
       "latest_project_date": "2026-12-08",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -3581,7 +3581,7 @@
       "last_good_scope_id": "pmn-planning-agendas-v1",
       "last_good_records_seen": 5,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -3631,10 +3631,10 @@
       "latest_project_date": "2026-10-13",
       "latest_construction_date": null,
       "project_snapshot_date": null,
-      "last_attempt_at": "2026-12-07T21:41:34+00:00",
+      "last_attempt_at": "2026-12-08T03:41:59+00:00",
       "latest_issued_month": null,
       "issued_month_records_seen": 0,
-      "last_success_at": "2026-12-07T21:41:34+00:00",
+      "last_success_at": "2026-12-08T03:41:59+00:00",
       "last_scheduled_issuance_attempt_at": null,
       "last_scheduled_issuance_success_at": null,
       "days_since_newest_permit": null,
@@ -3648,7 +3648,7 @@
       "last_good_scope_id": "pmn-planning-agendas-v1",
       "last_good_records_seen": 1,
       "last_good_issued_records_seen": 0,
-      "last_good_accepted_at": "2026-12-07T21:41:34+00:00",
+      "last_good_accepted_at": "2026-12-08T03:41:59+00:00",
       "report_scope": null,
       "coverage_scope_note": null,
       "coverage_is_partial": null,
@@ -3752,7 +3752,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -3819,7 +3819,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -3886,7 +3886,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -3953,7 +3953,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -4020,7 +4020,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -4087,7 +4087,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -4154,7 +4154,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -4221,7 +4221,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -4288,7 +4288,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -4355,7 +4355,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -4422,7 +4422,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -4489,7 +4489,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -4556,7 +4556,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -4623,7 +4623,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -4690,7 +4690,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -4757,7 +4757,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -4824,7 +4824,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -4891,7 +4891,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -4958,7 +4958,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -5025,7 +5025,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -5092,7 +5092,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -5159,7 +5159,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -5226,7 +5226,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -5293,7 +5293,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -5360,7 +5360,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -5427,7 +5427,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -5494,7 +5494,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -5561,7 +5561,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -5628,7 +5628,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -5695,7 +5695,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -5762,7 +5762,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -5829,7 +5829,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -5896,7 +5896,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -5963,7 +5963,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -6030,7 +6030,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -6097,7 +6097,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -6164,7 +6164,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -6231,7 +6231,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -6298,7 +6298,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -6365,7 +6365,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -6432,7 +6432,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -6499,7 +6499,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -6566,7 +6566,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -6633,7 +6633,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -6700,7 +6700,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -6767,7 +6767,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -6834,7 +6834,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -6901,7 +6901,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -6968,7 +6968,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -7035,7 +7035,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -7102,7 +7102,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     },
     {
@@ -7169,7 +7169,7 @@
       "record_kinds": [
         "project_activity"
       ],
-      "attempted_in_publication": true,
+      "attempted_in_publication": false,
       "verified_zero_issuance": false
     }
   ]
