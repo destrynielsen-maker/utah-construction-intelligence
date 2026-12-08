@@ -36,7 +36,8 @@ ARCHIVE_END = date(2026, 9, 30)
 
 
 def _amount(value: str) -> Decimal | None:
-    normalized = value.replace(",", "").replace("$", "").strip()
+    # Logan's PDFs can insert layout whitespace around a thousands separator.
+    normalized = re.sub(r"\s*,\s*", "", value).replace("$", "").strip()
     if normalized in {"", "-"}:
         return None
     try:
@@ -146,7 +147,7 @@ class LoganIssuedCollector:
     landing_url = "https://www.loganutah.gov/government/departments/community_development/building_department/documents.php"
     source_name = "Logan City monthly building permit reports"
     SCOPE_ID = "logan-latest-three-closed-months-v2"
-    interval_hours = 72
+    interval_hours = 24
 
     def collect(self, session=None, *, today: date | None = None) -> CollectionResult:
         session = session or new_session()
