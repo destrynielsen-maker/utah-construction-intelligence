@@ -1,11 +1,11 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-08T06:31:25+00:00",
-  "as_of_date": "2026-12-07",
+  "generated_at": "2026-12-08T09:41:59+00:00",
+  "as_of_date": "2026-12-08",
   "population": "Observed current issued records within collected issuer scopes",
-  "observed_current_issued": 371,
-  "issued_with_named_contractor": 80,
-  "issued_without_named_contractor": 291,
+  "observed_current_issued": 366,
+  "issued_with_named_contractor": 79,
+  "issued_without_named_contractor": 287,
   "retained_issuance": 0,
   "builders": [
     {
@@ -477,22 +477,6 @@
         "Ogden"
       ],
       "top_score": 20
-    },
-    {
-      "contractor": "Smooth Stone Construction, LLC",
-      "reported_roles": [
-        "General contractor"
-      ],
-      "permits_90d": 1,
-      "retained_permits_90d": 0,
-      "single_family": 0,
-      "multifamily": 0,
-      "commercial": 1,
-      "combined_valuation": 330000.0,
-      "jurisdictions": [
-        "Ogden"
-      ],
-      "top_score": 35
     },
     {
       "contractor": "Scott Hatch Homes, LLC",
