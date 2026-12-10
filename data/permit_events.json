@@ -2018,6 +2018,182 @@
           "observed_at": "2026-12-10T15:43:10+00:00"
         }
       }
+    },
+    {
+      "event_id": "de91da3641cd498e95210403b458f0309738c9d1cf74f063578860203a20fe29",
+      "permit_key": "UT:GREATER SALT LAKE MUNICIPAL SERVICES DISTRICT:EMP26-2329",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "Issued"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "Closed"
+      },
+      "observed_at": "2026-12-10T21:43:50+00:00",
+      "official_event_date": null,
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://maintain.unity.trimble.com/CLIENT_GreaterSaltLakeMSD/gis/1/1/rest/services/qe/FeatureServer/119/query?where=CaseNumber+%3D+%27EMP26-2329%27&outFields=CaObjectId%2CCaseNumber%2CCaseTypeDesc%2CCaseGroup%2CCaseStatus%2CStatusCode%2CDateAccepted%2CDateIssued%2CLocation%2CIsIssued&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-10T21:43:50+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "fa311f132e0acf40106619532d1869b68bff0f0871fc78da9840f86546298e7f",
+      "permit_key": "UT:SARATOGA SPRINGS:BD-26-2078",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "ISSUED"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "CLOSED"
+      },
+      "observed_at": "2026-12-10T21:43:50+00:00",
+      "official_event_date": null,
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://utility.arcgis.com/usrsvcs/servers/573d52a3d77e4ced9cfdaf5a313c0033/rest/services/Cityworks/BuildingPermits/MapServer/13/query?where=CASE_NUMBER+%3D+%27BD-26-2078%27&outFields=ESRI_OID%2CCA_OB_ID_INT%2CCASE_NUMBER%2CCASE_TYPE%2CCASE_TYPE_DESC%2CCASE_NAME%2CCASE_STATUS%2CSTATUS_CODE%2CDATE_PERMIT_ISSUE%2CDATE_ISSUED%2CLOCATION%2CADDRESS%2CFULLADDR%2CUNITSPRESENT&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-10T21:43:50+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "30271c82b57794f578f68278ddf9806ad3c42b8d8e2a3ea00a0b0b38e24c9b5d",
+      "permit_key": "UT:SARATOGA SPRINGS:BD-26-1965",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "ISSUED"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "CLOSED"
+      },
+      "observed_at": "2026-12-10T21:43:50+00:00",
+      "official_event_date": null,
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://utility.arcgis.com/usrsvcs/servers/573d52a3d77e4ced9cfdaf5a313c0033/rest/services/Cityworks/BuildingPermits/MapServer/13/query?where=CASE_NUMBER+%3D+%27BD-26-1965%27&outFields=ESRI_OID%2CCA_OB_ID_INT%2CCASE_NUMBER%2CCASE_TYPE%2CCASE_TYPE_DESC%2CCASE_NAME%2CCASE_STATUS%2CSTATUS_CODE%2CDATE_PERMIT_ISSUE%2CDATE_ISSUED%2CLOCATION%2CADDRESS%2CFULLADDR%2CUNITSPRESENT&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-10T21:43:50+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "b267995683c989c25182cc0f912b56b870959526c1977f469657e8860d7cfdbe",
+      "permit_key": "UT:GREATER SALT LAKE MUNICIPAL SERVICES DISTRICT:EMP26-2235",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "Issued"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "Closed"
+      },
+      "observed_at": "2026-12-10T21:43:50+00:00",
+      "official_event_date": null,
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://maintain.unity.trimble.com/CLIENT_GreaterSaltLakeMSD/gis/1/1/rest/services/qe/FeatureServer/119/query?where=CaseNumber+%3D+%27EMP26-2235%27&outFields=CaObjectId%2CCaseNumber%2CCaseTypeDesc%2CCaseGroup%2CCaseStatus%2CStatusCode%2CDateAccepted%2CDateIssued%2CLocation%2CIsIssued&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-10T21:43:50+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "f730ebae28ddf64fce5c08c7807066d53c7e8094a480dadb2dcbf3a990044fc6",
+      "permit_key": "UT:SARATOGA SPRINGS:BD-26-2035",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "ISSUED"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "CLOSED"
+      },
+      "observed_at": "2026-12-10T21:43:50+00:00",
+      "official_event_date": null,
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://utility.arcgis.com/usrsvcs/servers/573d52a3d77e4ced9cfdaf5a313c0033/rest/services/Cityworks/BuildingPermits/MapServer/13/query?where=CASE_NUMBER+%3D+%27BD-26-2035%27&outFields=ESRI_OID%2CCA_OB_ID_INT%2CCASE_NUMBER%2CCASE_TYPE%2CCASE_TYPE_DESC%2CCASE_NAME%2CCASE_STATUS%2CSTATUS_CODE%2CDATE_PERMIT_ISSUE%2CDATE_ISSUED%2CLOCATION%2CADDRESS%2CFULLADDR%2CUNITSPRESENT&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-10T21:43:50+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "b6ca7354df7e98c18947648663926fa335f558e92b82fca30664ee0ff260e622",
+      "permit_key": "UT:SARATOGA SPRINGS:BD-26-2021",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "ISSUED"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "CLOSED"
+      },
+      "observed_at": "2026-12-10T21:43:50+00:00",
+      "official_event_date": null,
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://utility.arcgis.com/usrsvcs/servers/573d52a3d77e4ced9cfdaf5a313c0033/rest/services/Cityworks/BuildingPermits/MapServer/13/query?where=CASE_NUMBER+%3D+%27BD-26-2021%27&outFields=ESRI_OID%2CCA_OB_ID_INT%2CCASE_NUMBER%2CCASE_TYPE%2CCASE_TYPE_DESC%2CCASE_NAME%2CCASE_STATUS%2CSTATUS_CODE%2CDATE_PERMIT_ISSUE%2CDATE_ISSUED%2CLOCATION%2CADDRESS%2CFULLADDR%2CUNITSPRESENT&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-10T21:43:50+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "c388e3bd7207d336ba541eb6eaa4962ada98cbea2d5c52b9639e733f401b7fd6",
+      "permit_key": "UT:SARATOGA SPRINGS:BD-26-1868",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "ISSUED"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "CLOSED"
+      },
+      "observed_at": "2026-12-10T21:43:50+00:00",
+      "official_event_date": null,
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://utility.arcgis.com/usrsvcs/servers/573d52a3d77e4ced9cfdaf5a313c0033/rest/services/Cityworks/BuildingPermits/MapServer/13/query?where=CASE_NUMBER+%3D+%27BD-26-1868%27&outFields=ESRI_OID%2CCA_OB_ID_INT%2CCASE_NUMBER%2CCASE_TYPE%2CCASE_TYPE_DESC%2CCASE_NAME%2CCASE_STATUS%2CSTATUS_CODE%2CDATE_PERMIT_ISSUE%2CDATE_ISSUED%2CLOCATION%2CADDRESS%2CFULLADDR%2CUNITSPRESENT&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-10T21:43:50+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "49eecad78a6a8ecab8999f10e02a4f9cd68d64bd64016304d7630fb9b76bd4fc",
+      "permit_key": "UT:GREATER SALT LAKE MUNICIPAL SERVICES DISTRICT:WDR26-1769",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "Issued"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "Closed"
+      },
+      "observed_at": "2026-12-10T21:43:50+00:00",
+      "official_event_date": null,
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://maintain.unity.trimble.com/CLIENT_GreaterSaltLakeMSD/gis/1/1/rest/services/qe/FeatureServer/119/query?where=CaseNumber+%3D+%27WDR26-1769%27&outFields=CaObjectId%2CCaseNumber%2CCaseTypeDesc%2CCaseGroup%2CCaseStatus%2CStatusCode%2CDateAccepted%2CDateIssued%2CLocation%2CIsIssued&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-10T21:43:50+00:00"
+        }
+      }
     }
   ]
 }
