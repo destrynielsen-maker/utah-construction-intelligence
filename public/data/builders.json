@@ -1,11 +1,11 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-10T03:46:56+00:00",
-  "as_of_date": "2026-12-09",
+  "generated_at": "2026-12-10T09:45:51+00:00",
+  "as_of_date": "2026-12-10",
   "population": "Observed current issued records within collected issuer scopes",
-  "observed_current_issued": 357,
-  "issued_with_named_contractor": 79,
-  "issued_without_named_contractor": 278,
+  "observed_current_issued": 354,
+  "issued_with_named_contractor": 78,
+  "issued_without_named_contractor": 276,
   "retained_issuance": 1,
   "builders": [
     {
@@ -127,22 +127,6 @@
         "Ogden"
       ],
       "top_score": 52
-    },
-    {
-      "contractor": "Pinnacle Builders",
-      "reported_roles": [
-        "Builder (city permit report)"
-      ],
-      "permits_90d": 2,
-      "retained_permits_90d": 0,
-      "single_family": 2,
-      "multifamily": 0,
-      "commercial": 0,
-      "combined_valuation": 1567866.2,
-      "jurisdictions": [
-        "Orem"
-      ],
-      "top_score": 25
     },
     {
       "contractor": "Praus LLC",
@@ -385,6 +369,22 @@
         "Ogden"
       ],
       "top_score": 40
+    },
+    {
+      "contractor": "Pinnacle Builders",
+      "reported_roles": [
+        "Builder (city permit report)"
+      ],
+      "permits_90d": 1,
+      "retained_permits_90d": 0,
+      "single_family": 1,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 870699.94,
+      "jurisdictions": [
+        "Orem"
+      ],
+      "top_score": 25
     },
     {
       "contractor": "Torchlight LLC",
