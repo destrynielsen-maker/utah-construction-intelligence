@@ -88,7 +88,10 @@ class SouthSaltLakeCollector:
         raw_rows = sum(period["reported_total"] for period in periods)
         repeated_ids = raw_rows - unique_count
         contiguous = all(previous_end + one_day == start for (_, previous_end), (start, _) in zip(ranges, ranges[1:]))
-        notes = ["Each linked report reconciles to its printed dates and permit total."]
+        notes = [
+            "Each linked report reconciles to its printed period and permit total. A heading that ends on the "
+            "first of the next month verifies coverage only through month end."
+        ]
         if missing:
             notes.append(f"Dates outside those reports in the requested window are {', '.join(missing)}.")
         if repeated_ids:
@@ -141,7 +144,9 @@ class SouthSaltLakeCollector:
                     words = " ".join(w["text"] for w in line)
                     if period := re.search(r"Permit Report (\d+/\d+/20\d{2})\s*-\s*(\d+/\d+/20\d{2})", words):
                         bounds = tuple(datetime.strptime(v, "%m/%d/%Y").date() for v in period.groups())
-                        if bounds != (closing_day.replace(day=1), closing_day):
+                        month_start = closing_day.replace(day=1)
+                        next_month_start = closing_day + timedelta(days=1)
+                        if bounds[0] != month_start or bounds[1] not in (closing_day, next_month_start):
                             raise RuntimeError("South Salt Lake archive date and printed report period differ")
                         saw_period = True
                     if words == " ".join(_COLUMNS):
