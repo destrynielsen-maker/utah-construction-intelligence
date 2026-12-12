@@ -119,3 +119,16 @@ tbody tr:nth-child(even) { background: var(--alternate); }
 @media (forced-colors: active) {
   :focus-visible { outline-color: Highlight; }
 }
+
+/* Published record navigation */
+.record-pagination { display:flex; gap:.65rem; align-items:center; flex-wrap:wrap; margin:1rem 0; }
+.record-pagination button,.record-pagination select { min-height:44px; width:auto; }
+.record-pagination button:disabled { opacity:.45; cursor:default; }
+.record-detail-link { display:block; margin-top:.35rem; }
+.record-evidence { display:flex; flex-wrap:wrap; gap:1rem; margin:1rem 0; }
+.record-evidence small { display:block; color:var(--muted); }
+#all-fields { display:block; }
+#all-fields>div { padding:.65rem 0; border-bottom:1px solid var(--border); }
+#all-fields dd { white-space:pre-wrap; }
+#all-fields dl { display:block; margin:.4rem 0 .4rem 1rem; }
+#all-fields dl>div { margin:.5rem 0; }

@@ -4,8 +4,10 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - public/index.html
-      - public/permit-geography-v1.*
+      - public/*.html
+      - public/*.js
+      - public/*.css
+      - tests/test_record_view.*
       - .github/workflows/dashboard-presentation-check.yml
 
 permissions:
@@ -28,6 +30,8 @@ jobs:
           node-version: '22'
       - name: Check dashboard scripts
         run: python tests/check_public_scripts.py
+      - name: Test record navigation and official evidence links
+        run: node --test tests/test_record_view.js
       - name: Verify the dashboard references the bundled controls
         run: |
           test -s public/permit-geography-v1.js

@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="appearance.css">
   <link rel="stylesheet" href="coverage.css">
   <script src="record-csv.js" defer></script>
+  <script src="record-view.js" defer></script>
+  <script src="record-links.js" defer></script>
   <script src="planning.js" defer></script>
 </head>
 <body data-record-view="applications">
@@ -48,6 +50,10 @@
       <thead><tr><th scope="col">Activity date</th><th scope="col">Jurisdiction</th><th scope="col">Application</th><th scope="col">Last reported stage</th><th scope="col">Site</th><th scope="col">Evidence</th></tr></thead>
       <tbody id="projects" role="rowgroup"></tbody>
     </table></div>
+    <nav class="record-pagination" aria-label="Record result pages">
+      <button id="previous-page" type="button" disabled>Previous</button><span id="page-summary" aria-live="polite"></span><button id="next-page" type="button" disabled>Next</button>
+      <label for="page-size">Rows per page</label><select id="page-size"><option>25</option><option selected>50</option><option>100</option></select>
+    </nav>
   </section>
 </main>
 </body>
