@@ -74,7 +74,14 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .permit-dashboard .record-metrics.activity-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .record-metrics .card { padding: .25rem .375rem; }
+  .record-metrics .card { padding: .25rem; }
   .record-metrics .value { font-size: 1rem; }
   .record-metrics .valuation-card, #additionalTypesCard { grid-column: 1 / -1; }
+}
+
+@media (max-width: 23rem) {
+  .permit-dashboard .record-metrics,
+  .permit-dashboard .record-metrics:has(#additionalTypesCard:not([hidden])) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

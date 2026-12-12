@@ -41,7 +41,7 @@
         </select>
       </label>
       <button id="export" type="button" aria-label="Export filtered CSV" disabled>Export CSV</button>
-      <button id="resetFilters" type="button">Reset filters</button>
+      <button id="resetFilters" type="button" aria-label="Reset filters">Reset</button>
       <nav class="record-reader-links" aria-label="Additional datasets">
         <a href="planning.html">Planning reader</a>
         <a href="applications.html">Building applications</a>
@@ -125,7 +125,7 @@
         <option value="issued" selected>Record date</option>
         <option value="type">Type</option><option value="jurisdiction">Jurisdiction</option>
         <option value="project">Project / Address</option><option value="contractor">Builder / GC</option>
-        <option value="units">Units</option><option value="valuation">Valuation</option><option value="permit">Permit</option><option value="score" id="score-sort-option" hidden disabled>Score</option>
+        <option value="units">Units</option><option value="valuation">Valuation</option><option value="permit">Record</option><option value="score" id="score-sort-option" hidden disabled>Score</option>
       </select>
       <button id="mobileDirection" type="button">Descending</button>
     </div>
@@ -139,7 +139,7 @@
           <th scope="col" aria-label="Builder / GC"><button type="button" class="sort-btn" data-sort="contractor">Builder / GC<span class="sort-indicator" aria-hidden="true"></span></button></th>
           <th scope="col" aria-label="Units"><button type="button" class="sort-btn" data-sort="units">Units<span class="sort-indicator" aria-hidden="true"></span></button></th>
           <th scope="col" aria-label="Valuation"><button type="button" class="sort-btn" data-sort="valuation">Valuation<span class="sort-indicator" aria-hidden="true"></span></button></th>
-          <th scope="col" aria-label="Permit"><button type="button" class="sort-btn" data-sort="permit">Permit<span class="sort-indicator" aria-hidden="true"></span></button></th>
+          <th scope="col" aria-label="Record"><button type="button" class="sort-btn" data-sort="permit">Record<span class="sort-indicator" aria-hidden="true"></span></button></th>
           <th scope="col" aria-label="Score" hidden><button type="button" class="sort-btn" data-sort="score">Score<span class="sort-indicator" aria-hidden="true"></span></button></th>
         </tr></thead>
         <tbody id="rows" role="rowgroup"></tbody>
@@ -278,7 +278,7 @@ function compareRows(a,b){
   return sortState.dir==='asc'?result:-result;
 }
 function sortLabel(){
-  const labels={score:'Score',issued:'Date',type:'Type',jurisdiction:'Jurisdiction',project:'Project / Address',contractor:'Builder / GC',units:'Units',valuation:'Valuation',permit:'Permit'};
+  const labels={score:'Score',issued:'Date',type:'Type',jurisdiction:'Jurisdiction',project:'Project / Address',contractor:'Builder / GC',units:'Units',valuation:'Valuation',permit:'Record'};
   return `${labels[sortState.key]} ${sortState.dir==='asc'?'↑':'↓'}`;
 }
 function updateSortIndicators(){
@@ -536,7 +536,7 @@ function render(resetPage=true){
     <td role="cell" data-label="Builder / GC"><span>${esc(p.contractor||'—')}</span></td>
     <td role="cell" class="units" data-label="Units"><span>${p.units ?? '—'}</span></td>
     <td role="cell" class="money" data-label="Valuation"><span>${amount===null?'—':currency.format(amount)}</span></td>
-    <td role="cell" data-label="Permit"><div>${utahEvidenceHtml(p)}<small class="muted">${esc(p.new_construction_confidence)}</small></div></td>
+    <td role="cell" data-label="Record"><div>${utahEvidenceHtml(p)}<small class="muted">${esc(p.new_construction_confidence)}</small></div></td>
     ${sales?`<td role="cell" class="score" data-label="Score"><strong>${esc(p.score)}</strong></td>`:''}
   </tr>`;
   }).join('');
