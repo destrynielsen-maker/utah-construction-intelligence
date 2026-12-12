@@ -37,7 +37,7 @@
 </header>
 <main>
   <section class="cards" aria-label="All Utah dashboard records">
-    <div class="card"><div class="label">Searchable records across Utah</div><div class="value" id="total">—</div><div class="label" id="currentTotal"></div></div>
+    <div class="card"><div class="label">Published construction records</div><div class="value" id="total">—</div><div class="label" id="currentTotal"></div></div>
     <div class="card"><div class="label">Single family</div><div class="value" id="single">—</div></div>
     <div class="card"><div class="label">Multifamily</div><div class="value" id="multi">—</div></div>
     <div class="card"><div class="label">Commercial</div><div class="value" id="commercial">—</div></div>
@@ -83,6 +83,7 @@
       </div>
     </div>
     <p class="muted" id="filteredValuation" hidden></p>
+    <p class="muted">Counts describe the published records in collected source scopes. See Utah coverage for reporting gaps and unknown activity.</p>
     <div class="issuer-coverage" id="issuerCoverage" hidden>
       <strong id="issuerCoverageTitle"></strong>
       <p id="issuerCoverageCounts"></p>
@@ -117,6 +118,10 @@
         <tbody id="rows" role="rowgroup"></tbody>
       </table>
     </div>
+    <nav class="record-pagination" aria-label="Construction result pages">
+      <button id="previous-page" type="button" disabled>Previous</button><span id="page-summary" aria-live="polite"></span><button id="next-page" type="button" disabled>Next</button>
+      <label for="page-size">Rows per page</label><select id="page-size"><option>25</option><option selected>50</option><option>100</option></select>
+    </nav>
     <details class="score-explanation"><summary>How scores are calculated</summary>
       <p class="muted">Scores rank reported new-building scope, project size, valuation and available role evidence. They describe recorded project facts, with no estimate of purchase likelihood.</p>
     </details>
@@ -153,6 +158,8 @@ titleMotionButton.addEventListener('click', () => {
 <script src="source-status.js" defer></script>
 <script src="permit-geography-v1.js"></script>
 <script src="record-csv.js"></script>
+<script src="record-view.js"></script>
+<script src="record-links.js"></script>
 <script>
 const money = n => n == null ? '—' : new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -164,6 +171,7 @@ let generatedAt='';
 let asOf='';
 let csvFields=[];
 let sortState={key:'issued',dir:'desc'};
+let pageNumber=1;
 
 function dateCutoff(days){
   if(!days || !asOf) return null;
@@ -309,7 +317,8 @@ function syncServiceAreaFilter(issuer){
     onChange: render,
   });
 
-function render(){
+function render(resetPage=true){
+  if(resetPage!==false) pageNumber=1;
   const q=document.querySelector('#search').value.trim().toLowerCase();
   const cls=document.querySelector('#classification').value;
   const jur=document.querySelector('#jurisdiction').value;
@@ -350,8 +359,14 @@ function render(){
   }).sort(compareRows);
 
   matching=rows;
+  const page=RecordView.pageWindow(rows.length,document.querySelector('#page-size').value,pageNumber);
+  pageNumber=page.page;
+  document.querySelector('#previous-page').disabled=page.page===1;
+  document.querySelector('#next-page').disabled=page.page===page.pages;
+  document.querySelector('#page-summary').textContent=`Page ${page.page} of ${page.pages}`;
   document.querySelector('#export').disabled=!rows.length;
-  document.querySelector('#count').textContent=rows.length?`${rows.length.toLocaleString()} of ${permits.length.toLocaleString()} records · sorted by ${sortLabel()}`:emptyResultsMessage(jur,scope);
+  const shown=rows.length?`${(page.start+1).toLocaleString()}–${page.end.toLocaleString()}`:'0';
+  document.querySelector('#count').textContent=`Published: ${permits.length.toLocaleString()} · Matching: ${rows.length.toLocaleString()} · Shown: ${shown} · ${sortLabel()}`;
   const valuationSummary=document.querySelector('#filteredValuation');
   valuationSummary.hidden=!rows.length;
   const reported=rows.filter(row=>numberOrNull(row.valuation)!==null);
@@ -359,7 +374,7 @@ function render(){
     ? `Filtered records · ${money(reported.reduce((sum,row)=>sum+Number(row.valuation),0))} in reported valuation across ${reported.length.toLocaleString()} of ${rows.length.toLocaleString()} results`
     : 'Filtered records · valuation unreported';
   showIssuerCoverage(jur);
-  document.querySelector('#rows').innerHTML=rows.map(p=>`<tr role="row">
+  document.querySelector('#rows').innerHTML=rows.slice(page.start,page.end).map(p=>`<tr role="row">
     <td role="cell" class="date" data-label="Date"><div>${esc(p.issued_date||p.issued_month)}<br>${stageBadge(p)}</div></td>
     <td role="cell" data-label="Type"><div><span class="badge">${esc(String(p.classification||'').replace('_',' '))}</span><small class="muted">${esc(p.permit_type)}</small>${p.construction_type?`<small class="muted">IBC ${esc(p.construction_type)}</small>`:''}</div></td>
     <td role="cell" data-label="Jurisdiction"><div>${esc(p.jurisdiction)}${permitServiceArea(p)?`<small class="muted">${esc(permitServiceArea(p))}</small>`:""}</div></td>
@@ -367,9 +382,10 @@ function render(){
     <td role="cell" data-label="Builder / GC"><span>${esc(p.contractor||'—')}</span></td>
     <td role="cell" class="units" data-label="Units"><span>${p.units ?? '—'}</span></td>
     <td role="cell" class="money" data-label="Valuation"><span>${money(p.valuation)}</span></td>
-    <td role="cell" data-label="Permit"><div><a href="permit.html?id=${encodeURIComponent(p.key)}">${esc(p.permit_number)}</a><small class="muted">${esc(p.new_construction_confidence)}</small>${p.agency_permit_url?.startsWith('https://')?`<a href="${esc(p.agency_permit_url)}" target="_blank" rel="noopener noreferrer">${p.government_record_url?'Official permit record':'Agency portal'}</a>`:''}</div></td>
+    <td role="cell" data-label="Permit"><div>${utahEvidenceHtml(p)}<small class="muted">${esc(p.new_construction_confidence)}</small></div></td>
     <td role="cell" class="score" data-label="Score"><strong>${p.score}</strong></td>
   </tr>`).join('');
+  if(!rows.length) document.querySelector('#rows').innerHTML=`<tr><td colspan="9">${esc(emptyResultsMessage(jur,scope))}</td></tr>`;
   updateSortIndicators();
 }
 function exportCsv(){
@@ -391,9 +407,10 @@ function resetFilters(){
 
 async function boot(){
   const [permitPayload,coveragePayload]=await Promise.all([
-    fetch('data/permits.json?'+Date.now()).then(r=>r.json()),
+    fetch('data/permits.json?'+Date.now()).then(r=>{if(!r.ok)throw Error('Record snapshot unavailable');return r.json();}),
     fetch('data/coverage.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)
   ]);
+  if(!Array.isArray(permitPayload.permits)||!permitPayload.generated_at)throw Error('Record snapshot invalid');
   issuerCoverage=new Map((coveragePayload?.jurisdictions||[]).map(row=>[row.name,row]));
   permits=permitPayload.permits||[]; generatedAt=permitPayload.generated_at||'';
   geography.setRecords(permits);
@@ -426,12 +443,20 @@ async function boot(){
   ['classification','jurisdiction','serviceArea','recordScope','days','minScore'].forEach(id=>document.querySelector('#'+id).addEventListener('change',render));
   document.querySelector('#resetFilters').addEventListener('click',resetFilters);
   document.querySelector('#export').addEventListener('click',exportCsv);
+  document.querySelector('#previous-page').addEventListener('click',()=>{pageNumber--;render(false);});
+  document.querySelector('#next-page').addEventListener('click',()=>{pageNumber++;render(false);});
+  document.querySelector('#page-size').addEventListener('change',()=>render());
   document.querySelectorAll('.sort-btn').forEach(btn=>btn.addEventListener('click',()=>sortBy(btn.dataset.sort)));
   document.querySelector('#mobileSort').addEventListener('change',event=>sortBy(event.target.value));
   document.querySelector('#mobileDirection').addEventListener('click',()=>sortBy(sortState.key));
   render();
 }
-boot();
+boot().catch(()=>{
+  document.querySelector('#count').textContent='Record counts unavailable';
+  document.querySelector('#updated').textContent='The published snapshot could not be loaded. Reload to try again.';
+  document.querySelector('#rows').innerHTML='<tr><td colspan="9">Published records could not be loaded; source activity is unknown.</td></tr>';
+  document.querySelector('#export').disabled=true;
+});
 </script>
 </body>
 </html>

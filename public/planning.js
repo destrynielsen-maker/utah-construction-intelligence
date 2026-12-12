@@ -73,9 +73,11 @@ function addDetail(cell, text) {
 }
 
 function addEvidence(cell, href, label) {
-  if (!href?.startsWith('https://')) return;
+  href=RecordView.safeUrl(href);
+  if (!href) return;
   const source = document.createElement('a');
   source.href = href;
+  source.target='_blank';source.rel='noopener noreferrer';
   source.textContent = label;
   cell.append(source);
 }
@@ -99,6 +101,7 @@ function showRecord(record, asOfDate, columns) {
   const number = record.raw?.agency_case_number || record.permit_number;
   details.textContent = applicationView ? number : record.project_name || record.permit_type || number;
   title.append(details);
+  addDetail(title,'View full details');
   const caseLabel = record.raw?.agency_case_number ? 'Agency case ' + number : 'Record ID ' + number;
   addDetail(title, applicationView ? record.project_name || record.permit_type : caseLabel);
   addDetail(title, record.raw?.agenda_item);
@@ -114,18 +117,8 @@ function showRecord(record, asOfDate, columns) {
   tr.insertCell().textContent = record.address || record.apn || record.raw?.approximate_location || 'Site unreported';
 
   const evidence = tr.insertCell();
-  const recordUrl = record.official_record_url || record.raw?.record_url;
-  addEvidence(evidence, recordUrl, 'Official record');
-  if (record.source_url !== recordUrl) {
-    const evidenceLabel = /\.pdf(?:[?#]|$)|#page=\d+/i.test(record.source_url) ? 'Official report' : 'Official evidence';
-    const source = document.createElement('div');
-    addEvidence(source, record.source_url, evidenceLabel);
-    if (source.childElementCount) evidence.append(source);
-  }
-  if (record.agency_permit_url && record.agency_permit_url !== recordUrl && record.agency_permit_url !== record.source_url) {
-    const portal = document.createElement('div');
-    addEvidence(portal, record.agency_permit_url, 'Agency portal');
-    if (portal.childElementCount) evidence.append(portal);
+  for(const link of utahRecordLinks(record)){
+    const source=document.createElement('div');addEvidence(source,link.url,link.label);evidence.append(source);
   }
   const lastSeen = observed(record.last_seen_at || '');
   const observation = observed(record.source_observed_at || '');
@@ -169,7 +162,9 @@ async function showRecordView() {
   for (const name of stages) stage.add(new Option(labelFor(name, stageLabels), name));
 
   let matching = [];
-  function render() {
+  let pageNumber=1;
+  function render(resetPage=true) {
+    if(resetPage!==false)pageNumber=1;
     const query = search.value.trim().toLowerCase();
     const minimum = from.value;
     const maximum = through.value;
@@ -183,15 +178,24 @@ async function showRecordView() {
         record.status, record.raw?.agency_case_number, record.raw?.agenda_item, record.raw?.approximate_location].join(' ').toLowerCase();
       return text.includes(query);
     });
-    count.textContent = matching.length ? `${matching.length} of ${records.length} ${recordCountLabel}` :
-      minimum && maximum && minimum > maximum ? through.validationMessage :
-      `0 of ${records.length} ${recordCountLabel} match these filters.`;
+    const page=RecordView.pageWindow(matching.length,document.querySelector('#page-size').value,pageNumber);
+    pageNumber=page.page;
+    document.querySelector('#previous-page').disabled=page.page===1;
+    document.querySelector('#next-page').disabled=page.page===page.pages;
+    document.querySelector('#page-summary').textContent=`Page ${page.page} of ${page.pages}`;
+    const shown=matching.length?`${page.start+1}–${page.end}`:'0';
+    count.textContent=`Published: ${records.length} ${recordCountLabel} · Matching: ${matching.length} · Shown: ${shown}`;
+    if(minimum && maximum && minimum>maximum)count.textContent+=' · '+through.validationMessage;
     download.disabled = !fields?.length || !matching.length;
-    table.replaceChildren(...matching.map(record => showRecord(record, payload.as_of_date, columns)));
+    table.replaceChildren(...matching.slice(page.start,page.end).map(record => showRecord(record, payload.as_of_date, columns)));
+    if(!matching.length){const row=document.createElement('tr'),cell=row.insertCell();cell.colSpan=columns.length;cell.textContent='No records match these filters.';table.append(row);}
   }
   for (const field of [search, from, through]) field.addEventListener('input', render);
   for (const field of [agency, stage]) field.addEventListener('change', render);
   download.addEventListener('click', () => downloadRecordCsv(matching, fields, 'utah-' + recordView + '-filtered.csv'));
+  document.querySelector('#previous-page').addEventListener('click',()=>{pageNumber--;render(false);});
+  document.querySelector('#next-page').addEventListener('click',()=>{pageNumber++;render(false);});
+  document.querySelector('#page-size').addEventListener('change',()=>render());
   render();
 }
 
