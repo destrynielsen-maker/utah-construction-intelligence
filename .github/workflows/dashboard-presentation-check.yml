@@ -1,0 +1,38 @@
+name: Read-only dashboard presentation checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - public/index.html
+      - public/permit-geography-v1.*
+      - .github/workflows/dashboard-presentation-check.yml
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check dashboard scripts
+        run: python tests/check_public_scripts.py
+      - name: Verify the dashboard references the bundled controls
+        run: |
+          test -s public/permit-geography-v1.js
+          test -s public/permit-geography-v1.css
+          grep -Fq 'src="permit-geography-v1.js"' public/index.html
+          grep -Fq 'href="permit-geography-v1.css"' public/index.html
+          grep -Fq 'id="countyGeography"' public/index.html
+          grep -Fq 'id="cityGeography"' public/index.html
