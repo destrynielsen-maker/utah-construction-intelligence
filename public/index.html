@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="appearance.css">
   <link rel="stylesheet" href="dashboard.css">
   <link rel="stylesheet" href="source-status.css">
+  <link rel="stylesheet" href="permit-geography-v1.css">
 </head>
 <body>
 <header class="site-header">
@@ -45,6 +46,8 @@
 
   <section class="panel">
     <div class="filters">
+      <div id="countyGeography"></div>
+      <div id="cityGeography"></div>
       <input id="search" type="search" aria-label="Search construction records" placeholder="Search projects or permits…">
       <select id="classification" aria-label="Project category"><option value="">All categories</option><option value="MULTIFAMILY">Multifamily</option><option value="SINGLE_FAMILY">Single family</option><option value="COMMERCIAL">Commercial</option></select>
       <select id="jurisdiction" aria-label="Jurisdiction"><option value="">All jurisdictions</option></select>
@@ -148,6 +151,7 @@ titleMotionButton.addEventListener('click', () => {
 });
 </script>
 <script src="source-status.js" defer></script>
+<script src="permit-geography-v1.js"></script>
 <script src="record-csv.js"></script>
 <script>
 const money = n => n == null ? '—' : new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
@@ -284,6 +288,27 @@ function syncServiceAreaFilter(issuer){
   }
   return filter;
 }
+  const sourceGeography = {"Provo": ["Provo", "Utah"], "Logan": ["Logan", "Cache"], "Saratoga Springs": ["Saratoga Springs", "Utah"], "Summit County": [null, "Summit"], "Orem": ["Orem", "Utah"], "Vineyard": ["Vineyard", "Utah"], "Cache County": [null, "Cache"], "American Fork": ["American Fork", "Utah"], "Springville": ["Springville", "Utah"], "Ogden": ["Ogden", "Weber"], "Riverton": ["Riverton", "Salt Lake"], "Salt Lake City": ["Salt Lake City", "Salt Lake"], "South Salt Lake": ["South Salt Lake", "Salt Lake"]};
+  const postalCity = /,\s*([\p{L}][\p{L}\s.'-]*?),\s*(?:Utah|UT)(?:[,\s]+\d{5}(?:-\d{4})?)?\s*$/iu;
+  function placeCounty(permit) {
+    const supplied = permit.county || permit.raw?.county;
+    const county = supplied === 'MULT' ? 'Multnomah'
+      : supplied || sourceGeography[permit.jurisdiction]?.[1];
+    return county && !/\bcounty$/i.test(county) ? county + ' County' : county;
+  }
+  function placeCity(permit) {
+    return permit.city || permit.raw?.site_city || permit.raw?.reported_city ||
+      sourceGeography[permit.jurisdiction]?.[0] || postalCity.exec(permit.address || '')?.[1];
+  }
+  const geography = PermitGeography.mount({
+    countyHost: document.getElementById('countyGeography'),
+    cityHost: document.getElementById('cityGeography'),
+    getCounty: placeCounty,
+    getCity: placeCity,
+    getState: permit => permit.state || 'UT',
+    onChange: render,
+  });
+
 function render(){
   const q=document.querySelector('#search').value.trim().toLowerCase();
   const cls=document.querySelector('#classification').value;
@@ -301,6 +326,7 @@ function render(){
   const cutoff=dateCutoff(days);
 
   const rows=permits.filter(p=>{
+    if(!geography.matches(p)) return false;
     const hay=[p.address,p.contractor,p.project_name,p.permit_number,p.permit_type,p.classification,p.jurisdiction,permitServiceArea(p),p.building_use,p.construction_type].join(' ').toLowerCase();
     const issued=p.issued_date||'';
     const pScore=numberOrNull(p.score)??0;
@@ -350,6 +376,7 @@ function exportCsv(){
   downloadRecordCsv(matching,csvFields,'utah-construction-permits.csv');
 }
 function resetFilters(){
+  geography.clear();
   document.querySelector('#search').value='';
   document.querySelector('#classification').value='';
   document.querySelector('#jurisdiction').value='';
@@ -369,6 +396,7 @@ async function boot(){
   ]);
   issuerCoverage=new Map((coveragePayload?.jurisdictions||[]).map(row=>[row.name,row]));
   permits=permitPayload.permits||[]; generatedAt=permitPayload.generated_at||'';
+  geography.setRecords(permits);
   asOf=permitPayload.as_of_date||generatedAt.slice(0,10);
   csvFields=permitPayload.csv_fields||['permit_number','record_stage','issued_date','jurisdiction','address','source_url'];
   const currentCount=permits.filter(p=>p.current_collection).length;
