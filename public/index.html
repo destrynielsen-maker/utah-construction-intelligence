@@ -10,21 +10,16 @@
   <link rel="stylesheet" href="dashboard.css">
   <link rel="stylesheet" href="source-status.css">
   <link rel="stylesheet" href="permit-geography-v1.css">
+  <link rel="stylesheet" href="dashboard-layout-v1.css">
 </head>
-<body>
+<body class="permit-dashboard">
 <header class="site-header">
   <div>
     <div class="universe-title-row">
       <h1 class="universe-title"><span id="universe-title-text" class="universe-title-text">Kelley Salesman of the Universe UTAH PAGE!!</span></h1>
       <button id="title-motion-toggle" class="title-motion-toggle" type="button" aria-controls="universe-title-text" hidden>Pause animation</button>
     </div>
-    <p>Single-family, multifamily and commercial permits and construction activity</p>
-    <nav aria-label="Dashboard sections">
-      <a href="planning.html">Planning and project activity</a>
-      <a href="applications.html">Building applications</a>
-      <a href="coverage.html">Utah coverage</a>
-      <a href="#sources">Source status</a>
-    </nav>
+    <p>Published snapshot · <time id="updated">Loading…</time></p>
   </div>
   <div class="appearance-control" hidden>
     <label for="appearance">Appearance</label>
@@ -36,69 +31,101 @@
   </div>
 </header>
 <main>
-  <section class="cards" aria-label="All Utah dashboard records">
-    <div class="card"><div class="label">Published construction records</div><div class="value" id="total">—</div><div class="label" id="currentTotal"></div></div>
-    <div class="card"><div class="label">Single family</div><div class="value" id="single">—</div></div>
-    <div class="card"><div class="label">Multifamily</div><div class="value" id="multi">—</div></div>
-    <div class="card"><div class="label">Commercial</div><div class="value" id="commercial">—</div></div>
-    <div class="card"><div class="label">Reported valuation across all records</div><div class="value" id="valuation">—</div></div>
-  </section>
+  <section class="panel record-controls" aria-label="Browse Utah construction records">
+    <div class="record-toolbar">
+      <label for="record-view">View
+        <select id="record-view">
+          <option value="building" selected>Building permits</option>
+          <option value="sales">Sales opportunities</option>
+          <option value="project">Project activity</option>
+        </select>
+      </label>
+      <button id="export" type="button" aria-label="Export filtered CSV" disabled>Export CSV</button>
+      <button id="resetFilters" type="button" aria-label="Reset filters">Reset</button>
+      <nav class="record-reader-links" aria-label="Additional datasets">
+        <a href="planning.html">Planning reader</a>
+        <a href="applications.html">Building applications</a>
+      </nav>
+    </div>
 
-  <section class="panel">
-    <div class="filters">
+    <div class="filters record-filters">
+      <label for="search">Search
+        <input id="search" type="search" autocomplete="off" placeholder="Permit, address, builder or project">
+      </label>
       <div id="countyGeography"></div>
       <div id="cityGeography"></div>
-      <input id="search" type="search" aria-label="Search construction records" placeholder="Search projects or permits…">
-      <select id="classification" aria-label="Project category"><option value="">All categories</option><option value="MULTIFAMILY">Multifamily</option><option value="SINGLE_FAMILY">Single family</option><option value="COMMERCIAL">Commercial</option></select>
-      <select id="jurisdiction" aria-label="Jurisdiction"><option value="">All jurisdictions</option></select>
-      <select id="recordScope" aria-label="Record stage"><option value="all" selected>All records</option><option value="current">Current issued permits</option><option value="fresh">Current issued · recent source checks</option><option value="issued">Current and historical issuance</option><option value="closed">Inactive and completed</option><option value="project">Other construction activity</option></select>
-      <select id="days" aria-label="Record date range"><option value="0" selected>All dates</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last year</option></select>
-      <select id="minScore" aria-label="Minimum score"><option value="0">Any score</option><option value="20">Score 20+</option><option value="30">Score 30+</option><option value="40">Score 40+</option><option value="50">Score 50+</option></select>
+      <label for="jurisdiction">Issuing authority
+        <select id="jurisdiction"><option value="">All jurisdictions</option></select>
+      </label>
+      <label for="classification">Type
+        <select id="classification"><option value="">All categories</option><option value="MULTIFAMILY">Multifamily</option><option value="SINGLE_FAMILY">Single family</option><option value="COMMERCIAL">Commercial</option></select>
+      </label>
+      <label for="recordScope" id="permit-scope">Permit stage
+        <select id="recordScope">
+          <option value="issued" selected>All issued permits</option>
+          <option value="current">Current issued permits</option>
+          <option value="fresh">Current issued · recent source checks</option>
+          <option value="closed">Inactive and completed</option>
+        </select>
+      </label>
+      <label for="activityKind" id="activity-kind" hidden>Activity type
+        <select id="activityKind">
+          <option value="">All activity types</option>
+          <option value="project_activity">Project activity</option>
+          <option value="planning">Planning records</option>
+        </select>
+      </label>
+      <label for="days">Date range
+        <select id="days"><option value="0" selected>All dates</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last year</option></select>
+      </label>
     </div>
     <select id="serviceArea" class="service-area-filter" aria-label="Permitting service area" hidden><option value="">All service areas</option></select>
-    <div class="results-tools advanced">
-      <details>
-        <summary>Advanced filters</summary>
-        <div class="advanced-filters">
-          <label>From date<input id="issuedFrom" type="date"></label>
-          <label>Through date<input id="issuedTo" type="date"></label>
-          <label>Maximum score<input id="maxScore" type="number" min="0" max="100" step="1"></label>
-          <label>Minimum units<input id="minUnits" type="number" min="0" step="1"></label>
-          <label>Minimum valuation $<input id="minValuation" type="number" min="0" step="1000"></label>
-          <label>Maximum valuation $<input id="maxValuation" type="number" min="0" step="1000"></label>
-        </div>
-      </details>
-      <button id="resetFilters" type="button">Reset filters</button>
-    </div>
-  </section>
+    <p id="issuerCoverageAccess" class="muted" hidden><a href="#coverage-panel">Selected issuer coverage and service-area links</a></p>
+    <details class="advanced" id="advancedFilters">
+      <summary>Advanced filters</summary>
+      <div class="advanced-filters">
+        <label for="issuedFrom">From date<input id="issuedFrom" type="date"></label>
+        <label for="issuedTo">Through date<input id="issuedTo" type="date"></label>
+        <label for="minScore" id="score-min" hidden>Minimum score
+          <select id="minScore"><option value="0">Any score</option><option value="20">Score 20+</option><option value="30">Score 30+</option><option value="40">Score 40+</option><option value="50">Score 50+</option></select>
+        </label>
+        <label for="maxScore" id="score-max" hidden>Maximum score<input id="maxScore" type="number" min="0" max="100" step="1"></label>
+        <label for="minUnits">Minimum units<input id="minUnits" type="number" min="0" step="1"></label>
+        <label for="minValuation">Minimum valuation $<input id="minValuation" type="number" min="0" step="1000"></label>
+        <label for="maxValuation">Maximum valuation $<input id="maxValuation" type="number" min="0" step="1000"></label>
+      </div>
+    </details>
 
-  <details class="panel" id="construction-records" open>
-    <summary><h2>Construction records</h2></summary>
-    <div class="results-header">
-      <div class="muted" id="updated"></div>
-      <div class="results-toolbar">
-        <span class="muted" id="count" aria-live="polite"></span>
-        <button id="export" type="button" disabled>Export CSV</button>
-        <a href="data/permits.csv">All construction records CSV</a>
+    <p class="inventory-line muted"><span id="inventoryLabel">Published issued permits in covered markets</span> <strong id="total">—</strong> <span id="currentTotal"></span></p>
+    <div class="cards record-metrics" aria-label="Matching records summary">
+      <div class="card"><div class="label">Matching records</div><div class="value" id="matchingTotal">—</div></div>
+      <div class="card" data-building-summary><div class="label">Single-family</div><div class="value" id="single">—</div></div>
+      <div class="card" data-building-summary><div class="label">Multifamily</div><div class="value" id="multi">—</div></div>
+      <div class="card" data-building-summary><div class="label">Commercial</div><div class="value" id="commercial">—</div></div>
+      <div class="card" data-activity-summary hidden><div class="label">Project activity</div><div class="value" id="activityCount">—</div></div>
+      <div class="card" data-activity-summary hidden><div class="label">Planning records</div><div class="value" id="planningCount">—</div></div>
+      <div class="card" id="additionalTypesCard" hidden><div class="label">Other or unknown</div><div class="value" id="additionalTypes">—</div></div>
+      <div class="card valuation-card">
+        <div class="label" id="valuationLabel">Reported permit valuation</div>
+        <div class="value" id="valuation">—</div>
+        <div class="label" id="valuationCoverage"></div>
       </div>
     </div>
-    <p class="muted" id="filteredValuation" hidden></p>
-    <p class="muted">Counts describe the published records in collected source scopes. See Utah coverage for reporting gaps and unknown activity.</p>
-    <div class="issuer-coverage" id="issuerCoverage" hidden>
-      <strong id="issuerCoverageTitle"></strong>
-      <p id="issuerCoverageCounts"></p>
-      <p id="issuerCoverageScope"></p>
-      <p id="issuerCoverageGap"></p>
-      <a id="districtRecords" hidden>View district-issued permits</a>
-      <a href="coverage.html">See Utah coverage</a>
+    <p class="muted" id="activeFilters" hidden></p>
+  </section>
+
+  <section class="panel record-results" id="construction-records" aria-labelledby="recordsHeading">
+    <div class="results-header">
+      <h2 id="recordsHeading">Building permits</h2>
+      <span class="muted" id="count" aria-live="polite"></span>
     </div>
     <div class="mobile-sort">
       <label for="mobileSort">Sort by</label>
       <select id="mobileSort">
-        <option value="issued" selected>Date</option>
+        <option value="issued" selected>Record date</option>
         <option value="type">Type</option><option value="jurisdiction">Jurisdiction</option>
         <option value="project">Project / Address</option><option value="contractor">Builder / GC</option>
-        <option value="units">Units</option><option value="valuation">Valuation</option><option value="permit">Permit</option><option value="score">Score</option>
+        <option value="units">Units</option><option value="valuation">Valuation</option><option value="permit">Record</option><option value="score" id="score-sort-option" hidden disabled>Score</option>
       </select>
       <button id="mobileDirection" type="button">Descending</button>
     </div>
@@ -112,8 +139,8 @@
           <th scope="col" aria-label="Builder / GC"><button type="button" class="sort-btn" data-sort="contractor">Builder / GC<span class="sort-indicator" aria-hidden="true"></span></button></th>
           <th scope="col" aria-label="Units"><button type="button" class="sort-btn" data-sort="units">Units<span class="sort-indicator" aria-hidden="true"></span></button></th>
           <th scope="col" aria-label="Valuation"><button type="button" class="sort-btn" data-sort="valuation">Valuation<span class="sort-indicator" aria-hidden="true"></span></button></th>
-          <th scope="col" aria-label="Permit"><button type="button" class="sort-btn" data-sort="permit">Permit<span class="sort-indicator" aria-hidden="true"></span></button></th>
-          <th scope="col" aria-label="Score"><button type="button" class="sort-btn" data-sort="score">Score<span class="sort-indicator" aria-hidden="true"></span></button></th>
+          <th scope="col" aria-label="Record"><button type="button" class="sort-btn" data-sort="permit">Record<span class="sort-indicator" aria-hidden="true"></span></button></th>
+          <th scope="col" aria-label="Score" hidden><button type="button" class="sort-btn" data-sort="score">Score<span class="sort-indicator" aria-hidden="true"></span></button></th>
         </tr></thead>
         <tbody id="rows" role="rowgroup"></tbody>
       </table>
@@ -122,20 +149,43 @@
       <button id="previous-page" type="button" disabled>Previous</button><span id="page-summary" aria-live="polite"></span><button id="next-page" type="button" disabled>Next</button>
       <label for="page-size">Rows per page</label><select id="page-size"><option>25</option><option selected>50</option><option>100</option></select>
     </nav>
-    <details class="score-explanation"><summary>How scores are calculated</summary>
-      <p class="muted">Scores rank reported new-building scope, project size, valuation and available role evidence. They describe recorded project facts, with no estimate of purchase likelihood.</p>
+    <details class="score-explanation" id="score-explanation" hidden>
+      <summary>How scores are calculated</summary>
+      <p class="muted">Scores rank reported new-building scope, project size, valuation and available role evidence.</p>
     </details>
-  </details>
-
-  <section class="panel source-status" id="sources" aria-labelledby="sourceHeading">
-    <h2 id="sourceHeading">Source status</h2>
-    <p class="muted" id="sourceChecked" aria-live="polite">Loading source status…</p>
-    <div id="sourceGroups"></div>
   </section>
-
-  <details class="panel rss-feeds" id="rss-feeds">
-    <summary>RSS feeds</summary>
-    <p class="muted">Add these links to an RSS reader to follow new permits.</p>
+  <section class="dashboard-secondary" aria-label="Source information, exports and subscriptions">
+    <details id="coverage-panel" data-secondary>
+      <summary>Source coverage</summary>
+      <p class="muted">Permit coverage varies by issuing authority, service area and construction type.</p>
+    <div class="issuer-coverage" id="issuerCoverage" hidden>
+      <strong id="issuerCoverageTitle"></strong>
+      <p id="issuerCoverageCounts"></p>
+      <p id="issuerCoverageScope"></p>
+      <p id="issuerCoverageGap"></p>
+      <a id="districtRecords" hidden>View district-issued permits</a>
+    </div>
+      <a href="coverage.html">See Utah coverage</a>
+    </details>
+    <details class="source-status" id="sources" data-secondary>
+      <summary id="sourceHeading">Collector health</summary>
+      <p class="muted" id="sourceChecked" aria-live="polite">Loading source status…</p>
+      <div id="sourceGroups"></div>
+    </details>
+    <details id="downloads" data-secondary>
+      <summary>Downloads and data notes</summary>
+      <p class="muted">Building date ranges use verified issue days. Month-only permits are available under All dates. Project activity uses the reported or observed date shown on the record.</p>
+      <nav class="download-links" aria-label="State data downloads">
+        <a href="data/permits.json">Construction records JSON</a>
+        <a href="data/permits.csv">All construction records CSV</a>
+        <a href="data/planning.json">Planning JSON</a>
+        <a href="data/applications.json">Building applications JSON</a>
+        <a href="data/coverage.json">Coverage JSON</a>
+        <a href="data/sources.json">Collector health JSON</a>
+      </nav>
+    </details>
+    <details class="rss-feeds" id="rss-feeds" data-secondary>
+      <summary>RSS feeds</summary>
     <div class="feeds">
       <a href="feeds/new-construction.xml">All new construction</a>
       <a href="feeds/multifamily.xml">Multifamily</a>
@@ -143,7 +193,8 @@
       <a href="feeds/commercial.xml">Commercial</a>
       <a href="feeds/top-opportunities.xml">Top opportunities</a>
     </div>
-  </details>
+    </details>
+  </section>
 </main>
 <script>
 const animatedTitle = document.querySelector('#universe-title-text');
@@ -161,9 +212,21 @@ titleMotionButton.addEventListener('click', () => {
 <script src="record-view.js"></script>
 <script src="record-links.js"></script>
 <script>
-const money = n => n == null ? '—' : new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
+const currency = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
+const snapshotTime = new Intl.DateTimeFormat('en-US', {
+  timeZone:'America/Denver', year:'numeric', month:'short', day:'numeric',
+  hour:'numeric', minute:'2-digit', timeZoneName:'short'
+});
+const buildingTypes = [['single','SINGLE_FAMILY'],['multi','MULTIFAMILY'],['commercial','COMMERCIAL']];
+const activityDateLabels = {
+  source_snapshot_date:'Source snapshot date',
+  construction_status_date:'Construction status date',
+  reported_permit_expiration_date:'Reported permit expiration'
+};
+const recordView = document.querySelector('#record-view');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let permits=[];
+let buildingRecords=[];
+let activityRecords=[];
 let matching=[];
 let issuerCoverage=new Map();
 let providerAreas=new Map();
@@ -179,11 +242,21 @@ function dateCutoff(days){
   d.setUTCDate(d.getUTCDate()-days);
   return d.toISOString().slice(0,10);
 }
-function numberOrNull(value){ if(value===null || value===undefined || value==='') return null; const n=Number(value); return Number.isFinite(n)?n:null; }
+function numberOrNull(value){
+  if(typeof value!=='number' && (typeof value!=='string' || !value.trim())) return null;
+  const number=Number(value);
+  return Number.isFinite(number)?number:null;
+}
+function officialOrActivityDay(record){
+  return record.record_kind==='building_permit'?record.issue_date:record.activity_date;
+}
+function displayDate(record){
+  return officialOrActivityDay(record) || (record.record_kind==='building_permit'?record.issued_month:null);
+}
 function filterNumber(id){ const value=document.querySelector('#'+id).value; return value===''?null:Number(value); }
 function sortValue(p,key){
   if(key==='score') return numberOrNull(p.score);
-  if(key==='issued') return p.issued_date||p.issued_month||null;
+  if(key==='issued') return displayDate(p)||null;
   if(key==='type') return [p.classification,p.permit_type].filter(Boolean).join(' ').toLowerCase()||null;
   if(key==='jurisdiction') return (p.jurisdiction||'').toLowerCase()||null;
   if(key==='project') return [p.project_name,p.address].filter(Boolean).join(' ').toLowerCase()||null;
@@ -205,7 +278,7 @@ function compareRows(a,b){
   return sortState.dir==='asc'?result:-result;
 }
 function sortLabel(){
-  const labels={score:'Score',issued:'Date',type:'Type',jurisdiction:'Jurisdiction',project:'Project / Address',contractor:'Builder / GC',units:'Units',valuation:'Valuation',permit:'Permit'};
+  const labels={score:'Score',issued:'Date',type:'Type',jurisdiction:'Jurisdiction',project:'Project / Address',contractor:'Builder / GC',units:'Units',valuation:'Valuation',permit:'Record'};
   return `${labels[sortState.key]} ${sortState.dir==='asc'?'↑':'↓'}`;
 }
 function updateSortIndicators(){
@@ -226,7 +299,10 @@ function sortBy(key){
   render();
 }
 function stageBadge(p){
-  if(p.record_stage==='project') return '<small class="badge badge-review">Project activity</small>';
+  if(p.record_stage==='project'){
+    const label=p.record_kind==='planning'?'Planning record':'Project activity';
+    return `<small class="badge badge-review">${label}</small>`;
+  }
   if(p.current_collection && p.retained_issuance) return '<small class="badge badge-retained">Issued · stale source</small>';
   if(p.current_collection) return '<small class="badge badge-issued">Issued · current</small>';
   if(p.issued_month && p.record_stage==='issued') return '<small class="badge">Issued · month verified</small>';
@@ -236,6 +312,7 @@ function stageBadge(p){
 function showIssuerCoverage(jurisdiction){
   const panel=document.querySelector('#issuerCoverage');
   panel.hidden=!jurisdiction;
+  document.querySelector('#issuerCoverageAccess').hidden=!jurisdiction;
   const report=issuerCoverage.get(jurisdiction);
   if(!jurisdiction) return;
   const title=document.querySelector('#issuerCoverageTitle');
@@ -317,27 +394,101 @@ function syncServiceAreaFilter(issuer){
     onChange: render,
   });
 
+function renderSummary(inventory, rows, project, sales){
+  const types=new Map();
+  let valuation=0;
+  let correction=0;
+  let reported=0;
+  let planning=0;
+  for(const row of rows){
+    types.set(row.classification,(types.get(row.classification)||0)+1);
+    if(row.record_kind==='planning') planning++;
+    const amount=numberOrNull(row.valuation);
+    if(amount===null) continue;
+    const adjusted=amount-correction;
+    const next=valuation+adjusted;
+    correction=(next-valuation)-adjusted;
+    valuation=next;
+    reported++;
+  }
+  document.querySelector('#inventoryLabel').textContent=project
+    ? 'Published planning and project activity records' : 'Published issued permits in covered markets';
+  document.querySelector('#total').textContent=inventory.length.toLocaleString();
+  document.querySelector('#currentTotal').textContent=project ? '' :
+    ' · '+inventory.filter(row=>row.current_collection).length.toLocaleString()+' current issued';
+  document.querySelector('#matchingTotal').textContent=rows.length.toLocaleString();
+  let buildingTypeTotal=0;
+  for(const [id, type] of buildingTypes){
+    const count=types.get(type)||0;
+    buildingTypeTotal+=count;
+    document.querySelector('#'+id).textContent=count.toLocaleString();
+  }
+  const other=rows.length-buildingTypeTotal;
+  document.querySelector('#additionalTypesCard').hidden=project || !other;
+  document.querySelector('#additionalTypes').textContent=other.toLocaleString();
+  document.querySelector('#planningCount').textContent=planning.toLocaleString();
+  document.querySelector('#activityCount').textContent=(rows.length-planning).toLocaleString();
+  document.querySelector('#valuationLabel').textContent=project?'Reported project value':'Reported permit valuation';
+  document.querySelector('#valuation').textContent=reported?currency.format(valuation):'—';
+  document.querySelector('#valuationCoverage').textContent=
+    'Value reported for '+reported.toLocaleString()+' of '+rows.length.toLocaleString()+' records';
+  document.querySelectorAll('[data-building-summary]').forEach(element=>element.hidden=project);
+  document.querySelectorAll('[data-activity-summary]').forEach(element=>element.hidden=!project);
+  document.querySelector('.record-metrics').classList.toggle('activity-metrics',project);
+  document.querySelector('#recordsHeading').textContent=project?'Project activity':sales?'Sales opportunities':'Building permits';
+}
+function applyViewControls(project, sales){
+  document.querySelector('#permit-scope').hidden=project;
+  document.querySelector('#activity-kind').hidden=!project;
+  document.querySelector('#score-min').hidden=!sales;
+  document.querySelector('#score-max').hidden=!sales;
+  document.querySelector('#score-explanation').hidden=!sales;
+  document.querySelector('[data-sort="score"]').closest('th').hidden=!sales;
+  const option=document.querySelector('#score-sort-option');
+  option.hidden=!sales;
+  option.disabled=!sales;
+}
+function updateActiveFilters(project, lower, upper, minScore, maxScore){
+  const filters=[];
+  if(lower || upper){
+    const period=lower && upper ? lower+' through '+upper : lower ? 'Since '+lower : 'Through '+upper;
+    filters.push((project?'Activity date':'Official issue day')+' · '+period);
+  }
+  if(minScore) filters.push('Score '+minScore+'+');
+  if(maxScore!==null) filters.push('Maximum score '+maxScore);
+  const label=document.querySelector('#activeFilters');
+  label.hidden=!filters.length;
+  label.textContent=filters.join(' · ');
+}
+
 function render(resetPage=true){
   if(resetPage!==false) pageNumber=1;
   const q=document.querySelector('#search').value.trim().toLowerCase();
   const cls=document.querySelector('#classification').value;
   const jur=document.querySelector('#jurisdiction').value;
   const serviceArea=syncServiceAreaFilter(jur);
+  const project=recordView.value==='project';
+  const sales=recordView.value==='sales';
+  const inventory=project?activityRecords:buildingRecords;
   const scope=document.querySelector('#recordScope').value;
+  const activityKind=project?document.querySelector('#activityKind').value:'';
   const days=Number(document.querySelector('#days').value);
-  const minScore=Number(document.querySelector('#minScore').value);
-  const maxScore=filterNumber('maxScore');
+  const minScore=sales?Number(document.querySelector('#minScore').value):0;
+  const maxScore=sales?filterNumber('maxScore'):null;
   const issuedFrom=document.querySelector('#issuedFrom').value;
   const issuedTo=document.querySelector('#issuedTo').value;
   const minUnits=filterNumber('minUnits');
   const minValuation=filterNumber('minValuation');
   const maxValuation=filterNumber('maxValuation');
   const cutoff=dateCutoff(days);
+  const lower=[cutoff,issuedFrom].filter(Boolean).sort().at(-1);
+  const upper=[cutoff && asOf,issuedTo].filter(Boolean).sort()[0];
 
-  const rows=permits.filter(p=>{
+  applyViewControls(project,sales);
+  const rows=inventory.filter(p=>{
     if(!geography.matches(p)) return false;
     const hay=[p.address,p.contractor,p.project_name,p.permit_number,p.permit_type,p.classification,p.jurisdiction,permitServiceArea(p),p.building_use,p.construction_type].join(' ').toLowerCase();
-    const issued=p.issued_date||'';
+    const day=officialOrActivityDay(p);
     const pScore=numberOrNull(p.score)??0;
     const pUnits=numberOrNull(p.units);
     const pValuation=numberOrNull(p.valuation);
@@ -345,11 +496,14 @@ function render(resetPage=true){
     if(cls && p.classification!==cls) return false;
     if(jur && p.jurisdiction!==jur) return false;
     if(serviceArea.value && permitServiceArea(p)!==serviceArea.value) return false;
-    const visible=scope==='all'||(scope==='current'?p.current_collection:scope==='fresh'?p.current_collection&&!p.retained_issuance:scope==='closed'?['inactive','completed'].includes(p.record_stage):scope==='issued'?p.record_stage!=='project':p.record_stage===scope);
-    if(!visible) return false;
-    if(cutoff && (!issued || issued<cutoff || issued>asOf)) return false;
-    if(issuedFrom && (!issued || issued<issuedFrom)) return false;
-    if(issuedTo && (!issued || issued>issuedTo)) return false;
+    if(project && activityKind && p.record_kind!==activityKind) return false;
+    if(!project){
+      if(scope==='current' && !p.current_collection) return false;
+      if(scope==='fresh' && (!p.current_collection || p.retained_issuance)) return false;
+      if(scope==='closed' && !['inactive','completed'].includes(p.record_stage)) return false;
+    }
+    if(lower && (!day || day<lower)) return false;
+    if(upper && (!day || day>upper)) return false;
     if(pScore<minScore) return false;
     if(maxScore!==null && pScore>maxScore) return false;
     if(minUnits!==null && (pUnits===null || pUnits<minUnits)) return false;
@@ -366,26 +520,27 @@ function render(resetPage=true){
   document.querySelector('#page-summary').textContent=`Page ${page.page} of ${page.pages}`;
   document.querySelector('#export').disabled=!rows.length;
   const shown=rows.length?`${(page.start+1).toLocaleString()}–${page.end.toLocaleString()}`:'0';
-  document.querySelector('#count').textContent=`Published: ${permits.length.toLocaleString()} · Matching: ${rows.length.toLocaleString()} · Shown: ${shown} · ${sortLabel()}`;
-  const valuationSummary=document.querySelector('#filteredValuation');
-  valuationSummary.hidden=!rows.length;
-  const reported=rows.filter(row=>numberOrNull(row.valuation)!==null);
-  valuationSummary.textContent=reported.length
-    ? `Filtered records · ${money(reported.reduce((sum,row)=>sum+Number(row.valuation),0))} in reported valuation across ${reported.length.toLocaleString()} of ${rows.length.toLocaleString()} results`
-    : 'Filtered records · valuation unreported';
+  document.querySelector('#count').textContent=`Published: ${inventory.length.toLocaleString()} · Matching: ${rows.length.toLocaleString()} · Shown: ${shown} · ${sortLabel()}`;
+  renderSummary(inventory,rows,project,sales);
+  updateActiveFilters(project,lower,upper,minScore,maxScore);
   showIssuerCoverage(jur);
-  document.querySelector('#rows').innerHTML=rows.slice(page.start,page.end).map(p=>`<tr role="row">
-    <td role="cell" class="date" data-label="Date"><div>${esc(p.issued_date||p.issued_month)}<br>${stageBadge(p)}</div></td>
+  document.querySelector('#rows').innerHTML=rows.slice(page.start,page.end).map(p=>{
+    const date=displayDate(p);
+    const dateLabel=project?activityDateLabels[p.activity_date_type]||'Activity date':p.issue_date?'Official issue day':'Verified issue month';
+    const amount=numberOrNull(p.valuation);
+    return `<tr role="row" data-permit-key="${esc(p.key)}">
+    <td role="cell" class="date" data-label="${project?'Activity date':'Issue date'}"><div>${esc(date||'—')}${date?`<small class="muted">${esc(dateLabel)}</small>`:''}${stageBadge(p)}</div></td>
     <td role="cell" data-label="Type"><div><span class="badge">${esc(String(p.classification||'').replace('_',' '))}</span><small class="muted">${esc(p.permit_type)}</small>${p.construction_type?`<small class="muted">IBC ${esc(p.construction_type)}</small>`:''}</div></td>
     <td role="cell" data-label="Jurisdiction"><div>${esc(p.jurisdiction)}${permitServiceArea(p)?`<small class="muted">${esc(permitServiceArea(p))}</small>`:""}</div></td>
     <td role="cell" data-label="Project / Address"><div>${p.project_name?`<strong>${esc(p.project_name)}</strong><br>`:''}${esc(p.address||'—')}</div></td>
     <td role="cell" data-label="Builder / GC"><span>${esc(p.contractor||'—')}</span></td>
     <td role="cell" class="units" data-label="Units"><span>${p.units ?? '—'}</span></td>
-    <td role="cell" class="money" data-label="Valuation"><span>${money(p.valuation)}</span></td>
-    <td role="cell" data-label="Permit"><div>${utahEvidenceHtml(p)}<small class="muted">${esc(p.new_construction_confidence)}</small></div></td>
-    <td role="cell" class="score" data-label="Score"><strong>${p.score}</strong></td>
-  </tr>`).join('');
-  if(!rows.length) document.querySelector('#rows').innerHTML=`<tr><td colspan="9">${esc(emptyResultsMessage(jur,scope))}</td></tr>`;
+    <td role="cell" class="money" data-label="Valuation"><span>${amount===null?'—':currency.format(amount)}</span></td>
+    <td role="cell" data-label="Record"><div>${utahEvidenceHtml(p)}<small class="muted">${esc(p.new_construction_confidence)}</small></div></td>
+    ${sales?`<td role="cell" class="score" data-label="Score"><strong>${esc(p.score)}</strong></td>`:''}
+  </tr>`;
+  }).join('');
+  if(!rows.length) document.querySelector('#rows').innerHTML=`<tr><td colspan="${sales?9:8}">${esc(emptyResultsMessage(jur,project?'project':scope))}</td></tr>`;
   updateSortIndicators();
 }
 function exportCsv(){
@@ -397,13 +552,32 @@ function resetFilters(){
   document.querySelector('#classification').value='';
   document.querySelector('#jurisdiction').value='';
   document.querySelector('#serviceArea').value='';
-  document.querySelector('#recordScope').value='all';
+  recordView.value='building';
+  document.querySelector('#recordScope').value='issued';
+  document.querySelector('#activityKind').value='';
   document.querySelector('#days').value='0';
   document.querySelector('#minScore').value='0';
   ['issuedFrom','issuedTo','maxScore','minUnits','minValuation','maxValuation'].forEach(id=>document.querySelector('#'+id).value='');
   sortState={key:'issued',dir:'desc'};
+  document.querySelector('#advancedFilters').open=false;
   render();
 }
+function changeView(){
+  document.querySelector('#recordScope').value='issued';
+  document.querySelector('#activityKind').value='';
+  document.querySelector('#days').value='0';
+  document.querySelector('#minScore').value='0';
+  ['issuedFrom','issuedTo','maxScore'].forEach(id=>document.querySelector('#'+id).value='');
+  sortState={key:recordView.value==='sales'?'score':'issued',dir:'desc'};
+  render();
+}
+
+function openLinkedDisclosure(){
+  const id=location.hash.slice(1);
+  if(['coverage-panel','sources','downloads','rss-feeds'].includes(id)) document.getElementById(id).open=true;
+}
+window.addEventListener('hashchange',openLinkedDisclosure);
+openLinkedDisclosure();
 
 async function boot(){
   const [permitPayload,coveragePayload]=await Promise.all([
@@ -412,18 +586,17 @@ async function boot(){
   ]);
   if(!Array.isArray(permitPayload.permits)||!permitPayload.generated_at)throw Error('Record snapshot invalid');
   issuerCoverage=new Map((coveragePayload?.jurisdictions||[]).map(row=>[row.name,row]));
-  permits=permitPayload.permits||[]; generatedAt=permitPayload.generated_at||'';
+  const permits=permitPayload.permits;
+  buildingRecords=permits.filter(record=>record.record_kind==='building_permit');
+  activityRecords=permits.filter(record=>['planning','project_activity'].includes(record.record_kind));
+  generatedAt=permitPayload.generated_at;
   geography.setRecords(permits);
   asOf=permitPayload.as_of_date||generatedAt.slice(0,10);
   csvFields=permitPayload.csv_fields||['permit_number','record_stage','issued_date','jurisdiction','address','source_url'];
-  const currentCount=permits.filter(p=>p.current_collection).length;
-  document.querySelector('#total').textContent=permits.length.toLocaleString();
-  document.querySelector('#currentTotal').textContent=`${currentCount.toLocaleString()} current issued permits`;
-  document.querySelector('#single').textContent=permits.filter(p=>p.classification==='SINGLE_FAMILY').length.toLocaleString();
-  document.querySelector('#multi').textContent=permits.filter(p=>p.classification==='MULTIFAMILY').length.toLocaleString();
-  document.querySelector('#commercial').textContent=permits.filter(p=>p.classification==='COMMERCIAL').length.toLocaleString();
-  document.querySelector('#valuation').textContent=money(permits.reduce((s,p)=>s+(p.valuation||0),0));
-  document.querySelector('#updated').textContent=generatedAt ? `Data generated ${new Date(generatedAt).toLocaleString('en-US',{timeZone:'America/Denver'})} Mountain Time` : '';
+  const timestamp=new Date(generatedAt);
+  const snapshot=document.querySelector('#updated');
+  snapshot.textContent=Number.isFinite(timestamp.getTime())?snapshotTime.format(timestamp):'Unavailable';
+  if(Number.isFinite(timestamp.getTime())) snapshot.dateTime=generatedAt;
   [...new Set([...issuerCoverage.keys(),...permits.map(p=>p.jurisdiction)])].sort().forEach(j=>document.querySelector('#jurisdiction').add(new Option(j,j)));
   const query=new URLSearchParams(location.search);
   const agency=document.querySelector('#jurisdiction');
@@ -438,9 +611,12 @@ async function boot(){
   const areaFilter=syncServiceAreaFilter(agency.value);
   const requestedArea=query.get('service_area');
   if([...areaFilter.options].some(option=>option.value===requestedArea)) areaFilter.value=requestedArea;
-  if(['current','fresh','issued'].includes(query.get('scope'))) document.querySelector('#recordScope').value=query.get('scope');
+  const requestedScope=query.get('scope');
+  if(['current','fresh','issued','closed'].includes(requestedScope)) document.querySelector('#recordScope').value=requestedScope;
+  if(requestedScope==='project') recordView.value='project';
   ['search','issuedFrom','issuedTo','maxScore','minUnits','minValuation','maxValuation'].forEach(id=>document.querySelector('#'+id).addEventListener('input',render));
-  ['classification','jurisdiction','serviceArea','recordScope','days','minScore'].forEach(id=>document.querySelector('#'+id).addEventListener('change',render));
+  recordView.addEventListener('change',changeView);
+  ['classification','jurisdiction','serviceArea','recordScope','activityKind','days','minScore'].forEach(id=>document.querySelector('#'+id).addEventListener('change',render));
   document.querySelector('#resetFilters').addEventListener('click',resetFilters);
   document.querySelector('#export').addEventListener('click',exportCsv);
   document.querySelector('#previous-page').addEventListener('click',()=>{pageNumber--;render(false);});
