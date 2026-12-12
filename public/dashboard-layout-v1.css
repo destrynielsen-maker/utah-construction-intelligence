@@ -1,0 +1,80 @@
+.permit-dashboard .site-header {
+  align-items: center;
+  gap: .375rem 1rem;
+  padding-block: .625rem;
+}
+.permit-dashboard .site-header .universe-title { font-size: clamp(1.1rem, 2.8vw, 1.5rem); }
+.permit-dashboard .site-header p { font-size: .875rem; }
+.permit-dashboard .appearance-control { display: flex; align-items: center; gap: .5rem; min-width: 0; }
+.permit-dashboard .appearance-control select { width: auto; }
+.permit-dashboard > main { padding-block: .75rem; }
+.permit-dashboard .panel { padding: .75rem; margin-bottom: .625rem; border-radius: .625rem; }
+
+.record-toolbar, .record-reader-links { display: flex; align-items: end; flex-wrap: wrap; gap: .375rem .5rem; }
+.record-toolbar { margin-bottom: .375rem; }
+.record-toolbar > label { display: grid; gap: .125rem; }
+.record-toolbar select { min-width: 11rem; font-weight: 650; }
+.record-reader-links { margin-inline-start: auto; }
+.record-reader-links a, .download-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.permit-dashboard .record-filters {
+  grid-template-columns: minmax(10rem, 1.5fr) repeat(6, minmax(0, 1fr));
+  align-items: end;
+  gap: .375rem .5rem;
+}
+.record-filters > label { min-width: 0; display: grid; gap: .125rem; font-size: .875rem; }
+.permit-dashboard .service-area-filter { margin-block-start: .375rem; }
+.permit-dashboard .advanced { margin-block: .375rem; }
+.permit-dashboard .advanced summary { min-height: 44px; padding-block: .625rem; }
+.inventory-line, #issuerCoverageAccess, #activeFilters { margin: .375rem 0; font-size: .875rem; }
+.permit-dashboard .record-metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(11rem, 1.65fr);
+  margin: 0;
+  gap: .375rem;
+}
+.permit-dashboard .record-metrics.activity-metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(11rem, 1.65fr);
+}
+.permit-dashboard .record-metrics:has(#additionalTypesCard:not([hidden])) {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(11rem, 1.65fr);
+}
+.record-metrics .card { padding: .375rem .625rem; border-radius: .5rem; background: var(--alternate); }
+.record-metrics .value { margin: 0; font-size: 1.2rem; }
+.record-metrics .label { font-size: .8rem; }
+.record-results .results-header { justify-content: flex-start; align-items: baseline; gap: .25rem .75rem; }
+.record-results h2 { margin: 0; font-size: 1.125rem; }
+.record-results #count { font-size: .875rem; }
+.record-results #permit-results td { padding: .375rem .5rem; }
+.record-results .record-detail-link { display: inline-flex; align-items: center; min-height: 44px; }
+.record-results .mobile-sort { margin-block: .375rem; }
+.dashboard-secondary { display: grid; gap: .375rem; }
+.dashboard-secondary > details {
+  min-width: 0; border: 1px solid var(--line); border-radius: .5rem; background: var(--panel);
+}
+.dashboard-secondary > details > summary { min-height: 44px; cursor: pointer; padding: .625rem .75rem; font-weight: 650; }
+.dashboard-secondary > details[open] { padding: 0 .75rem .75rem; }
+.dashboard-secondary > details[open] > summary { margin-inline: -.75rem; border-bottom: 1px solid var(--line); }
+.dashboard-secondary > details p { margin-block: .375rem; }
+.download-links { display: flex; flex-wrap: wrap; column-gap: .75rem; }
+.permit-dashboard [hidden] { display: none; }
+
+@media (max-width: 69rem) {
+  .permit-dashboard .record-filters { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 46rem) {
+  .record-results #permit-results td { padding: .25rem 0; }
+}
+@media (max-width: 40rem) {
+  .permit-dashboard .record-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .record-filters > label[for="search"] { grid-column: 1 / -1; }
+  .record-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: end; gap: .25rem; }
+  .record-toolbar select { min-width: 0; padding-inline: .375rem; }
+  .record-toolbar button { padding-inline: .5rem; }
+  .record-reader-links { grid-column: 1 / -1; margin: 0; }
+  .permit-dashboard .record-metrics, .permit-dashboard .record-metrics:has(#additionalTypesCard:not([hidden])) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .permit-dashboard .record-metrics.activity-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .record-metrics .card { padding: .25rem .375rem; }
+  .record-metrics .value { font-size: 1rem; }
+  .record-metrics .valuation-card, #additionalTypesCard { grid-column: 1 / -1; }
+}
