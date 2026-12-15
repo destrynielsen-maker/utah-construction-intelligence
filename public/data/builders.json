@@ -1,12 +1,12 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-15T03:47:10+00:00",
-  "as_of_date": "2026-12-14",
+  "generated_at": "2026-12-15T09:44:53+00:00",
+  "as_of_date": "2026-12-15",
   "population": "Observed current issued records within collected issuer scopes",
-  "observed_current_issued": 333,
-  "issued_with_named_contractor": 74,
-  "issued_without_named_contractor": 259,
-  "retained_issuance": 1,
+  "observed_current_issued": 336,
+  "issued_with_named_contractor": 73,
+  "issued_without_named_contractor": 263,
+  "retained_issuance": 103,
   "builders": [
     {
       "contractor": "Jacobsen Construction Company, Inc.",
@@ -169,22 +169,6 @@
       "combined_valuation": 1046561.6599999999,
       "jurisdictions": [
         "Provo"
-      ],
-      "top_score": 25
-    },
-    {
-      "contractor": "Whitehaven Builders LLC",
-      "reported_roles": [
-        "Builder (city permit report)"
-      ],
-      "permits_90d": 2,
-      "retained_permits_90d": 0,
-      "single_family": 2,
-      "multifamily": 0,
-      "commercial": 0,
-      "combined_valuation": 1022546.82,
-      "jurisdictions": [
-        "Orem"
       ],
       "top_score": 25
     },
@@ -459,6 +443,22 @@
         "Provo"
       ],
       "top_score": 50
+    },
+    {
+      "contractor": "Whitehaven Builders LLC",
+      "reported_roles": [
+        "Builder (city permit report)"
+      ],
+      "permits_90d": 1,
+      "retained_permits_90d": 0,
+      "single_family": 1,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 497217.0,
+      "jurisdictions": [
+        "Orem"
+      ],
+      "top_score": 20
     },
     {
       "contractor": "HavenBuilt Development LLC",

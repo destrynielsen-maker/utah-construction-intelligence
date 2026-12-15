@@ -3258,6 +3258,214 @@
           "observed_at": "2026-12-14T15:44:03+00:00"
         }
       }
+    },
+    {
+      "event_id": "68132828a98fb645d2cc3284bdba67d00320797b1f40dbf499e6c19658036624",
+      "permit_key": "UT:GREATER SALT LAKE MUNICIPAL SERVICES DISTRICT:EMP26-2346",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "Issued"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "Closed"
+      },
+      "observed_at": "2026-12-15T09:44:53+00:00",
+      "official_event_date": "2026-12-14",
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://maintain.unity.trimble.com/CLIENT_GreaterSaltLakeMSD/gis/1/1/rest/services/qe/FeatureServer/119/query?where=CaseNumber+%3D+%27EMP26-2346%27&outFields=CaObjectId%2CCaseNumber%2CCaseTypeDesc%2CCaseGroup%2CCaseStatus%2CStatusCode%2CDateAccepted%2CDateIssued%2CLocation%2CIsIssued&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-15T09:44:53+00:00"
+        },
+        "closure_date": {
+          "source_url": "https://maintain.unity.trimble.com/CLIENT_GreaterSaltLakeMSD/gis/1/1/rest/services/qe/FeatureServer/119/query?where=CaseNumber+%3D+%27EMP26-2346%27&outFields=CaObjectId%2CCaseNumber%2CCaseTypeDesc%2CCaseGroup%2CCaseStatus%2CStatusCode%2CDateAccepted%2CDateIssued%2CLocation%2CIsIssued&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-15T09:44:53+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "9018e9d531588826f44d00c14db4e19c41f3acac61bb8db74414899ac1fc861a",
+      "permit_key": "UT:GREATER SALT LAKE MUNICIPAL SERVICES DISTRICT:RRC26-2342",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "Issued"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "Closed"
+      },
+      "observed_at": "2026-12-15T09:44:53+00:00",
+      "official_event_date": "2026-12-14",
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://maintain.unity.trimble.com/CLIENT_GreaterSaltLakeMSD/gis/1/1/rest/services/qe/FeatureServer/119/query?where=CaseNumber+%3D+%27RRC26-2342%27&outFields=CaObjectId%2CCaseNumber%2CCaseTypeDesc%2CCaseGroup%2CCaseStatus%2CStatusCode%2CDateAccepted%2CDateIssued%2CLocation%2CIsIssued&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-15T09:44:53+00:00"
+        },
+        "closure_date": {
+          "source_url": "https://maintain.unity.trimble.com/CLIENT_GreaterSaltLakeMSD/gis/1/1/rest/services/qe/FeatureServer/119/query?where=CaseNumber+%3D+%27RRC26-2342%27&outFields=CaObjectId%2CCaseNumber%2CCaseTypeDesc%2CCaseGroup%2CCaseStatus%2CStatusCode%2CDateAccepted%2CDateIssued%2CLocation%2CIsIssued&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-15T09:44:53+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "a93ad0f9116c824117eec76115bc87a22af355cfaa15cc18eaf6c6866b8a9698",
+      "permit_key": "UT:GREATER SALT LAKE MUNICIPAL SERVICES DISTRICT:EMP26-2347",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "Issued"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "Closed"
+      },
+      "observed_at": "2026-12-15T09:44:53+00:00",
+      "official_event_date": "2026-12-14",
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://maintain.unity.trimble.com/CLIENT_GreaterSaltLakeMSD/gis/1/1/rest/services/qe/FeatureServer/119/query?where=CaseNumber+%3D+%27EMP26-2347%27&outFields=CaObjectId%2CCaseNumber%2CCaseTypeDesc%2CCaseGroup%2CCaseStatus%2CStatusCode%2CDateAccepted%2CDateIssued%2CLocation%2CIsIssued&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-15T09:44:53+00:00"
+        },
+        "closure_date": {
+          "source_url": "https://maintain.unity.trimble.com/CLIENT_GreaterSaltLakeMSD/gis/1/1/rest/services/qe/FeatureServer/119/query?where=CaseNumber+%3D+%27EMP26-2347%27&outFields=CaObjectId%2CCaseNumber%2CCaseTypeDesc%2CCaseGroup%2CCaseStatus%2CStatusCode%2CDateAccepted%2CDateIssued%2CLocation%2CIsIssued&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-15T09:44:53+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "d291306071eee673409955f67dcbd5a776dbfb0ef58d0f2476052552d4fcf041",
+      "permit_key": "UT:GREATER SALT LAKE MUNICIPAL SERVICES DISTRICT:EMP26-2341",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "Issued"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "Closed"
+      },
+      "observed_at": "2026-12-15T09:44:53+00:00",
+      "official_event_date": "2026-12-14",
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://maintain.unity.trimble.com/CLIENT_GreaterSaltLakeMSD/gis/1/1/rest/services/qe/FeatureServer/119/query?where=CaseNumber+%3D+%27EMP26-2341%27&outFields=CaObjectId%2CCaseNumber%2CCaseTypeDesc%2CCaseGroup%2CCaseStatus%2CStatusCode%2CDateAccepted%2CDateIssued%2CLocation%2CIsIssued&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-15T09:44:53+00:00"
+        },
+        "closure_date": {
+          "source_url": "https://maintain.unity.trimble.com/CLIENT_GreaterSaltLakeMSD/gis/1/1/rest/services/qe/FeatureServer/119/query?where=CaseNumber+%3D+%27EMP26-2341%27&outFields=CaObjectId%2CCaseNumber%2CCaseTypeDesc%2CCaseGroup%2CCaseStatus%2CStatusCode%2CDateAccepted%2CDateIssued%2CLocation%2CIsIssued&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-15T09:44:53+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "59c3dff0320793b0dcc82f05c3f7350ab2ad06274cf50630bb12d76ed84ed71d",
+      "permit_key": "UT:GREATER SALT LAKE MUNICIPAL SERVICES DISTRICT:EMP26-2268",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "Issued"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "Closed"
+      },
+      "observed_at": "2026-12-15T09:44:53+00:00",
+      "official_event_date": "2026-12-14",
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://maintain.unity.trimble.com/CLIENT_GreaterSaltLakeMSD/gis/1/1/rest/services/qe/FeatureServer/119/query?where=CaseNumber+%3D+%27EMP26-2268%27&outFields=CaObjectId%2CCaseNumber%2CCaseTypeDesc%2CCaseGroup%2CCaseStatus%2CStatusCode%2CDateAccepted%2CDateIssued%2CLocation%2CIsIssued&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-15T09:44:53+00:00"
+        },
+        "closure_date": {
+          "source_url": "https://maintain.unity.trimble.com/CLIENT_GreaterSaltLakeMSD/gis/1/1/rest/services/qe/FeatureServer/119/query?where=CaseNumber+%3D+%27EMP26-2268%27&outFields=CaObjectId%2CCaseNumber%2CCaseTypeDesc%2CCaseGroup%2CCaseStatus%2CStatusCode%2CDateAccepted%2CDateIssued%2CLocation%2CIsIssued&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-15T09:44:53+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "176d03ed2322b2d6bce74bfa0dfd0503229c1379bc8120c4349b361dad4b4c54",
+      "permit_key": "UT:GREATER SALT LAKE MUNICIPAL SERVICES DISTRICT:EMP26-2205",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "Issued"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "Closed"
+      },
+      "observed_at": "2026-12-15T09:44:53+00:00",
+      "official_event_date": "2026-12-14",
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://maintain.unity.trimble.com/CLIENT_GreaterSaltLakeMSD/gis/1/1/rest/services/qe/FeatureServer/119/query?where=CaseNumber+%3D+%27EMP26-2205%27&outFields=CaObjectId%2CCaseNumber%2CCaseTypeDesc%2CCaseGroup%2CCaseStatus%2CStatusCode%2CDateAccepted%2CDateIssued%2CLocation%2CIsIssued&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-15T09:44:53+00:00"
+        },
+        "closure_date": {
+          "source_url": "https://maintain.unity.trimble.com/CLIENT_GreaterSaltLakeMSD/gis/1/1/rest/services/qe/FeatureServer/119/query?where=CaseNumber+%3D+%27EMP26-2205%27&outFields=CaObjectId%2CCaseNumber%2CCaseTypeDesc%2CCaseGroup%2CCaseStatus%2CStatusCode%2CDateAccepted%2CDateIssued%2CLocation%2CIsIssued&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-15T09:44:53+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "de726eb4f00a502b3b4cfe71de551a677d4e719905e997ce2b6f90949647bef8",
+      "permit_key": "UT:GREATER SALT LAKE MUNICIPAL SERVICES DISTRICT:WDR26-2001",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "Issued"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "Closed"
+      },
+      "observed_at": "2026-12-15T09:44:53+00:00",
+      "official_event_date": "2026-12-14",
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://maintain.unity.trimble.com/CLIENT_GreaterSaltLakeMSD/gis/1/1/rest/services/qe/FeatureServer/119/query?where=CaseNumber+%3D+%27WDR26-2001%27&outFields=CaObjectId%2CCaseNumber%2CCaseTypeDesc%2CCaseGroup%2CCaseStatus%2CStatusCode%2CDateAccepted%2CDateIssued%2CLocation%2CIsIssued&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-15T09:44:53+00:00"
+        },
+        "closure_date": {
+          "source_url": "https://maintain.unity.trimble.com/CLIENT_GreaterSaltLakeMSD/gis/1/1/rest/services/qe/FeatureServer/119/query?where=CaseNumber+%3D+%27WDR26-2001%27&outFields=CaObjectId%2CCaseNumber%2CCaseTypeDesc%2CCaseGroup%2CCaseStatus%2CStatusCode%2CDateAccepted%2CDateIssued%2CLocation%2CIsIssued&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-15T09:44:53+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "58a0ae67d578eb4f7e7144ec7d2a731f38477e43332b623fc5062cf6a5c84e84",
+      "permit_key": "UT:GREATER SALT LAKE MUNICIPAL SERVICES DISTRICT:RAD26-1431",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "Issued"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "Closed"
+      },
+      "observed_at": "2026-12-15T09:44:53+00:00",
+      "official_event_date": "2026-12-14",
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://maintain.unity.trimble.com/CLIENT_GreaterSaltLakeMSD/gis/1/1/rest/services/qe/FeatureServer/119/query?where=CaseNumber+%3D+%27RAD26-1431%27&outFields=CaObjectId%2CCaseNumber%2CCaseTypeDesc%2CCaseGroup%2CCaseStatus%2CStatusCode%2CDateAccepted%2CDateIssued%2CLocation%2CIsIssued&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-15T09:44:53+00:00"
+        },
+        "closure_date": {
+          "source_url": "https://maintain.unity.trimble.com/CLIENT_GreaterSaltLakeMSD/gis/1/1/rest/services/qe/FeatureServer/119/query?where=CaseNumber+%3D+%27RAD26-1431%27&outFields=CaObjectId%2CCaseNumber%2CCaseTypeDesc%2CCaseGroup%2CCaseStatus%2CStatusCode%2CDateAccepted%2CDateIssued%2CLocation%2CIsIssued&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-15T09:44:53+00:00"
+        }
+      }
     }
   ]
 }
