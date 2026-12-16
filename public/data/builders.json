@@ -1,20 +1,20 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-16T03:41:34+00:00",
-  "as_of_date": "2026-12-15",
+  "generated_at": "2026-12-16T09:41:52+00:00",
+  "as_of_date": "2026-12-16",
   "population": "Observed current issued records within collected issuer scopes",
-  "observed_current_issued": 336,
-  "issued_with_named_contractor": 73,
-  "issued_without_named_contractor": 263,
+  "observed_current_issued": 326,
+  "issued_with_named_contractor": 67,
+  "issued_without_named_contractor": 259,
   "retained_issuance": 103,
   "builders": [
     {
       "contractor": "Jacobsen Construction Company, Inc.",
       "reported_roles": [],
-      "permits_90d": 13,
+      "permits_90d": 10,
       "retained_permits_90d": 0,
       "single_family": 0,
-      "multifamily": 13,
+      "multifamily": 10,
       "commercial": 0,
       "combined_valuation": 72000000.0,
       "jurisdictions": [
@@ -143,22 +143,6 @@
       "top_score": 25
     },
     {
-      "contractor": "Tri Pointe Homes",
-      "reported_roles": [
-        "Builder (city permit report)"
-      ],
-      "permits_90d": 2,
-      "retained_permits_90d": 0,
-      "single_family": 2,
-      "multifamily": 0,
-      "commercial": 0,
-      "combined_valuation": 1349810.95,
-      "jurisdictions": [
-        "Orem"
-      ],
-      "top_score": 25
-    },
-    {
       "contractor": "IVORY HOMES",
       "reported_roles": [],
       "permits_90d": 2,
@@ -243,22 +227,6 @@
       "combined_valuation": 8549610.23,
       "jurisdictions": [
         "Provo"
-      ],
-      "top_score": 45
-    },
-    {
-      "contractor": "Hughes General Contractors",
-      "reported_roles": [
-        "Builder (city permit report)"
-      ],
-      "permits_90d": 1,
-      "retained_permits_90d": 0,
-      "single_family": 0,
-      "multifamily": 0,
-      "commercial": 1,
-      "combined_valuation": 5131504.67,
-      "jurisdictions": [
-        "Orem"
       ],
       "top_score": 45
     },
@@ -431,18 +399,20 @@
       "top_score": 25
     },
     {
-      "contractor": "Butterfield Construction LLC",
-      "reported_roles": [],
+      "contractor": "Tri Pointe Homes",
+      "reported_roles": [
+        "Builder (city permit report)"
+      ],
       "permits_90d": 1,
       "retained_permits_90d": 0,
-      "single_family": 0,
-      "multifamily": 1,
+      "single_family": 1,
+      "multifamily": 0,
       "commercial": 0,
-      "combined_valuation": 526161.0,
+      "combined_valuation": 575975.33,
       "jurisdictions": [
-        "Provo"
+        "Orem"
       ],
-      "top_score": 50
+      "top_score": 25
     },
     {
       "contractor": "Whitehaven Builders LLC",
