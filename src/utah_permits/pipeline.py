@@ -544,7 +544,10 @@ def _apply_observations(existing: dict[str, Permit], staged: dict[str, Permit], 
 def _stage_direct_observations(result, existing: dict[str, Permit], observed_at: str):
     reported: dict[str, Permit] = {}
     quarantined = set()
-    for permit in result.permits:
+    observations = result.permits
+    if getattr(result, "scope_id", None) == SaltLakeCityCollector.SCOPE_ID and result.source == SaltLakeCityCollector.name:
+        observations = SaltLakeCityCollector.bind_petitions(observations, existing)
+    for permit in observations:
         duplicate = reported.get(permit.key)
         if duplicate and (duplicate.issued_date, duplicate.issued_month, duplicate.address, duplicate.status) != (
             permit.issued_date, permit.issued_month, permit.address, permit.status
