@@ -1,10 +1,10 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-17T03:42:08+00:00",
-  "as_of_date": "2026-12-16",
+  "generated_at": "2026-12-17T07:43:52+00:00",
+  "as_of_date": "2026-12-17",
   "population": "Observed current issued records within collected issuer scopes",
-  "observed_current_issued": 330,
-  "issued_with_named_contractor": 67,
+  "observed_current_issued": 328,
+  "issued_with_named_contractor": 65,
   "issued_without_named_contractor": 263,
   "retained_issuance": 1,
   "builders": [
@@ -125,22 +125,6 @@
         "Provo"
       ],
       "top_score": 45
-    },
-    {
-      "contractor": "Arive Homes",
-      "reported_roles": [
-        "Builder (city permit report)"
-      ],
-      "permits_90d": 2,
-      "retained_permits_90d": 0,
-      "single_family": 2,
-      "multifamily": 0,
-      "commercial": 0,
-      "combined_valuation": 1368597.53,
-      "jurisdictions": [
-        "Orem"
-      ],
-      "top_score": 25
     },
     {
       "contractor": "IVORY HOMES",
@@ -307,22 +291,6 @@
       "top_score": 40
     },
     {
-      "contractor": "Pinnacle Builders",
-      "reported_roles": [
-        "Builder (city permit report)"
-      ],
-      "permits_90d": 1,
-      "retained_permits_90d": 0,
-      "single_family": 1,
-      "multifamily": 0,
-      "commercial": 0,
-      "combined_valuation": 870699.94,
-      "jurisdictions": [
-        "Orem"
-      ],
-      "top_score": 25
-    },
-    {
       "contractor": "Torchlight LLC",
       "reported_roles": [
         "Builder (city permit report)"
@@ -333,6 +301,22 @@
       "multifamily": 0,
       "commercial": 0,
       "combined_valuation": 763316.78,
+      "jurisdictions": [
+        "Orem"
+      ],
+      "top_score": 25
+    },
+    {
+      "contractor": "Arive Homes",
+      "reported_roles": [
+        "Builder (city permit report)"
+      ],
+      "permits_90d": 1,
+      "retained_permits_90d": 0,
+      "single_family": 1,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 756404.99,
       "jurisdictions": [
         "Orem"
       ],
