@@ -1,11 +1,11 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-17T09:41:44+00:00",
+  "generated_at": "2026-12-17T15:42:15+00:00",
   "as_of_date": "2026-12-17",
   "population": "Observed current issued records within collected issuer scopes",
-  "observed_current_issued": 328,
+  "observed_current_issued": 335,
   "issued_with_named_contractor": 65,
-  "issued_without_named_contractor": 263,
+  "issued_without_named_contractor": 270,
   "retained_issuance": 1,
   "builders": [
     {
@@ -135,20 +135,6 @@
       "multifamily": 0,
       "commercial": 0,
       "combined_valuation": 1046561.6599999999,
-      "jurisdictions": [
-        "Provo"
-      ],
-      "top_score": 25
-    },
-    {
-      "contractor": "RICHMOND AMERICAN HOMES OF UTAH, INC",
-      "reported_roles": [],
-      "permits_90d": 2,
-      "retained_permits_90d": 0,
-      "single_family": 2,
-      "multifamily": 0,
-      "commercial": 0,
-      "combined_valuation": 1006029.3,
       "jurisdictions": [
         "Provo"
       ],
@@ -385,6 +371,20 @@
       "top_score": 25
     },
     {
+      "contractor": "Braxton Rose",
+      "reported_roles": [],
+      "permits_90d": 1,
+      "retained_permits_90d": 0,
+      "single_family": 1,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 525732.24,
+      "jurisdictions": [
+        "Provo"
+      ],
+      "top_score": 25
+    },
+    {
       "contractor": "Whitehaven Builders LLC",
       "reported_roles": [
         "Builder (city permit report)"
@@ -397,6 +397,20 @@
       "combined_valuation": 497217.0,
       "jurisdictions": [
         "Orem"
+      ],
+      "top_score": 20
+    },
+    {
+      "contractor": "RICHMOND AMERICAN HOMES OF UTAH, INC",
+      "reported_roles": [],
+      "permits_90d": 1,
+      "retained_permits_90d": 0,
+      "single_family": 1,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 480297.06,
+      "jurisdictions": [
+        "Provo"
       ],
       "top_score": 20
     },
