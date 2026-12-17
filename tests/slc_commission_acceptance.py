@@ -107,7 +107,9 @@ def main():
             slc = [row for row in issued if row["jurisdiction"] == City.name]
             assert len(slc) == 6 and max(row["issue_date"] for row in slc) == "2024-12-20"
             assert all(stored[row["key"]] == prior[row["key"]] for row in slc)
-            assert not CONTROLS.keys().intersection(row["key"] for row in issued)
+            assert CONTROLS.keys().isdisjoint(row["key"] for row in issued)
+            applications = json.loads((public / "applications.json").read_bytes())["applications"]
+            assert CONTROLS.keys().isdisjoint(row["key"] for row in applications)
     print(json.dumps({"controls": CONTROLS, "verified": report, "agenda_pulls": 2, "failed_pull_retained": True,
                       "new_issued": 0, "historical_city_issues": 6, "rss_sets_preserved": 5}))
 
