@@ -1,5 +1,25 @@
 # Salt Lake City building issuance acquisition
 
+## December 17 planning recovery and issuance boundary
+
+The [state’s City Planning Commission register](https://www.utah.gov/pmn/sitemap/publicbody/1274.html)
+lists public meeting agendas. The collector checks the three newest listed agendas daily,
+including amendments. This is partial planning coverage. The old open-house page returned
+HTTP 403 and is excluded from polling. Accela remains on hold.
+
+The [October 28 agenda](https://www.utah.gov/pmn/sitemap/notice/1116059.html) identifies the
+QuikTrip requests and the Intermountain Health hospital work session. The [November 18
+agenda](https://www.utah.gov/pmn/sitemap/notice/1120971.html) describes the 21 proposed
+condominiums at The Hank and a separate map and plan amendment. The [December 9
+agenda](https://www.utah.gov/pmn/sitemap/notice/1126122.html) describes the Smith Entertainment
+Group development agreement request. These entries enrich five retained petition groups.
+The agenda dates identify scheduled consideration only. No approval, permit issuance, or
+construction start is established.
+
+Original project keys, first observations, jobsite descriptions and earlier open-house
+evidence are preserved. The six verified historical building records still end on
+December 20, 2024. The current City issuance gap requires a separate agency register.
+
 ## Coverage and official routes
 
 Salt Lake City Building Services issues building permits within Salt Lake City. A mailing address in Salt Lake City can fall outside that service area. Permit records for South Salt Lake, the Greater Salt Lake Municipal Services District and other separate issuers belong to their issuing authorities.
