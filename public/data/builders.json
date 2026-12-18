@@ -1,11 +1,11 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-18T03:41:32+00:00",
-  "as_of_date": "2026-12-17",
+  "generated_at": "2026-12-18T09:41:59+00:00",
+  "as_of_date": "2026-12-18",
   "population": "Observed current issued records within collected issuer scopes",
-  "observed_current_issued": 335,
+  "observed_current_issued": 329,
   "issued_with_named_contractor": 65,
-  "issued_without_named_contractor": 270,
+  "issued_without_named_contractor": 264,
   "retained_issuance": 1,
   "builders": [
     {
