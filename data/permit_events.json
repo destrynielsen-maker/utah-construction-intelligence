@@ -5480,6 +5480,160 @@
           "observed_at": "2026-12-18T15:41:51+00:00"
         }
       }
+    },
+    {
+      "event_id": "d1fbfb9df9a09973bfce03e784abf5f7e90f75480c75128b61de2890af90a56a",
+      "permit_key": "UT:GREATER SALT LAKE MUNICIPAL SERVICES DISTRICT:RPV26-2214",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "Issued"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "Closed"
+      },
+      "observed_at": "2026-12-18T21:41:35+00:00",
+      "official_event_date": null,
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://maintain.unity.trimble.com/CLIENT_GreaterSaltLakeMSD/gis/1/1/rest/services/qe/FeatureServer/119/query?where=CaseNumber+%3D+%27RPV26-2214%27&outFields=CaObjectId%2CCaseNumber%2CCaseTypeDesc%2CCaseGroup%2CCaseStatus%2CStatusCode%2CDateAccepted%2CDateIssued%2CLocation%2CIsIssued&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T21:41:35+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "b7ece1b4a7174bda0e6d03b356c2794e7086df64bf9685c02dcdbd9bfc6800b1",
+      "permit_key": "UT:GREATER SALT LAKE MUNICIPAL SERVICES DISTRICT:EMP26-2303",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "Issued"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "Closed"
+      },
+      "observed_at": "2026-12-18T21:41:35+00:00",
+      "official_event_date": null,
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://maintain.unity.trimble.com/CLIENT_GreaterSaltLakeMSD/gis/1/1/rest/services/qe/FeatureServer/119/query?where=CaseNumber+%3D+%27EMP26-2303%27&outFields=CaObjectId%2CCaseNumber%2CCaseTypeDesc%2CCaseGroup%2CCaseStatus%2CStatusCode%2CDateAccepted%2CDateIssued%2CLocation%2CIsIssued&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T21:41:35+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "2d8ae8a0328c9ade5ee2210d05d20f3f57a43f86e614f74381a62ed54623a655",
+      "permit_key": "UT:GREATER SALT LAKE MUNICIPAL SERVICES DISTRICT:EMP26-2302",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "Issued"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "Closed"
+      },
+      "observed_at": "2026-12-18T21:41:35+00:00",
+      "official_event_date": null,
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://maintain.unity.trimble.com/CLIENT_GreaterSaltLakeMSD/gis/1/1/rest/services/qe/FeatureServer/119/query?where=CaseNumber+%3D+%27EMP26-2302%27&outFields=CaObjectId%2CCaseNumber%2CCaseTypeDesc%2CCaseGroup%2CCaseStatus%2CStatusCode%2CDateAccepted%2CDateIssued%2CLocation%2CIsIssued&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T21:41:35+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "60fb562e3494c381f5e0121a8a7b0e01e30d35b2c5cc97b226a72c8471c07590",
+      "permit_key": "UT:GREATER SALT LAKE MUNICIPAL SERVICES DISTRICT:EMP26-2296",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "Issued"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "Closed"
+      },
+      "observed_at": "2026-12-18T21:41:35+00:00",
+      "official_event_date": null,
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://maintain.unity.trimble.com/CLIENT_GreaterSaltLakeMSD/gis/1/1/rest/services/qe/FeatureServer/119/query?where=CaseNumber+%3D+%27EMP26-2296%27&outFields=CaObjectId%2CCaseNumber%2CCaseTypeDesc%2CCaseGroup%2CCaseStatus%2CStatusCode%2CDateAccepted%2CDateIssued%2CLocation%2CIsIssued&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T21:41:35+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "8bbe3bcf8a593b771113a753cff97c2717226ecf77fc421c2f844cc627bbd1fd",
+      "permit_key": "UT:GREATER SALT LAKE MUNICIPAL SERVICES DISTRICT:EMP26-2260",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "Issued"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "Closed"
+      },
+      "observed_at": "2026-12-18T21:41:35+00:00",
+      "official_event_date": null,
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://maintain.unity.trimble.com/CLIENT_GreaterSaltLakeMSD/gis/1/1/rest/services/qe/FeatureServer/119/query?where=CaseNumber+%3D+%27EMP26-2260%27&outFields=CaObjectId%2CCaseNumber%2CCaseTypeDesc%2CCaseGroup%2CCaseStatus%2CStatusCode%2CDateAccepted%2CDateIssued%2CLocation%2CIsIssued&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T21:41:35+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "7f93464c0e4301eef8b3762e9bb280b91f405b94ff022ec48cf540bffa3440e6",
+      "permit_key": "UT:GREATER SALT LAKE MUNICIPAL SERVICES DISTRICT:WDR26-2006",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "Issued"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "Closed"
+      },
+      "observed_at": "2026-12-18T21:41:35+00:00",
+      "official_event_date": null,
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://maintain.unity.trimble.com/CLIENT_GreaterSaltLakeMSD/gis/1/1/rest/services/qe/FeatureServer/119/query?where=CaseNumber+%3D+%27WDR26-2006%27&outFields=CaObjectId%2CCaseNumber%2CCaseTypeDesc%2CCaseGroup%2CCaseStatus%2CStatusCode%2CDateAccepted%2CDateIssued%2CLocation%2CIsIssued&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T21:41:35+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "aaaa002fcc6386d310cb5dfd639d8dcb4dd647fba8fc850719c373c205f6d847",
+      "permit_key": "UT:SARATOGA SPRINGS:BD-26-1831",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "ISSUED"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "CLOSED"
+      },
+      "observed_at": "2026-12-18T21:41:35+00:00",
+      "official_event_date": null,
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://utility.arcgis.com/usrsvcs/servers/573d52a3d77e4ced9cfdaf5a313c0033/rest/services/Cityworks/BuildingPermits/MapServer/13/query?where=CASE_NUMBER+%3D+%27BD-26-1831%27&outFields=ESRI_OID%2CCA_OB_ID_INT%2CCASE_NUMBER%2CCASE_TYPE%2CCASE_TYPE_DESC%2CCASE_NAME%2CCASE_STATUS%2CSTATUS_CODE%2CDATE_PERMIT_ISSUE%2CDATE_ISSUED%2CLOCATION%2CADDRESS%2CFULLADDR%2CUNITSPRESENT&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T21:41:35+00:00"
+        }
+      }
     }
   ]
 }
