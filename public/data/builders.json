@@ -1,11 +1,11 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-18T09:41:59+00:00",
+  "generated_at": "2026-12-18T15:41:51+00:00",
   "as_of_date": "2026-12-18",
   "population": "Observed current issued records within collected issuer scopes",
-  "observed_current_issued": 329,
-  "issued_with_named_contractor": 65,
-  "issued_without_named_contractor": 264,
+  "observed_current_issued": 334,
+  "issued_with_named_contractor": 69,
+  "issued_without_named_contractor": 265,
   "retained_issuance": 1,
   "builders": [
     {
@@ -55,12 +55,12 @@
     {
       "contractor": "Alpine Homes LLC",
       "reported_roles": [],
-      "permits_90d": 5,
+      "permits_90d": 4,
       "retained_permits_90d": 0,
-      "single_family": 5,
+      "single_family": 4,
       "multifamily": 0,
       "commercial": 0,
-      "combined_valuation": 3364362.66,
+      "combined_valuation": 2549378.01,
       "jurisdictions": [
         "Provo"
       ],
@@ -75,6 +75,20 @@
       "multifamily": 0,
       "commercial": 0,
       "combined_valuation": 1468372.1400000001,
+      "jurisdictions": [
+        "Provo"
+      ],
+      "top_score": 25
+    },
+    {
+      "contractor": "IVORY HOMES",
+      "reported_roles": [],
+      "permits_90d": 3,
+      "retained_permits_90d": 0,
+      "single_family": 3,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 1438236.8399999999,
       "jurisdictions": [
         "Provo"
       ],
@@ -113,6 +127,22 @@
       "top_score": 52
     },
     {
+      "contractor": "Imagine Contracting Group, LLC",
+      "reported_roles": [
+        "General contractor"
+      ],
+      "permits_90d": 2,
+      "retained_permits_90d": 0,
+      "single_family": 0,
+      "multifamily": 2,
+      "commercial": 0,
+      "combined_valuation": 1500000.0,
+      "jurisdictions": [
+        "Ogden"
+      ],
+      "top_score": 50
+    },
+    {
       "contractor": "Praus LLC",
       "reported_roles": [],
       "permits_90d": 2,
@@ -125,20 +155,6 @@
         "Provo"
       ],
       "top_score": 45
-    },
-    {
-      "contractor": "IVORY HOMES",
-      "reported_roles": [],
-      "permits_90d": 2,
-      "retained_permits_90d": 0,
-      "single_family": 2,
-      "multifamily": 0,
-      "commercial": 0,
-      "combined_valuation": 1046561.6599999999,
-      "jurisdictions": [
-        "Provo"
-      ],
-      "top_score": 25
     },
     {
       "contractor": "Layton Construction",
@@ -195,6 +211,20 @@
       "multifamily": 0,
       "commercial": 1,
       "combined_valuation": 8549610.23,
+      "jurisdictions": [
+        "Provo"
+      ],
+      "top_score": 45
+    },
+    {
+      "contractor": "Trevin Dansie",
+      "reported_roles": [],
+      "permits_90d": 1,
+      "retained_permits_90d": 0,
+      "single_family": 0,
+      "multifamily": 0,
+      "commercial": 1,
+      "combined_valuation": 8200000.0,
       "jurisdictions": [
         "Provo"
       ],
@@ -275,6 +305,20 @@
         "Ogden"
       ],
       "top_score": 40
+    },
+    {
+      "contractor": "ALPINE HOMES LLC",
+      "reported_roles": [],
+      "permits_90d": 1,
+      "retained_permits_90d": 0,
+      "single_family": 1,
+      "multifamily": 0,
+      "commercial": 0,
+      "combined_valuation": 814984.65,
+      "jurisdictions": [
+        "Provo"
+      ],
+      "top_score": 25
     },
     {
       "contractor": "Torchlight LLC",
@@ -371,7 +415,7 @@
       "top_score": 25
     },
     {
-      "contractor": "Braxton Rose",
+      "contractor": "RICHMOND AMERICAN HOMES OF UTAH, INC",
       "reported_roles": [],
       "permits_90d": 1,
       "retained_permits_90d": 0,
@@ -401,7 +445,7 @@
       "top_score": 20
     },
     {
-      "contractor": "RICHMOND AMERICAN HOMES OF UTAH, INC",
+      "contractor": "Braxton Rose",
       "reported_roles": [],
       "permits_90d": 1,
       "retained_permits_90d": 0,

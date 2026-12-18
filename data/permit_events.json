@@ -5054,6 +5054,432 @@
           "observed_at": "2026-12-17T15:42:15+00:00"
         }
       }
+    },
+    {
+      "event_id": "d743e4a1a8ee5c664970a3de827ebe7fe43560049b67621830ee5cf1508c3b7c",
+      "permit_key": "UT:PROVO:PRNT202602642",
+      "field": "contractor",
+      "previous_value": "Braxton Rose",
+      "new_value": "RICHMOND AMERICAN HOMES OF UTAH, INC",
+      "observed_at": "2026-12-18T15:41:51+00:00",
+      "official_event_date": null,
+      "change_type": "official_update",
+      "evidence": {
+        "contractor": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRNT202602642%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T15:41:51+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "823bea6ce4cd35d48a4316e496148f1ba664cab29bbf22ccc032b6ffdccb047e",
+      "permit_key": "UT:PROVO:PRDR202602112",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "Permit(s) Issued"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "Closed"
+      },
+      "observed_at": "2026-12-18T15:41:51+00:00",
+      "official_event_date": null,
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRDR202602112%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T15:41:51+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "8ab66522e6d73aba3d6d5f34212ea3028e5d432c2938320df7e4fde69a882922",
+      "permit_key": "UT:PROVO:PRRN202602222",
+      "field": "contractor",
+      "previous_value": "True Quality Construction",
+      "new_value": "Daniel Hickman Deverall; d/b/a True Quality Construction",
+      "observed_at": "2026-12-18T15:41:51+00:00",
+      "official_event_date": null,
+      "change_type": "official_update",
+      "evidence": {
+        "contractor": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRRN202602222%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T15:41:51+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "b61fc6c380e89dc9b3ce3e6c6cbfaf4212705b5792f41ef6f759704c6f52325a",
+      "permit_key": "UT:PROVO:PRNT202602394",
+      "field": "contractor",
+      "previous_value": "RICHMOND AMERICAN HOMES OF UTAH, INC",
+      "new_value": "Braxton Rose",
+      "observed_at": "2026-12-18T15:41:51+00:00",
+      "official_event_date": null,
+      "change_type": "official_update",
+      "evidence": {
+        "contractor": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRNT202602394%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T15:41:51+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "4f7cf308df2d7376b0346d80853a607493b2e16d50647c2d6779d953ec647083",
+      "permit_key": "UT:PROVO:PRSO202602504",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "Permit(s) Issued"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "Closed"
+      },
+      "observed_at": "2026-12-18T15:41:51+00:00",
+      "official_event_date": null,
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRSO202602504%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T15:41:51+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "55c1bb7a0793373f88b74a64a31d296d6962f53eb2d6d95d14438776033a4630",
+      "permit_key": "UT:PROVO:PRRN202602473",
+      "field": "contractor",
+      "previous_value": "Avance Homes, LLC",
+      "new_value": "Braden Olsen",
+      "observed_at": "2026-12-18T15:41:51+00:00",
+      "official_event_date": null,
+      "change_type": "official_update",
+      "evidence": {
+        "contractor": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRRN202602473%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T15:41:51+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "0029059bde026529546722930b47bb7fd75758bc7945b00f33efe8da29de3b47",
+      "permit_key": "UT:PROVO:PRAB202602021",
+      "field": "contractor",
+      "previous_value": "Matthew Miller",
+      "new_value": "Anchor Construction and Design LLC",
+      "observed_at": "2026-12-18T15:41:51+00:00",
+      "official_event_date": null,
+      "change_type": "official_update",
+      "evidence": {
+        "contractor": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRAB202602021%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T15:41:51+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "926d6b5b0a63959e04dd029399a6b2500116f641204e68d6b43721426ea65627",
+      "permit_key": "UT:PROVO:PRRN202602363",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "Permit(s) Issued"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "Closed"
+      },
+      "observed_at": "2026-12-18T15:41:51+00:00",
+      "official_event_date": null,
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRRN202602363%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T15:41:51+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "aacab2c41198a9388e13008e5b9e691fbbf1212893442355715c215926a446e5",
+      "permit_key": "UT:PROVO:PRNT202602063",
+      "field": "contractor",
+      "previous_value": "Alpine Homes LLC",
+      "new_value": "ALPINE HOMES LLC",
+      "observed_at": "2026-12-18T15:41:51+00:00",
+      "official_event_date": null,
+      "change_type": "official_update",
+      "evidence": {
+        "contractor": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRNT202602063%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T15:41:51+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "5fe0bcbd28cea97d34da395f16dadbb478af233c3cc824ec36a21955582c2136",
+      "permit_key": "UT:PROVO:PRRN202602250",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "Permit(s) Issued"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "Closed"
+      },
+      "observed_at": "2026-12-18T15:41:51+00:00",
+      "official_event_date": null,
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRRN202602250%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T15:41:51+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "53bb623c60ad5d6c370aa3adb37545b8915ff82ff660fbdc0557218dc915672b",
+      "permit_key": "UT:PROVO:PRRN202602018",
+      "field": "contractor",
+      "previous_value": "Mike R Browning",
+      "new_value": "Daw Construction Group, LLC",
+      "observed_at": "2026-12-18T15:41:51+00:00",
+      "official_event_date": null,
+      "change_type": "official_update",
+      "evidence": {
+        "contractor": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRRN202602018%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T15:41:51+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "3e4a67567200a09181d44992476a83db1bc5f10102d908c5d01e347666797af0",
+      "permit_key": "UT:PROVO:PRNT202601483",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "Permit(s) Issued"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "Closed"
+      },
+      "observed_at": "2026-12-18T15:41:51+00:00",
+      "official_event_date": null,
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRNT202601483%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T15:41:51+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "8774fd2b72d8da8854260bc4b64bc4738133ea2e4c2eef0b54e61c46dbbe7022",
+      "permit_key": "UT:PROVO:PRNT202601112",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "Permit(s) Issued"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "Closed"
+      },
+      "observed_at": "2026-12-18T15:41:51+00:00",
+      "official_event_date": null,
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRNT202601112%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T15:41:51+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "aeb9710de223903ac6fcfbf626aa93555b5959c258a3affa60dabca88489336a",
+      "permit_key": "UT:PROVO:PRRN202502689",
+      "field": "contractor",
+      "previous_value": "Missy Hatcher",
+      "new_value": "Michael Paul",
+      "observed_at": "2026-12-18T15:41:51+00:00",
+      "official_event_date": null,
+      "change_type": "official_update",
+      "evidence": {
+        "contractor": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRRN202502689%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T15:41:51+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "0299bc43d1b5d433ba9fccd98c2f431c559a2a9b4252458a529fe7c18ae73160",
+      "permit_key": "UT:PROVO:PRRN202600581",
+      "field": "contractor",
+      "previous_value": "Jacobsen Construction Company; d/b/a Jacobsen Building Services",
+      "new_value": "Intermountain Healthcare",
+      "observed_at": "2026-12-18T15:41:51+00:00",
+      "official_event_date": null,
+      "change_type": "official_update",
+      "evidence": {
+        "contractor": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRRN202600581%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T15:41:51+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "f928e840a594fcea8e608de61f0193b566fc760783a87bb5c95ba90c101f0c61",
+      "permit_key": "UT:PROVO:PRNT202600558",
+      "field": "lifecycle",
+      "previous_value": {
+        "stage": "issued",
+        "status": "Permit(s) Issued"
+      },
+      "new_value": {
+        "stage": "closed",
+        "status": "Closed"
+      },
+      "observed_at": "2026-12-18T15:41:51+00:00",
+      "official_event_date": null,
+      "change_type": "official_transition",
+      "evidence": {
+        "status": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRNT202600558%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T15:41:51+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "616e3a2471296269976afb27aae59cc939b40f0aa5a168c6a202958dc54966dc",
+      "permit_key": "UT:PROVO:PRMO202502592",
+      "field": "contractor",
+      "previous_value": "Scott Wessing",
+      "new_value": "ELITE HOUSING",
+      "observed_at": "2026-12-18T15:41:51+00:00",
+      "official_event_date": null,
+      "change_type": "official_update",
+      "evidence": {
+        "contractor": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRMO202502592%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T15:41:51+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "4183c9ed3eb3ae5346afcfa1033196533fb1187702a01dc9f1d9bbb84f153bbe",
+      "permit_key": "UT:PROVO:PRNT202501364",
+      "field": "contractor",
+      "previous_value": "Tim Torkelsen",
+      "new_value": "Wasatch Residential Builders, LLC",
+      "observed_at": "2026-12-18T15:41:51+00:00",
+      "official_event_date": null,
+      "change_type": "official_update",
+      "evidence": {
+        "contractor": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRNT202501364%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T15:41:51+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "6f9c5b6a881d9cfb6db03850a29370db1d8af1cbc07763b357deb7a32ff8a8c2",
+      "permit_key": "UT:PROVO:PRRN202502155",
+      "field": "contractor",
+      "previous_value": "Stone River Construction",
+      "new_value": "Unknown  2091",
+      "observed_at": "2026-12-18T15:41:51+00:00",
+      "official_event_date": null,
+      "change_type": "official_update",
+      "evidence": {
+        "contractor": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRRN202502155%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T15:41:51+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "2681d18a172a7b5eca52c5a2ef5d0967d7822c75c63f72bded5ca44fae0ec280",
+      "permit_key": "UT:PROVO:PRRN202502071",
+      "field": "contractor",
+      "previous_value": "Painter Construction Inc.",
+      "new_value": "Nick Woolley",
+      "observed_at": "2026-12-18T15:41:51+00:00",
+      "official_event_date": null,
+      "change_type": "official_update",
+      "evidence": {
+        "contractor": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRRN202502071%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T15:41:51+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "2d9b6626148e6fe3d3d77b080465391798813ca0c7054cbf444468d1913612b2",
+      "permit_key": "UT:PROVO:PRAD202501696",
+      "field": "contractor",
+      "previous_value": "Layton Construction",
+      "new_value": "thomas ward",
+      "observed_at": "2026-12-18T15:41:51+00:00",
+      "official_event_date": null,
+      "change_type": "official_update",
+      "evidence": {
+        "contractor": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRAD202501696%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T15:41:51+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "906e84519a1cc8176e068b09bf6f0087de857eed6c7eb17180fe44ce754c9791",
+      "permit_key": "UT:PROVO:PRNT202401056",
+      "field": "contractor",
+      "previous_value": "TOBEDETERMINED",
+      "new_value": "Bird Homes",
+      "observed_at": "2026-12-18T15:41:51+00:00",
+      "official_event_date": null,
+      "change_type": "official_update",
+      "evidence": {
+        "contractor": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRNT202401056%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T15:41:51+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "f6556899c6619140fb2ec88215b71ecd741aba80db1b433443eaef71f07245ae",
+      "permit_key": "UT:PROVO:PRNT202402345",
+      "field": "contractor",
+      "previous_value": "Brighton Development Utah (Shawn Poor)",
+      "new_value": "KDK Construction LLC",
+      "observed_at": "2026-12-18T15:41:51+00:00",
+      "official_event_date": null,
+      "change_type": "official_update",
+      "evidence": {
+        "contractor": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRNT202402345%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T15:41:51+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "524d7fff1c5ca3f1e144b16514bc0cf19ade9a8f4bc5aa49aece29a3ed6b9735",
+      "permit_key": "UT:PROVO:PRRN202401714",
+      "field": "contractor",
+      "previous_value": "Kobalt Construction",
+      "new_value": "KNP Construction Inc*",
+      "observed_at": "2026-12-18T15:41:51+00:00",
+      "official_event_date": null,
+      "change_type": "official_update",
+      "evidence": {
+        "contractor": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRRN202401714%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-18T15:41:51+00:00"
+        }
+      }
     }
   ]
 }
