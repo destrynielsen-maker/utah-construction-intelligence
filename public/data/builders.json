@@ -1,7 +1,7 @@
 {
   "contract_version": 1,
-  "generated_at": "2026-12-19T03:41:22+00:00",
-  "as_of_date": "2026-12-18",
+  "generated_at": "2026-12-19T09:41:24+00:00",
+  "as_of_date": "2026-12-19",
   "population": "Observed current issued records within collected issuer scopes",
   "observed_current_issued": 338,
   "issued_with_named_contractor": 69,
