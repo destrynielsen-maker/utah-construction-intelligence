@@ -1,7 +1,103 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T09:41:24+00:00",
+  "generated_at": "2026-12-19T15:42:05+00:00",
   "events": [
+    {
+      "event_id": "e36d1eef8a362386e1c2ba82c64c377a9ddbd164bc05c264d5c38ac1b9c30756",
+      "permit_key": "UT:PROVO:PRNT202602063",
+      "field": "contractor",
+      "previous_value": "ALPINE HOMES LLC",
+      "new_value": "Alpine Homes LLC",
+      "observed_at": "2026-12-19T15:42:05+00:00",
+      "official_event_date": null,
+      "change_type": "official_update",
+      "evidence": {
+        "contractor": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRNT202602063%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-19T15:42:05+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "e03eaf524829628656757fb4ee203671318a47b674aeea2cbf6c4ac22df9a93e",
+      "permit_key": "UT:PROVO:PRNT202402345",
+      "field": "contractor",
+      "previous_value": "KDK Construction LLC",
+      "new_value": "Val Cortez",
+      "observed_at": "2026-12-19T15:42:05+00:00",
+      "official_event_date": null,
+      "change_type": "official_update",
+      "evidence": {
+        "contractor": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRNT202402345%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-19T15:42:05+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "dda49bee0f1592389f10d8132ee8853e2561311533d1ca0d1311e6ddeda02dd2",
+      "permit_key": "UT:PROVO:PRNT202500923",
+      "field": "contractor",
+      "previous_value": "Nicholas Luke Froerer",
+      "new_value": "Sean Campbell & Co, LLC",
+      "observed_at": "2026-12-19T15:42:05+00:00",
+      "official_event_date": null,
+      "change_type": "official_update",
+      "evidence": {
+        "contractor": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRNT202500923%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-19T15:42:05+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "b92c3ec6ac4ddf193d94f2d6de7d9bf6d026cba612bcc162e3b384de883d8a44",
+      "permit_key": "UT:PROVO:PRNT202401073",
+      "field": "contractor",
+      "previous_value": "Bird Homes",
+      "new_value": "CANYON RIVER HOLDCO LLC",
+      "observed_at": "2026-12-19T15:42:05+00:00",
+      "official_event_date": null,
+      "change_type": "official_update",
+      "evidence": {
+        "contractor": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRNT202401073%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-19T15:42:05+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "b52f237c019b9c812120580acd1125cd32ef17226ebed2329113c1311f660527",
+      "permit_key": "UT:PROVO:PRNT202501682",
+      "field": "contractor",
+      "previous_value": "Wilding Engineering c/o Mike Carlton",
+      "new_value": "Building Construction Partners, LLC",
+      "observed_at": "2026-12-19T15:42:05+00:00",
+      "official_event_date": null,
+      "change_type": "official_update",
+      "evidence": {
+        "contractor": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRNT202501682%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-19T15:42:05+00:00"
+        }
+      }
+    },
+    {
+      "event_id": "1660e3f216fccf25a55246c7f6dac0f545553e651c7b510aad92e64529a8b69a",
+      "permit_key": "UT:PROVO:PRNT202601478",
+      "field": "contractor",
+      "previous_value": "Trevin Dansie",
+      "new_value": "Westland Construction",
+      "observed_at": "2026-12-19T15:42:05+00:00",
+      "official_event_date": null,
+      "change_type": "official_update",
+      "evidence": {
+        "contractor": {
+          "source_url": "https://gispublicweb.provo.gov/arcgis/rest/services/DevServ/CurrentProjects/MapServer/1/query?where=xxClient_BP_Applications_View_PermitNumber+%3D+%27PRNT202601478%27&outFields=xxClient_BP_Applications_View_dateIssued%2CxxClient_BP_Applications_View_PermitNumber%2CxxClient_BP_Applications_View_PAName%2CxxClient_BP_Applications_View_Type%2CxxClient_BP_Applications_View_BuildingUse%2CxxClient_BP_Applications_View_streetAddress%2CxxClient_BP_Applications_View_NumberUnits%2CxxClient_BP_Applications_View_TotalValuation%2CxxClient_BP_Applications_View_ContractorName%2CxxClient_BP_Applications_View_Status%2CxxClient_BP_Applications_View_dateEntered%2CxxClient_BP_Applications_View_dateFinalized&returnGeometry=false&f=pjson",
+          "observed_at": "2026-12-19T15:42:05+00:00"
+        }
+      }
+    },
     {
       "event_id": "f928e840a594fcea8e608de61f0193b566fc760783a87bb5c95ba90c101f0c61",
       "permit_key": "UT:PROVO:PRNT202600558",
